@@ -362,6 +362,13 @@ textarea {
   font-size: 0.88rem;
 }
 
+.hero .hero-stat-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 /* 서브페이지 상단 배너 */
 .page-banner {
   background: linear-gradient(135deg, #1b365d 0%, #24487a 100%);
