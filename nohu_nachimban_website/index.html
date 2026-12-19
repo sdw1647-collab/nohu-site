@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노후 나침반 — 5070 시니어를 위한 쉬운 연금·건강·일상 안내소</title>
+  <meta name="description" content="2026년 기준 국민연금 조기·연기 비교, 건강보험 피부양자 체크, 5070 시니어 건강 쇼츠, 화·목·토 오늘의 올드팝을 한눈에 모아보는 노후 나침반입니다." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 (선택값 자동 저장)</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 17px</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 20px</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 23px</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🧭</span>
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        메뉴 ☰
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link is-current" href="index.html" aria-current="page">홈</a>
+        <a class="nav-link" href="pension.html">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="oldpop.html">오늘의 올드팝</a>
+        <a class="nav-link" href="contact.html">질문·주제 제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-eyebrow">2026년 공식 기준 반영 · 큰 글씨 지원</span>
+          <h1>복잡한 연금·건보료와 건강 정보,<br />가장 쉬운 말로 안내해 드립니다</h1>
+          <p>
+            노후 나침반은 5070 시니어와 부모님을 챙기는 가족을 위해 핵심 기준과 생활 건강,
+            그리고 마음이 편안해지는 화·목·토 올드팝을 한곳에 모은 따뜻한 안내소입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="pension.html#calc-pension">연금·건보료 계산기 보기</a>
+            <button type="button" class="btn btn-outline-light" data-action="share">카톡·링크 공유하기</button>
+          </div>
+        </div>
+        <aside class="hero-side-card" aria-label="한눈에 보는 2026 핵심 숫자">
+          <h2>2026년 꼭 기억할 3가지 숫자</h2>
+          <ul class="hero-stat-list">
+            <li>
+              <strong>조기 -6% / 연기 +7.2% (1년당)</strong>
+              <span>국민연금 최대 5년 조기(-30%)·연기(+36%)</span>
+            </li>
+            <li>
+              <strong>소득 연 2,000만 원 · 과표 5.4억 원</strong>
+              <span>건강보험 피부양자 기본 확인 선</span>
+            </li>
+            <li>
+              <strong>2026년 A값: 월 3,193,511원</strong>
+              <span>조기수령 신청 소득 기준 (공단 확인 필수)</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">오늘의 핵심 요약</h2>
+            <p class="section-sub">바쁜 하루, 아래 세 가지만 먼저 가볍게 훑어보세요.</p>
+          </div>
+          <a class="btn btn-outline-navy" href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">
+            네이버 블로그 방문 ↗
+          </a>
+        </div>
+        <div class="grid-3" id="todayHighlights"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">어디로 이동할까요?</h2>
+            <p class="section-sub">원하시는 안내 카드를 누르시면 바로 큰 글씨 화면으로 열립니다.</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <a class="hub-card" href="pension.html">
+            <div>
+              <span class="hub-icon" aria-hidden="true">💰</span>
+              <h3>연금·건보료</h3>
+              <p>6탭 쉬운 요약 카드와 조기·연기 비교기, 피부양자 기준 체크기를 제공합니다.</p>
+            </div>
+            <span class="card-link-label">계산기·요약 보기 →</span>
+          </a>
+
+          <a class="hub-card is-green" href="health.html">
+            <div>
+              <span class="hub-icon" aria-hidden="true">🌿</span>
+              <h3>건강 정보</h3>
+              <p>5070 건강 쇼츠 검색·모아보기와 부모님과 함께 보는 자동 저장 체크리스트입니다.</p>
+            </div>
+            <span class="card-link-label">건강 쇼츠·체크 →</span>
+          </a>
+
+          <a class="hub-card is-gold" href="oldpop.html">
+            <div>
+              <span class="hub-icon" aria-hidden="true">🎵</span>
+              <h3>오늘의 올드팝</h3>
+              <p>화·목·토요일마다 쉬어가기 좋은 추억의 올드팝 선곡을 한곳에 모았습니다.</p>
+            </div>
+            <span class="card-link-label">음악 라운지 가기 →</span>
+          </a>
+
+          <a class="hub-card" href="contact.html">
+            <div>
+              <span class="hub-icon" aria-hidden="true">✉️</span>
+              <h3>질문·주제 제안</h3>
+              <p>궁금한 노후 주제나 쉬운 설명이 필요한 내용을 안전하게 남겨 주세요.</p>
+            </div>
+            <span class="card-link-label">의견 남기기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">노후 나침반 네이버 블로그 대표 글</h2>
+            <p class="section-sub">더 자세한 이야기와 일러스트 정리는 공식 네이버 블로그에서 이어 보실 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="grid-3" id="blogPostList"></div>
+        <div class="info-banner-navy">
+          <strong>안내:</strong> 노후 나침반의 모든 건강·연금·건보료 정보는 이해를 돕기 위한 참고 자료입니다.
+          개인의 건강 상태·소득·재산 조건에 따라 결과가 달라질 수 있으므로, 최종 결정 전에는 반드시 전문의 및 공식 공단(국민연금 1355, 건강보험 1577-1000)에 확인해 주세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">🧭 노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다. 과장 없는 정확한 기준 정리와 따뜻한 휴식을 지향합니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="oldpop.html">화·목·토 오늘의 올드팝</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">노후 나침반 네이버 블로그 ↗</a></li>
+            <li><a href="https://www.nps.or.kr" target="_blank" rel="noopener noreferrer">국민연금공단 (1355) ↗</a></li>
+            <li><a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단 (1577-1000) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
+        <span>기준일: 2026-12-19</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

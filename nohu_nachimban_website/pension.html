@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연금·건보료 — 노후 나침반</title>
+  <meta name="description" content="2026년 공식 기준 6탭 쉬운 요약 카드, 국민연금 조기·연기 수령액 비교기, 건강보험 피부양자 간단 체크기를 제공합니다." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 (선택값 자동 저장)</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 17px</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 20px</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 23px</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🧭</span>
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        메뉴 ☰
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link is-current" href="pension.html" aria-current="page">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="oldpop.html">오늘의 올드팝</a>
+        <a class="nav-link" href="contact.html">질문·주제 제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill pill-gold">2026년 공식 기준 검증 반영</span>
+        <h1>연금·건보료 6탭 요약 &amp; 간단 계산기</h1>
+        <p>어려운 법령 용어를 6개의 쉬운 카드로 나누었습니다. 아래 계산기는 <strong>참고용 추정치</strong>이며 최종 금액·자격은 반드시 공식 공단에서 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">한눈에 보는 6탭 쉬운 요약 카드</h2>
+            <p class="section-sub">원하시는 번호 버튼을 누르면 해당 핵심 내용이 아래에 표시됩니다.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-navy" href="#calc-pension">① 연금 비교기 이동</a>
+            <a class="btn btn-green" href="#calc-nhis">② 피부양자 체크 이동</a>
+          </div>
+        </div>
+        <div class="tab-list" id="pensionTabList" role="tablist" aria-label="연금 건보료 요약 탭"></div>
+        <div id="pensionTabPanel"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="calc-pension">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">① 국민연금 조기·연기 수령액 비교기</h2>
+            <p class="section-sub">2026년 기준: 조기 1년당 -6%(월 -0.5%, 최대 -30%) · 연기 1년당 +7.2%(월 +0.6%, 최대 +36%)</p>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <form id="pensionCalcForm">
+            <div class="calc-form-grid">
+              <div class="field-group">
+                <label for="npsBirthGroup">출생연도 구간</label>
+                <select id="npsBirthGroup" class="field-control">
+                  <option value="1953-1956">1953~1956년생 (정상 61세)</option>
+                  <option value="1957-1960">1957~1960년생 (정상 62세)</option>
+                  <option value="1961-1964" selected>1961~1964년생 (정상 63세)</option>
+                  <option value="1965-1968">1965~1968년생 (정상 64세)</option>
+                  <option value="1969+">1969년생 이후 (정상 65세)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="npsMonthlyAmount">예상 월 노령연금액 (만 원 단위)</label>
+                <input id="npsMonthlyAmount" class="field-control" type="number" min="10" max="500" step="1" value="100" />
+                <p class="field-hint">예: 100만 원 예정이면 100 입력 (공단 조회값 권장)</p>
+              </div>
+
+              <div class="field-group">
+                <label for="npsYearsDiff">수령 시기 선택 (조기 / 정상 / 연기)</label>
+                <select id="npsYearsDiff" class="field-control">
+                  <option value="-5">5년 조기 수령 (30% 감액)</option>
+                  <option value="-4">4년 조기 수령 (24% 감액)</option>
+                  <option value="-3">3년 조기 수령 (18% 감액)</option>
+                  <option value="-2">2년 조기 수령 (12% 감액)</option>
+                  <option value="-1">1년 조기 수령 (6% 감액)</option>
+                  <option value="0">정상 수령 (변동 없음)</option>
+                  <option value="1">1년 연기 수령 (7.2% 증액)</option>
+                  <option value="2">2년 연기 수령 (14.4% 증액)</option>
+                  <option value="3">3년 연기 수령 (21.6% 증액)</option>
+                  <option value="4">4년 연기 수령 (28.8% 증액)</option>
+                  <option value="5" selected>5년 연기 수령 (36% 증액)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="npsTargetAge">누적 비교 기준 나이 (만 나이)</label>
+                <select id="npsTargetAge" class="field-control">
+                  <option value="75">만 75세까지 누적 비교</option>
+                  <option value="80">만 80세까지 누적 비교</option>
+                  <option value="85" selected>만 85세까지 누적 비교</option>
+                  <option value="90">만 90세까지 누적 비교</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy btn-full">수령액 비교 계산하기</button>
+          </form>
+
+          <div class="calc-result" id="pensionCalcResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calc-nhis">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">② 건강보험 피부양자 기준 간단 체크기</h2>
+            <p class="section-sub">2026년 공식 기준: 연 소득 2,000만 원 이하 · 재산세 과세표준 5억 4,000만 원 이하(초과~9억 이하 시 연 소득 1,000만 원 이하)</p>
+          </div>
+        </div>
+
+        <div class="calc-card is-green">
+          <form id="nhisCalcForm">
+            <div class="calc-form-grid">
+              <div class="field-group">
+                <label for="nhisRelation">직장가입자와의 관계</label>
+                <select id="nhisRelation" class="field-control">
+                  <option value="family" selected>배우자·부모·자녀 등 (직계존비속)</option>
+                  <option value="sibling">형제·자매 (과세표준 1.8억 이하 기준)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="nhisIncome">연간 합산 소득 (만 원 단위)</label>
+                <input id="nhisIncome" class="field-control" type="number" min="0" max="50000" step="10" value="1200" />
+                <p class="field-hint">국민연금 등 공적연금 전액 + 이자·배당·근로·기타소득 합계</p>
+              </div>
+
+              <div class="field-group">
+                <label for="nhisProperty">재산세 과세표준 합계 (만 원 단위)</label>
+                <input id="nhisProperty" class="field-control" type="number" min="0" max="300000" step="100" value="35000" />
+                <p class="field-hint">※ 집값(시세) 아님! 예: 5억 4천만 원 = 54000 입력</p>
+              </div>
+
+              <div class="field-group">
+                <label for="nhisBusiness">사업소득·주택임대소득 여부</label>
+                <select id="nhisBusiness" class="field-control">
+                  <option value="none" selected>사업소득·주택임대소득 없음</option>
+                  <option value="under500_exempt">사업자 미등록 사업소득 연 500만 원 이하 (주택임대 제외)</option>
+                  <option value="over500_or_reg">사업자등록 있음 또는 사업소득 연 500만 원 초과</option>
+                  <option value="rental">주택임대소득 있음 (금액 무관 탈락 대상)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="check-item" for="nhisSpouseOver" style="margin-bottom: 18px;">
+              <input type="checkbox" id="nhisSpouseOver" />
+              <span>기혼자이며, 배우자가 소득 기준(연 2,000만 원 등)을 초과합니다.</span>
+            </label>
+
+            <button type="submit" class="btn btn-green btn-full">피부양자 기준 간단 점검하기</button>
+          </form>
+
+          <div class="calc-result" id="nhisCalcResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">출생연도별 국민연금 지급개시연령 표</h2>
+            <p class="section-sub">출처: 국민연금공단(nps.or.kr) 공식 안내</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>출생연도</th>
+                <th>정상 수령 나이</th>
+                <th>최대 조기수령 가능 나이</th>
+                <th>최대 연기 가능 나이</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1953~1956년생</td><td>만 61세</td><td>만 56세</td><td>만 66세</td></tr>
+              <tr><td>1957~1960년생</td><td>만 62세</td><td>만 57세</td><td>만 67세</td></tr>
+              <tr><td>1961~1964년생</td><td>만 63세</td><td>만 58세</td><td>만 68세</td></tr>
+              <tr><td>1965~1968년생</td><td>만 64세</td><td>만 59세</td><td>만 69세</td></tr>
+              <tr><td>1969년생 이후</td><td>만 65세</td><td>만 60세</td><td>만 70세</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-banner-navy">
+          <strong>꼭 확인하세요:</strong> 위 표와 계산기 결과는 <strong>참고용 추정치</strong>입니다.
+          개인별 가입 기간, 소득 정산 시점, 과세표준 변동에 따라 결과가 달라질 수 있으므로 반드시 공식 공단
+          (국민연금공단 <strong>1355</strong> / 국민건강보험공단 <strong>1577-1000</strong>)에서 최종 확인해 주세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">🧭 노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="oldpop.html">화·목·토 오늘의 올드팝</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+            <li><a href="https://www.nps.or.kr" target="_blank" rel="noopener noreferrer">국민연금공단 (1355) ↗</a></li>
+            <li><a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단 (1577-1000) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 계산 결과는 참고용 추정치입니다.</span>
+        <span>기준일: 2026-12-19</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/calculators.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

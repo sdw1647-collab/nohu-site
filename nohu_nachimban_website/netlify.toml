@@ -1,0 +1,28 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 보안 헤더 (프론트엔드 XSS·클릭재킹·MIME 스니핑 방지)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# 정적 자산 캐시 최적화
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# 서버리스 함수 API 경로 단축
+[[redirects]]
+  from = "/api/submit-inquiry"
+  to = "/.netlify/functions/submit-inquiry"
+  status = 200
