@@ -20,6 +20,8 @@ window.NOHU_DATA = {
   SITE_META: {
     brandName: '노후 나침반',
     tagline: '5070 시니어를 위한 쉬운 연금·건강·일상 안내소',
+    siteUrl: 'https://nohu-nachimban.netlify.app',
+    youtubeChannelUrl: 'https://www.youtube.com/@노후나침반-w3q',
     blogUrl: 'https://blog.naver.com/nohu_nachimban',
     privacyEmail: 'privacy@nohu-nachimban.example', // 배포 전 실제 운영 이메일로 변경하세요
     lastUpdated: '2026-12-19',
@@ -153,7 +155,7 @@ window.NOHU_DATA = {
   // ------------------------------------------------------------
   // 4. 시니어 건강 쇼츠 모아보기 (health.html)
   // 복붙 한 줄 추가 예시:
-  // { id: 'h7', category: '관절·근력', title: '제목', duration: '55초', summary: '한 줄 요약', keywords: ['무릎','스트레칭'], youtubeUrl: 'https://www.youtube.com/results?search_query=...' },
+  // { id: 'h7', category: '관절·근력', title: '제목', duration: '55초', summary: '한 줄 요약', keywords: ['무릎','스트레칭'], youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q' },
   // ------------------------------------------------------------
   HEALTH_SHORTS: [
     {
@@ -163,7 +165,7 @@ window.NOHU_DATA = {
       duration: '55초',
       summary: '이불 속에서 발목을 먼저 돌리고, 앉아서 30초 숨을 고른 뒤 천천히 일어나 보세요.',
       keywords: ['혈압', '아침', '혈관', '어지럼증'],
-      youtubeUrl: 'https://www.youtube.com/results?search_query=시니어+아침+혈압+일어나는법+쇼츠',
+      youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q',
     },
     {
       id: 'h2',
@@ -172,7 +174,7 @@ window.NOHU_DATA = {
       duration: '60초',
       summary: '무릎에 체중을 싣지 않고 다리를 뻗어 5초 버티는 간단한 근력 운동입니다.',
       keywords: ['무릎', '관절', '허벅지', '의자운동'],
-      youtubeUrl: 'https://www.youtube.com/results?search_query=의자에+앉아서+무릎+허벅지+운동+시니어',
+      youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q',
     },
     {
       id: 'h3',
@@ -181,7 +183,7 @@ window.NOHU_DATA = {
       duration: '50초',
       summary: '저녁 카페인 줄이기, 미지근한 족욕, 침실 조명 낮추기로 편안한 밤을 준비해 보세요.',
       keywords: ['수면', '불면', '피로', '족욕'],
-      youtubeUrl: 'https://www.youtube.com/results?search_query=5070+숙면+수면습관+쇼츠',
+      youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q',
     },
     {
       id: 'h4',
@@ -190,7 +192,7 @@ window.NOHU_DATA = {
       duration: '58초',
       summary: '두부·달걀·생선·콩처럼 소화가 편한 식품을 매 끼니 조금씩 나누어 드시는 것이 좋습니다.',
       keywords: ['단백질', '식단', '근육', '두부', '영양'],
-      youtubeUrl: 'https://www.youtube.com/results?search_query=시니어+단백질+식단+쉽게+쇼츠',
+      youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q',
     },
     {
       id: 'h5',
@@ -199,7 +201,7 @@ window.NOHU_DATA = {
       duration: '48초',
       summary: '건더기 위주로 드시고, 간은 먹기 직전에 조금씩 맞추면 염분 섭취를 덜 수 있습니다.',
       keywords: ['나트륨', '국물', '혈압', '식습관'],
-      youtubeUrl: 'https://www.youtube.com/results?search_query=국물+나트륨+줄이는+법+건강+쇼츠',
+      youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q',
     },
     {
       id: 'h6',
@@ -208,7 +210,7 @@ window.NOHU_DATA = {
       duration: '52초',
       summary: '욕실 미끄럼 방지 매트, 침대 옆 작은 조명, 현관 앞 손잡이 위치만 살펴봐도 안전합니다.',
       keywords: ['낙상', '안전', '욕실', '겨울'],
-      youtubeUrl: 'https://www.youtube.com/results?search_query=시니어+집안+낙상+예방+체크+쇼츠',
+      youtubeUrl: 'https://www.youtube.com/@노후나침반-w3q',
     },
   ],
 
