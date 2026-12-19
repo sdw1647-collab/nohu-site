@@ -390,14 +390,15 @@
     }
   }
 
-  // 9. 오늘의 올드팝(oldpop.html) 화·목·토 라운지 렌더링
+    // 9. 오늘의 올드팝(oldpop.html) 월~토 라운지 렌더링
   function renderOldpopPage() {
     const grid = document.getElementById('oldpopGrid');
     const filterWrap = document.getElementById('oldpopDayFilters');
     const data = window.NOHU_DATA;
     if (!grid || !data || !Array.isArray(data.OLDPOP_LIST)) return;
 
-    const days = ['전체', '화요일', '목요일', '토요일'];
+    const days = ['전체', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
     let activeDay = '전체';
 
     if (filterWrap) {
