@@ -620,7 +620,8 @@
       }
     });
         // 하단(푸터) 올드팝 메뉴 문구 자동 갱신 (6개 페이지 공통: 화·목·토 -> 월~토)
-    document.querySelectorAll('.site-footer .footer-links a[href="oldpop.html"]').forEach((a) => {
+        document.querySelectorAll('.site-footer a[href*="oldpop"]').forEach((a) => {
+
       a.textContent = '월~토 오늘의 올드팝';
     });
 
