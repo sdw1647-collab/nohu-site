@@ -11,29 +11,30 @@
  * ============================================================ */
 
 :root {
-  --bg: #faf8f4;
+  --bg: #fbf9f4;
   --surface: #ffffff;
-  --navy: #1b365d;
-  --navy-dark: #122643;
-  --navy-soft: #edf2f7;
-  --gold: #c58f28;
-  --gold-hover: #b27f1f;
-  --gold-soft: #fbf4e4;
-  --green: #2e6f4e;
-  --green-soft: #ebf4ef;
-  --text: #222831;
-  --text-muted: #4a5568;
-  --border: #dfd9ce;
+  --navy: #1b4332;
+  --navy-dark: #112d21;
+  --navy-soft: #eaf2ee;
+  --gold: #c89d46;
+  --gold-hover: #b68b36;
+  --gold-soft: #f7f1e1;
+  --green: #2d6a4f;
+  --green-soft: #e8f3ed;
+  --text: #1f2924;
+  --text-muted: #4a5851;
+  --border: #e3ddd0;
   --danger: #9b2c2c;
-  --danger-soft: #fff5f5;
-  --radius: 16px;
-  --radius-sm: 12px;
-  --shadow: 0 4px 16px rgba(27, 54, 93, 0.06);
-  --shadow-hover: 0 8px 24px rgba(27, 54, 93, 0.12);
+  --danger-soft: #fdf3f3;
+  --radius: 18px;
+  --radius-sm: 14px;
+  --shadow: 0 10px 30px rgba(27, 67, 50, 0.06);
+  --shadow-hover: 0 16px 38px rgba(27, 67, 50, 0.12);
   --max-width: 1120px;
   --base-font-size: 17px;
   --font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
+
 
 /* 글씨 크기 조절 상태 */
 html[data-font-size="17"] {
