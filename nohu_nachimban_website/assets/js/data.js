@@ -11,7 +11,7 @@
  * 1. 연금·건보료 6탭 요약 추가/수정 -> PENSION_TABS
  * 2. 시니어 건강 쇼츠 추가/수정       -> HEALTH_SHORTS
  * 3. 부모님과 함께 보는 체크리스트    -> HEALTH_CHECKLIST
- * 4. 화·목·토 오늘의 올드팝 추가/수정 -> OLDPOP_LIST
+ * 4. 월~토 오늘의 올드팝 추가/수정 -> OLDPOP_LIST
  * 5. 홈 '오늘의 핵심 요약' & 블로그 링크 -> TODAY_HIGHLIGHTS / BLOG_POSTS
  */
 
@@ -230,71 +230,111 @@ window.NOHU_DATA = {
   ],
 
   // ------------------------------------------------------------
-  // 6. 화·목·토 오늘의 올드팝 라운지 (oldpop.html)
-  // ★ 샘플 곡 데이터는 아래 한 줄씩 복사·수정하여 쉽게 교체할 수 있습니다.
+  // 6. 월~토 오늘의 올드팝 라운지 (oldpop.html)
+  // ★ 단톡방에 실제 공유한 곡(#01~#10)을 최신 회차부터 모아 두었습니다.
   // 복붙 예시:
-  // { id: 'p7', day: '화요일', mood: '따뜻한 저녁', title: '곡 제목', artist: '가수명', year: '1970년대', story: '한 줄 감상 안내', youtubeUrl: 'https://www.youtube.com/results?search_query=...' },
+  // { id: 'p11', day: '월요일', mood: '따뜻한 저녁', title: '#11 곡 제목', artist: '가수명', year: '1970년대', story: '한 줄 감상 안내', youtubeUrl: 'https://www.youtube.com/watch?v=...' }
   // ------------------------------------------------------------
   OLDPOP_LIST: [
     {
-      id: 'p1',
-      day: '화요일',
-      mood: '포근한 회상',
-      title: 'Yesterday',
-      artist: 'The Beatles',
-      year: '1965',
-      story: '잔잔한 기타 선율로 지친 하루를 부드럽게 마무리하기 좋은 영원한 명곡입니다.',
-      youtubeUrl: 'https://www.youtube.com/results?search_query=The+Beatles+Yesterday',
-    },
-    {
-      id: 'p2',
-      day: '화요일',
-      mood: '따뜻한 위로',
-      title: 'Bridge Over Troubled Water',
-      artist: 'Simon & Garfunkel',
-      year: '1970',
-      story: '마음이 분주한 날, 편안한 피아노와 목소리가 든든한 쉼이 되어 줍니다.',
-      youtubeUrl: 'https://www.youtube.com/results?search_query=Simon+and+Garfunkel+Bridge+Over+Troubled+Water',
-    },
-    {
-      id: 'p3',
-      day: '목요일',
-      mood: '잔잔한 산책',
-      title: 'Moon River',
-      artist: 'Audrey Hepburn / Andy Williams',
-      year: '1961',
-      story: '따뜻한 차 한 잔 곁에 두고 천천히 듣기 좋은 영화 속 대표 선율입니다.',
-      youtubeUrl: 'https://www.youtube.com/results?search_query=Moon+River+Andy+Williams',
-    },
-    {
-      id: 'p4',
-      day: '목요일',
-      mood: '그리운 추억',
-      title: 'Close To You',
-      artist: 'Carpenters',
-      year: '1970',
-      story: '맑고 부드러운 음색으로 젊은 시절 라디오의 기억을 떠올리게 합니다.',
-      youtubeUrl: 'https://www.youtube.com/results?search_query=Carpenters+Close+To+You',
-    },
-    {
-      id: 'p5',
+      id: 'p10',
       day: '토요일',
-      mood: '기분 좋은 주말',
-      title: 'What A Wonderful World',
-      artist: 'Louis Armstrong',
-      year: '1967',
-      story: '일상의 소소한 풍경에 고마움을 느끼게 해 주는 따뜻한 주말 추천곡입니다.',
-      youtubeUrl: 'https://www.youtube.com/results?search_query=Louis+Armstrong+What+A+Wonderful+World',
+      mood: '경쾌한 주말',
+      title: '#10 Sultans of Swing',
+      artist: 'Dire Straits',
+      year: '1978',
+      story: '런던의 작은 펍에서 본 무명 밴드의 연주에서 영감을 얻은 곡으로, 손끝이 저절로 리듬을 타는 경쾌한 기타 선율이 주말을 신나게 합니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=h0ffIJ7ZO4U',
+    },
+    {
+      id: 'p9',
+      day: '금요일',
+      mood: '따뜻한 우정',
+      title: "#09 You've Got a Friend",
+      artist: 'Carole King',
+      year: '1971',
+      story: '힘든 날 곁을 지켜 주는 친구를 떠올리게 하는 따뜻한 곡으로, 캐럴 킹이 직접 쓰고 불러 많은 이들의 마음을 위로했습니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=eAR_Ff5A8Rk',
+    },
+    {
+      id: 'p8',
+      day: '목요일',
+      mood: '겨울 추억',
+      title: '#08 Last Christmas',
+      artist: 'Wham!',
+      year: '1984',
+      story: '겨울이면 어김없이 생각나는 크리스마스 명곡으로, 스무 살 조지 마이클이 만든 산뜻한 멜로디가 오래도록 사랑받고 있습니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=1AqeRd-VMxU',
+    },
+    {
+      id: 'p7',
+      day: '수요일',
+      mood: '담백한 록',
+      title: '#07 Have You Ever Seen the Rain',
+      artist: 'Creedence Clearwater Revival',
+      year: '1971',
+      story: '화창한 날 내리는 비를 보며 밴드 안팎의 어려움을 담담하게 그린 곡으로, 맑은 멜로디 속에 깊은 이야기가 배어 있습니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=u1V8YRJnr4Q',
     },
     {
       id: 'p6',
+      day: '화요일',
+      mood: '부드러운 선율',
+      title: '#06 It Never Rains in Southern California',
+      artist: 'Albert Hammond',
+      year: '1972',
+      story: '꿈을 안고 캘리포니아에 간 청년의 씁쓸한 이야기를 부드러운 목소리와 멜로디로 담은 곡입니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=meDpNwem0Vo',
+    },
+    {
+      id: 'p5',
+      day: '월요일',
+      mood: '월요일 응원',
+      title: '#05 Monday, Monday',
+      artist: 'The Mamas & The Papas',
+      year: '1966',
+      story: '월요일 아침의 설렘과 수고로움을 경쾌한 화음으로 풀어낸 곡으로, 한 주의 시작을 가볍게 열어 줍니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=h81Ojd3d2rY',
+    },
+    {
+      id: 'p4',
+      day: '일요일',
+      mood: '밝은 일요일',
+      title: '#04 Beautiful Sunday',
+      artist: 'Daniel Boone',
+      year: '1972',
+      story: '상쾌한 멜로디와 밝은 목소리로 일요일 아침을 기분 좋게 깨워 주는 곡입니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=exjLe4xQsE8',
+    },
+    {
+      id: 'p3',
       day: '토요일',
-      mood: '경쾌한 드라이브',
-      title: 'Take Me Home, Country Roads',
-      artist: 'John Denver',
-      year: '1971',
-      story: '가족과 함께 차 안에서 흥얼거리기 좋은 포근하고 밝은 분위기의 곡입니다.',
-      youtubeUrl: 'https://www.youtube.com/results?search_query=John+Denver+Take+Me+Home+Country+Roads',
+      mood: '따스한 햇살',
+      title: '#03 Here Comes the Sun',
+      artist: 'The Beatles',
+      year: '1969',
+      story: '어두웠던 겨울을 지나 다시 찾아온 봄 햇살을 기리며 조지 해리슨이 쓴 곡으로, 따스한 기타 소리가 마음까지 녹여 줍니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=KQetemT1sWc',
+    },
+    {
+      id: 'p2',
+      day: '금요일',
+      mood: '깊은 위로',
+      title: '#02 Bridge over Troubled Water',
+      artist: 'Simon & Garfunkel',
+      year: '1970',
+      story: '마음이 흔들리는 날, 조용히 손을 잡아 주는 듯한 목소리와 피아노가 든든한 위로가 되어 줍니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=4G-YQA_bsOU',
+    },
+    {
+      id: 'p1',
+      day: '목요일',
+      mood: '잔잔한 비',
+      title: '#01 Rain',
+      artist: 'José Feliciano',
+      year: '1969',
+      story: '잔잔한 기타와 부드러운 목소리로 창밖의 비를 천천히 바라보게 만드는 곡입니다.',
+      youtubeUrl: 'https://www.youtube.com/watch?v=SlLzUp2lt4Q',
     },
   ],
 };
