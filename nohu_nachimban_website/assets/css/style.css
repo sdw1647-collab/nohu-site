@@ -277,7 +277,8 @@ textarea {
  * 히어로 & 페이지 배너
  * ------------------------------------------------------------ */
 .hero {
-  background: linear-gradient(135deg, #1b365d 0%, #24487a 100%);
+    background: linear-gradient(135deg, #112d21 0%, #1b4332 60%, #2d6a4f 100%);
+
   color: #ffffff;
   padding: 48px 0 54px;
   border-bottom: 5px solid var(--gold);
