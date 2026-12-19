@@ -573,13 +573,50 @@
     });
   }
 
-  // 11. 사이트 공통 정보(개인정보 이메일 등) 반영
+  // 11. 사이트 공통 정보(개인정보 이메일·공식 블로그·유튜브 채널 링크 등) 반영
   function applySiteMeta() {
     const meta = window.NOHU_DATA && window.NOHU_DATA.SITE_META;
     if (!meta) return;
     document.querySelectorAll('[data-meta="privacyEmail"]').forEach((el) => {
       el.textContent = meta.privacyEmail;
       if (el.tagName === 'A') el.href = `mailto:${meta.privacyEmail}`;
+    });
+
+    const blogUrl = meta.blogUrl || 'https://blog.naver.com/nohu_nachimban';
+    const youtubeChannelUrl =
+      meta.youtubeChannelUrl || 'https://www.youtube.com/@노후나침반-w3q';
+
+    // 하단(푸터) 네이버 블로그 링크 동기화 및 유튜브 채널 링크 자동 추가 (6개 페이지 공통)
+    document.querySelectorAll('.site-footer .footer-links').forEach((list) => {
+      const blogLink = list.querySelector('a[href*="blog.naver.com"]');
+      if (!blogLink) return;
+      blogLink.href = blogUrl;
+
+      const existingYt = list.querySelector(
+        'a[data-channel="youtube"], a[href*="youtube.com"]'
+      );
+      if (existingYt) {
+        existingYt.href = youtubeChannelUrl;
+        return;
+      }
+
+      const li = document.createElement('li');
+      const ytLink = document.createElement('a');
+      ytLink.href = youtubeChannelUrl;
+      ytLink.target = '_blank';
+      ytLink.rel = 'noopener noreferrer';
+      ytLink.setAttribute('data-channel', 'youtube');
+      ytLink.textContent =
+        blogLink && blogLink.textContent.includes('노후 나침반')
+          ? '노후 나침반 유튜브 채널 ↗'
+          : '유튜브 채널 ↗';
+      li.appendChild(ytLink);
+
+      if (blogLink && blogLink.parentElement && blogLink.parentElement.parentElement === list) {
+        blogLink.parentElement.insertAdjacentElement('afterend', li);
+      } else {
+        list.appendChild(li);
+      }
     });
   }
 
