@@ -1018,7 +1018,7 @@
     var noteEl = document.getElementById('welcomeNote');
     var barEl = document.getElementById('welcomeProgressBar');
     var LEAVE_MS = 580;
-    var COUNTDOWN_MS = 4000;
+    var COUNTDOWN_MS = 5000;
     var COUNTDOWN_TEXT = '초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)';
     var leaveTimer = null;
     var rafId = null;
