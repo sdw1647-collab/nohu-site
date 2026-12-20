@@ -15,7 +15,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -24,12 +24,12 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 (선택값 자동 저장)</span>
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 · 선택값 자동 저장</span>
       <div class="font-controls" role="group" aria-label="글씨 크기 조절">
         <span class="font-label">글씨 크기</span>
-        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 17px</button>
-        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 20px</button>
-        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 23px</button>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 크기</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 보기</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 보기</button>
       </div>
     </div>
   </div>
@@ -37,7 +37,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">🧭</span>
+        <img class="brand-emblem" src="assets/img/compass-emblem.png" alt="" width="54" height="54" />
         <span class="brand-text">
           노후 나침반
           <small>5070 연금·건강·일상 안내소</small>
@@ -70,6 +70,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">개인정보 안내</span>
             <h2 class="section-title">1. 개인정보처리방침</h2>
             <p class="section-sub">시행일: 2026년 12월 19일</p>
           </div>
@@ -126,6 +127,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">공식 출처</span>
             <h2 class="section-title">2. 공식 출처 목록 (2026~2027년 기준)</h2>
             <p class="section-sub">제도 변경 시 아래 공식 기관 발표를 우선 기준으로 삼아 주세요.</p>
           </div>
@@ -187,6 +189,7 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="section-kicker">면책 안내</span>
             <h2 class="section-title">3. 의료 · 금융 · 법령 면책 안내</h2>
           </div>
         </div>
@@ -206,7 +209,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand">🧭 노후 나침반</p>
+          <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png" alt="" width="36" height="36" />노후 나침반</p>
           <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
           <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
         </div>

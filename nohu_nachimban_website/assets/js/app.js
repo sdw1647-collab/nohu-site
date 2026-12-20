@@ -147,6 +147,54 @@
       .replace(/'/g, '&#39;');
   }
 
+  // 5-1. 유튜브 링크에서 영상 ID 추출 (youtu.be / shorts / watch / embed 모두 지원)
+  function getYouTubeInfo(url) {
+    if (!url) return null;
+    const raw = String(url).trim();
+    const patterns = [
+      /youtu\.be\/([A-Za-z0-9_-]{11})/,
+      /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/,
+      /youtube\.com\/watch\?[^#]*\bv=([A-Za-z0-9_-]{11})/,
+      /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/,
+      /youtube\.com\/live\/([A-Za-z0-9_-]{11})/,
+    ];
+    for (const re of patterns) {
+      const m = raw.match(re);
+      if (m) {
+        return { id: m[1], isShort: /\/shorts\//i.test(raw) };
+      }
+    }
+    return null;
+  }
+
+  // 5-2. 유튜브 썸네일 + 재생 아이콘 배지 HTML (썸네일이 없으면 빈 문자열)
+  function buildThumbHtml(url, titleText) {
+    const info = getYouTubeInfo(url);
+    if (!info) return '';
+    const thumbUrl = `https://i.ytimg.com/vi/${info.id}/hqdefault.jpg`;
+    const altText = titleText ? `${titleText} 영상 썸네일` : '유튜브 영상 썸네일';
+    return `
+      <div class="card-thumb ${info.isShort ? 'is-shorts' : 'is-landscape'}">
+        <img src="${thumbUrl}" alt="${esc(altText)}" loading="lazy" decoding="async" />
+        <span class="play-badge" aria-hidden="true"></span>
+      </div>
+    `;
+  }
+
+  // 썸네일 이미지 로드 실패 시 대체 배경 표시
+  document.addEventListener(
+    'error',
+    function (e) {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.closest && t.closest('.card-thumb')) {
+        const box = t.closest('.card-thumb');
+        box.classList.add('is-fallback');
+        t.style.display = 'none';
+      }
+    },
+    true
+  );
+
   // 6. 홈(index.html) 오늘의 핵심 요약 & 최신 블로그 렌더링
   function renderHomeHighlights() {
     const data = window.NOHU_DATA;
@@ -155,11 +203,18 @@
     const highlightBox = document.getElementById('todayHighlights');
     if (highlightBox && Array.isArray(data.TODAY_HIGHLIGHTS)) {
       highlightBox.innerHTML = data.TODAY_HIGHLIGHTS.map(
-        (item) => `
+        (item, idx) => `
           <a class="summary-card" href="${esc(item.link)}">
-            <span class="pill pill-gold">${esc(item.tag)}</span>
-            <h3>${esc(item.title)}</h3>
-            <p>${esc(item.summary)}</p>
+            ${buildThumbHtml(item.youtubeUrl, item.title)}
+            <div class="card-body">
+              <div class="list-card-meta">
+                <span class="summary-index">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="pill pill-gold">${esc(item.tag)}</span>
+              </div>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.summary)}</p>
+              <span class="card-link-label">자세히 보기 →</span>
+            </div>
           </a>
         `
       ).join('');
@@ -298,19 +353,22 @@
         grid.innerHTML = filtered
           .map(
             (item) => `
-              <article class="content-card">
-                <div class="list-card-meta">
-                  <span class="pill pill-green">${esc(item.category)}</span>
-                  <span class="meta-date">${esc(item.duration)}</span>
+              <article class="content-card shorts-card">
+                ${buildThumbHtml(item.youtubeUrl, item.title)}
+                <div class="card-body">
+                  <div class="list-card-meta">
+                    <span class="pill pill-green">${esc(item.category)}</span>
+                    <span class="meta-date">${esc(item.duration)}</span>
+                  </div>
+                  <h3>${esc(item.title)}</h3>
+                  <p>${esc(item.summary)}</p>
+                  <div class="keyword-row">
+                    ${(item.keywords || []).map((k) => `<span class="kw-tag">#${esc(k)}</span>`).join('')}
+                  </div>
+                  <a class="btn btn-outline-navy btn-full" href="${esc(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
+                    유튜브에서 관련 쇼츠 보기 ↗
+                  </a>
                 </div>
-                <h3>${esc(item.title)}</h3>
-                <p>${esc(item.summary)}</p>
-                <div class="keyword-row">
-                  ${(item.keywords || []).map((k) => `<span class="kw-tag">#${esc(k)}</span>`).join('')}
-                </div>
-                <a class="btn btn-outline-navy btn-full" href="${esc(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-                  유튜브에서 관련 쇼츠 보기 ↗
-                </a>
               </article>
             `
           )
@@ -432,17 +490,20 @@
         .map(
           (song) => `
             <article class="content-card oldpop-card">
-              <div class="list-card-meta">
-                <span class="pill pill-gold">${esc(song.day)}</span>
-                <span class="pill pill-navy">${esc(song.mood)}</span>
-                <span class="meta-date">${esc(song.year)}</span>
+              ${buildThumbHtml(song.youtubeUrl, song.title)}
+              <div class="card-body">
+                <div class="list-card-meta">
+                  <span class="pill pill-gold">${esc(song.day)}</span>
+                  <span class="pill pill-navy">${esc(song.mood)}</span>
+                  <span class="meta-date">${esc(song.year)}</span>
+                </div>
+                <h3>${esc(song.title)}</h3>
+                <p class="oldpop-artist">${esc(song.artist)}</p>
+                <p>${esc(song.story)}</p>
+                <a class="btn btn-gold btn-full" href="${esc(song.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
+                  유튜브에서 듣기 ↗
+                </a>
               </div>
-              <h3>${esc(song.title)}</h3>
-              <p class="oldpop-artist">${esc(song.artist)}</p>
-              <p>${esc(song.story)}</p>
-              <a class="btn btn-gold btn-full" href="${esc(song.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-                유튜브에서 듣기 ↗
-              </a>
             </article>
           `
         )
