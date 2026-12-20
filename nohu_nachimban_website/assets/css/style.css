@@ -2055,7 +2055,7 @@ table.data-table tr:last-child th {
  * ------------------------------------------------------------ */
 .safety-hotlines {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
   margin: 0 0 10px;
 }
@@ -2084,11 +2084,12 @@ table.data-table tr:last-child th {
 
 .safety-hotline .num {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: clamp(1.05rem, 7vw, 1.5rem);
   font-weight: 900;
   color: var(--gold-light);
   line-height: 1.25;
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .safety-hotline .who {
@@ -2600,7 +2601,26 @@ table.data-table tr:last-child th {
     padding: 16px 16px;
   }
   .safety-hotlines {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .safety-hotline {
+    display: grid;
+    grid-template-columns: minmax(4.8em, auto) 1fr;
+    align-items: center;
+    column-gap: 14px;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: none;
+    border-left: 5px solid var(--gold);
+  }
+  .safety-hotline .num {
+    grid-row: 1 / span 2;
+    text-align: center;
+  }
+  .safety-hotline .who,
+  .safety-hotline .what {
+    grid-column: 2;
   }
   .safety-forbidden {
     grid-template-columns: 1fr;
