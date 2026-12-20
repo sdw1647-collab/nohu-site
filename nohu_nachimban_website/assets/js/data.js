@@ -33,7 +33,7 @@ window.NOHU_DATA = {
   // ------------------------------------------------------------
   // 1. 네이버 블로그 전체 글 (blog.html 보관함 · 홈 index.html 주제별 최신 6편 · pension.html/health.html 관련 글 자동 연동)
   //    ★ 네이버 블로그 RSS(rss.blog.naver.com/nohu_nachimban.xml)에서 확인된 실제 제목·날짜·주소만 최신순으로 모았습니다 (2026-12-20 기준 50편).
-  //    category 는 '연금·기초연금' / '건보료·세금·혜택' / '시니어 건강' / '생활·AI·기타' 중 하나로 적어 주세요.
+  //    category 는 '연금·기초연금' / '건보료·세금·혜택' / '자산·투자' / '시니어 건강' / '생활·AI·기타' 중 하나로 적어 주세요.
   // 복붙 예시: { category: '시니어 건강', title: '글 제목', date: '2026.12.19', url: 'https://blog.naver.com/nohu_nachimban/글번호' },
   // ------------------------------------------------------------
   BLOG_POSTS: [
@@ -158,7 +158,7 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224368153010',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '은퇴 후 30년 자산 수성 전략! 왜 5070 세대에 S&P 500이 필수일까?(원금 보존과 수익을 동시에? 시니어 맞춤형 미국 주식 ETF 투자 비법)',
       date: '2026.07.28',
       url: 'https://blog.naver.com/nohu_nachimban/224360147238',
@@ -212,7 +212,7 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224320033408',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '밤잠 설치는 주식은 그만! 안전하고 든든한 2026년 은퇴 자산 관리 완벽 가이드(5070 세대 필독! 수수료 0.1% 아껴서 노후 자금 3,500만 원 늘리는 비결)',
       date: '2026.06.16',
       url: 'https://blog.naver.com/nohu_nachimban/224317831534',
@@ -224,13 +224,13 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224311440842',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '5070 은퇴 후 \'월배당 파이프라인\'으로 제2의 월급 만드는 법: 2026 건보료·개편 완벽 가이드(원금 까먹는 고배당은 독(毒)! 시니어를 위한 2026 안전한 월배당 ETF',
       date: '2026.05.27',
       url: 'https://blog.naver.com/nohu_nachimban/224298138555',
     },
     {
-      category: '생활·AI·기타',
+      category: '연금·기초연금',
       title: '5070 연금 계좌 비상! 나스닥 100 지수 40년 만의 개편과 은퇴 자산 지키는 법(내가 묻어둔 ISA·연금 속 나스닥 100, 5월 1일부터 바뀌는 4대 변화 총정리)',
       date: '2026.05.22',
       url: 'https://blog.naver.com/nohu_nachimban/224293213572',
@@ -242,7 +242,7 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224289957521',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '2026년, 예금만 하기엔 아까운 이유? 5070을 위한 \'제2의 월급\' 채권 투자법("원금은 지키고 이자는 따박따박" 시니어를 위한 2026 채권 투자 골든타임)',
       date: '2026.05.14',
       url: 'https://blog.naver.com/nohu_nachimban/224285032547',
@@ -272,13 +272,13 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224272591514',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '"내 돈이 나보다 먼저 죽으면 어쩌나?" 인플레이션과 하락장을 이기는 4% 인출의 마법(26년 초고령사회 생존법: \'모으는 노후\'에서 \'나오는 노후\'로 갈아타는 3단계 핵심 전략)',
       date: '2026.04.30',
       url: 'https://blog.naver.com/nohu_nachimban/224270410385',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '"집만 한 채 있는데 어쩌죠?" 5070 세대를 위한 노후 자금 리모델링 전략(대한민국 평균의 배신! 내 진짜 노후 자산과 매달 120만 원 채우는 법)',
       date: '2026.04.29',
       url: 'https://blog.naver.com/nohu_nachimban/224268873599',
@@ -320,7 +320,7 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224256624261',
     },
     {
-      category: '생활·AI·기타',
+      category: '자산·투자',
       title: '월 500만 원 현금흐름 만들기! 시니어를 위한 2026 노후 자산 필승 전략(2026년 달라지는 연금 제도, 모르면 손해 보는 \'은퇴 귀족\'의 비밀)',
       date: '2026.04.18',
       url: 'https://blog.naver.com/nohu_nachimban/224256564171',
