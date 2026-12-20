@@ -30,7 +30,7 @@ window.NOHU_DATA = {
     privacyEmail: 'sdw1647@gmail.com', // 운영자 이메일 (개인정보 수정·삭제 요청 접수)
     inquiryFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScQR1cT6LGiyH6G5VtnqvT0pw98l8IkuSAWqEcbONqrCgzpCg/viewform', // 질문·주제 제안 구글 설문지
     sixTabHubUrl: 'https://sdw1647-collab.github.io/', // 한눈에 보는 6탭 모바일 요약집 (GitHub Pages)
-    lastUpdated: '2026-12-20', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
+    lastUpdated: '2026-12-21', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
   },
 
   // ------------------------------------------------------------
@@ -713,11 +713,21 @@ window.NOHU_DATA = {
 
   // ------------------------------------------------------------
   // 6. 월~토 오늘의 올드팝 라운지 (oldpop.html)
-  // ★ 단톡방에 실제 공유한 곡(#01~#10)을 최신 회차부터 모아 두었습니다.
+  // ★ 단톡방에 실제 공유한 곡(#01~#11)을 최신 회차부터 모아 두었습니다.
   // 복붙 예시:
   // { id: 'p11', day: '월요일', mood: '따뜻한 저녁', title: '#11 곡 제목', artist: '가수명', year: '1970년대', story: '한 줄 감상 안내', youtubeUrl: 'https://www.youtube.com/watch?v=...' }
   // ------------------------------------------------------------
   OLDPOP_LIST: [
+    {
+      id: 'p11',
+      day: '월요일',
+      mood: '신나는 아침',
+      title: '#11 September',
+      artist: 'Earth, Wind & Fire',
+      year: '1978',
+      story: "후렴 '바디야'를 두고 작사가와 티격태격한 끝에 그루브가 가사를 이긴 1978년 명곡으로, '흐린 날은 없었지'라는 밝은 후렴이 맑은 아침을 신나게 깨웁니다.",
+      youtubeUrl: 'https://www.youtube.com/watch?v=Gs069dndIYk',
+    },
     {
       id: 'p10',
       day: '토요일',
