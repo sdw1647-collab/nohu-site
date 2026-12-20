@@ -205,7 +205,7 @@ h3,
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 253, 249, 0.97);
+  background-color: #fffdf9;
   border-bottom: 1px solid var(--border);
   box-shadow: 0 2px 16px rgba(22, 42, 69, 0.06);
 }
@@ -338,9 +338,11 @@ h3,
   width: 500px;
   height: 500px;
   background: url("../img/compass-emblem.png") center / contain no-repeat;
-  opacity: 0.12;
+  opacity: 0.14;
   pointer-events: none;
   border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 70%);
 }
 
 .hero-inner {
@@ -561,9 +563,11 @@ h3,
   width: 220px;
   height: 220px;
   background: url("../img/compass-emblem.png") center / contain no-repeat;
-  opacity: 0.2;
+  opacity: 0.26;
   border-radius: 50%;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 70%);
 }
 
 .page-banner .container {
@@ -1027,11 +1031,10 @@ h3,
 /* 재생 아이콘 배지 */
 .play-badge {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
+  right: 14px;
+  bottom: 14px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: var(--gold);
   border: 3px solid rgba(255, 255, 255, 0.92);
@@ -1048,17 +1051,41 @@ h3,
   display: block;
   width: 0;
   height: 0;
-  margin-left: 5px;
+  margin-left: 4px;
   border-style: solid;
-  border-width: 11px 0 11px 18px;
+  border-width: 9px 0 9px 15px;
   border-color: transparent transparent transparent #142033;
+}
+
+/* 세로 쇼츠 카드는 가운데 중앙에 큰 배지 */
+.card-thumb.is-shorts .play-badge {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+}
+
+.card-thumb.is-shorts .play-badge::before {
+  margin-left: 5px;
+  border-width: 11px 0 11px 18px;
 }
 
 .summary-card:hover .play-badge,
 .oldpop-card:hover .play-badge,
 .shorts-card:hover .play-badge {
-  transform: translate(-50%, -50%) scale(1.08);
   background: var(--gold-light);
+}
+
+.oldpop-card:hover .play-badge,
+.summary-card:hover .card-thumb.is-landscape .play-badge {
+  transform: scale(1.08);
+}
+
+.shorts-card:hover .play-badge {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 /* 썸네일을 불러오지 못했을 때의 대체 배경 */
