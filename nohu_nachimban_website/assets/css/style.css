@@ -76,6 +76,16 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* 한글 단어 중간 끊김 방지(가상자/산 유예, 체크/기, 3가/지, 주의사/항 등) */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 긴 URL·이메일·코드처럼 공백 없는 문자열만 넘침 방지용으로 어디서든 줄바꿈 허용 */
+a[href^="http"]:not(.btn),
+code,
+.url-text {
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -1067,20 +1077,24 @@ h3,
   border-color: transparent transparent transparent #142033;
 }
 
-/* 세로 쇼츠 카드는 가운데 중앙에 큰 배지 */
+/* 세로 쇼츠 카드는 포스터의 핵심 문구(-20% 등)를 가리지 않도록 오른쪽 아래에 작게 배치 */
 .card-thumb.is-shorts .play-badge {
-  left: 50%;
-  top: 50%;
-  right: auto;
-  bottom: auto;
-  transform: translate(-50%, -50%);
-  width: 62px;
-  height: 62px;
+  left: auto;
+  top: auto;
+  right: 14px;
+  bottom: 14px;
+  transform: none;
+  width: 48px;
+  height: 48px;
+  background: rgba(200, 138, 43, 0.88);
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
 }
 
 .card-thumb.is-shorts .play-badge::before {
-  margin-left: 5px;
-  border-width: 11px 0 11px 18px;
+  margin-left: 4px;
+  border-width: 8px 0 8px 13px;
 }
 
 .summary-card:hover .play-badge,
@@ -1094,8 +1108,13 @@ h3,
   transform: scale(1.08);
 }
 
+.card-thumb.is-shorts:hover .play-badge {
+  background: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
 .shorts-card:hover .play-badge {
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: scale(1.08);
 }
 
 /* 썸네일을 불러오지 못했을 때의 대체 배경 */
