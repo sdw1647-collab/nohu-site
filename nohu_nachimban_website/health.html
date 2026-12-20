@@ -18,6 +18,501 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261220-13" />
+  <style>
+    /* ============================================================
+     * 🩺 30초 내 혈압·생활습관 자가체크 (health.html 전용)
+     * - 아이보리·네이비·골드·딥그린 톤, 시니어 큰 글씨·큰 터치 버튼
+     * - 서버 없이 브라우저 안에서만 계산하며 입력값은 저장·전송하지 않음
+     * ============================================================ */
+    .selfcheck-section {
+      scroll-margin-top: 110px;
+    }
+    .selfcheck-section [hidden] {
+      display: none !important;
+    }
+    .selfcheck-section .section-sub strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .sc-privacy-pill {
+      align-self: flex-end;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+    }
+    .sc-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .sc-card {
+      background:
+        radial-gradient(520px 220px at 100% 0%, rgba(200, 138, 43, 0.12), transparent 65%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--green);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 응답 진행 막대 */
+    .sc-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .sc-progress-text {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .sc-progress-text.is-complete {
+      color: var(--green-dark);
+    }
+    .sc-progress-track {
+      height: 12px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .sc-progress-fill {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, #2f8a6b 100%);
+      transition: width 0.35s ease;
+    }
+
+    /* 질문 목록 */
+    .sc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .sc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      scroll-margin-top: 120px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sc-item.is-answered {
+      background: #fffdf8;
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .sc-q {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0;
+    }
+    .sc-num {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(30, 107, 82, 0.22);
+    }
+    .sc-q-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* 큰 터치 버튼: 예 / 아니오 */
+    .sc-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sc-choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 64px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.3;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+    }
+    .sc-choice:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-dark);
+    }
+    .sc-choice:active {
+      transform: translateY(1px);
+    }
+    .sc-choice-mark {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .sc-choice-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .sc-choice-main {
+      font-size: 1.14rem;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .sc-choice-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.35;
+      opacity: 0.88;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .sc-choice--yes.is-selected,
+    .sc-choice--yes.is-selected:hover {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(30, 107, 82, 0.26);
+    }
+    .sc-choice--no.is-selected,
+    .sc-choice--no.is-selected:hover {
+      background: var(--navy);
+      border-color: var(--navy-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(22, 42, 69, 0.24);
+    }
+    .sc-choice.is-selected .sc-choice-mark {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--green);
+    }
+    .sc-choice--no.is-selected .sc-choice-mark {
+      color: var(--navy);
+    }
+
+    /* 결과 바로 보기 */
+    .sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .sc-submit {
+      flex: 1 1 260px;
+      min-height: 60px;
+      font-size: 1.08rem;
+    }
+    .sc-hint {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* 결과 카드 */
+    .sc-result {
+      margin-top: 24px;
+      padding: 24px;
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #edf6f1 0%, #ffffff 70%);
+      box-shadow: 0 12px 28px rgba(30, 107, 82, 0.12);
+      scroll-margin-top: 120px;
+      outline: none;
+    }
+    .sc-result:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .sc-result-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+    .sc-result-info {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .sc-score {
+      flex: 0 0 auto;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-light);
+      background: radial-gradient(circle at 35% 28%, #2f8f6f 0%, var(--green) 55%, var(--green-dark) 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.05;
+      box-shadow: 0 8px 18px rgba(30, 107, 82, 0.28), inset 0 0 0 4px rgba(255, 255, 255, 0.24);
+    }
+    .sc-score-num {
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      font-weight: 900;
+    }
+    .sc-score-unit {
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0.96;
+    }
+    .sc-result .pill {
+      margin-bottom: 8px;
+    }
+    .sc-grade {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--navy);
+    }
+    .sc-grade-desc {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .sc-partial-note {
+      display: inline-block;
+      margin: 12px 0 0;
+      padding: 7px 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #5a4312;
+    }
+    .sc-result[data-level="great"] {
+      border-color: var(--green);
+    }
+    .sc-result[data-level="start"] {
+      border-color: var(--gold-dark);
+      background: linear-gradient(180deg, #fdf6e9 0%, #ffffff 70%);
+    }
+
+    /* 오늘 실천할 건강 팁 1가지 */
+    .sc-tip {
+      margin-top: 20px;
+      padding: 20px 22px;
+      background: var(--gold-soft);
+      border-left: 6px solid var(--gold);
+      border-radius: 16px;
+    }
+    .sc-tip-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #142033;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1.6;
+    }
+    .sc-tip-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+    .sc-tip-body {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: #2a2416;
+    }
+    .sc-tip-why {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(166, 110, 27, 0.45);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      font-weight: 600;
+      color: #5a4312;
+    }
+    .sc-tip-why strong {
+      font-weight: 900;
+      color: #3f2f0d;
+    }
+    .sc-result-actions {
+      margin-top: 20px;
+    }
+    .sc-result-actions .btn {
+      flex: 1 1 220px;
+      min-height: 58px;
+    }
+    .sc-copy-status {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .sc-copy-status.is-success {
+      color: var(--green-dark);
+    }
+
+    /* 하단 안내 */
+    .sc-disclaimer {
+      margin: 18px 0 0;
+      padding: 16px 20px;
+      background: var(--navy-soft);
+      border-left: 6px solid var(--navy);
+      border-radius: 14px;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .sc-disclaimer strong {
+      color: var(--navy);
+    }
+
+    /* 데스크톱: 질문은 왼쪽, 큰 버튼 2개는 오른쪽 */
+    @media (min-width: 900px) {
+      .sc-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+        align-items: center;
+        gap: 18px 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .sc-privacy-pill {
+        align-self: flex-start;
+      }
+      .sc-card {
+        padding: 18px 15px;
+        border-radius: 18px;
+      }
+      .sc-item {
+        padding: 14px 13px;
+        border-radius: 14px;
+      }
+      .sc-q {
+        gap: 10px;
+      }
+      .sc-num {
+        width: 30px;
+        height: 30px;
+        font-size: 0.92rem;
+      }
+      .sc-q-text {
+        font-size: 1.05rem;
+      }
+      .sc-choices {
+        gap: 8px;
+      }
+      .sc-choice {
+        gap: 7px;
+        min-height: 60px;
+        padding: 10px 7px;
+      }
+      .sc-choice-mark {
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+      }
+      .sc-choice-main {
+        font-size: 1.08rem;
+      }
+      .sc-choice-sub {
+        font-size: 0.78rem;
+      }
+      .sc-result {
+        padding: 18px 14px;
+      }
+      .sc-result-head {
+        gap: 14px;
+      }
+      .sc-score {
+        width: 112px;
+        height: 112px;
+      }
+      .sc-score-num {
+        font-size: 2.35rem;
+      }
+      .sc-score-unit {
+        font-size: 0.72rem;
+      }
+      .sc-grade {
+        font-size: 1.32rem;
+      }
+      .sc-tip {
+        padding: 16px 14px;
+      }
+      .sc-result-actions .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sc-progress-fill,
+      .sc-choice,
+      .sc-choice-mark,
+      .sc-item {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -66,6 +561,156 @@
         <span class="pill pill-gold">5070 생활 건강 모아보기</span>
         <h1>시니어 건강 쇼츠 &amp; 부모님 체크리스트</h1>
         <p>매일 부담 없이 따라 할 수 있는 건강 습관을 키워드로 찾아보고, 체크한 항목은 이 기기에 자동으로 저장해 두세요.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt selfcheck-section" id="selfcheck" aria-labelledby="selfcheckTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">30초 건강 자가체크</span>
+            <h2 class="section-title" id="selfcheckTitle">🩺 30초 내 혈압·생활습관 자가체크</h2>
+            <p class="section-sub">5가지 질문에 <strong>예</strong> 또는 <strong>아니오</strong>만 눌러 보세요. 30초면 점수와 오늘 바로 해 볼 수 있는 건강 팁 한 가지를 알려 드립니다.</p>
+          </div>
+          <span class="pill pill-green sc-privacy-pill">입력 내용은 저장·전송하지 않아요</span>
+        </div>
+
+        <div class="sc-card">
+          <div class="sc-progress">
+            <p class="sc-progress-text" id="scProgressText">5문항 중 0문항 응답</p>
+            <div
+              class="sc-progress-track"
+              id="scProgressTrack"
+              role="progressbar"
+              aria-label="자가체크 응답 진행"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              aria-valuenow="0"
+            >
+              <span class="sc-progress-fill" id="scProgressFill"></span>
+            </div>
+          </div>
+
+          <ol class="sc-list" id="scList">
+            <li class="sc-item" data-tip="bp">
+              <div class="sc-q">
+                <span class="sc-num" aria-hidden="true">1</span>
+                <span class="sc-q-text" id="scQ1Text">아침·저녁 혈압을 일주일에 1번 이상 재고 계신가요?</span>
+              </div>
+              <div class="sc-choices" role="group" aria-labelledby="scQ1Text">
+                <button type="button" class="sc-choice sc-choice--yes" data-q="0" data-val="yes" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">예</span><span class="sc-choice-sub">잘 지키고 있어요</span></span>
+                </button>
+                <button type="button" class="sc-choice sc-choice--no" data-q="0" data-val="no" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">아니오</span><span class="sc-choice-sub">아직 어려워요</span></span>
+                </button>
+              </div>
+            </li>
+            <li class="sc-item" data-tip="walk">
+              <div class="sc-q">
+                <span class="sc-num" aria-hidden="true">2</span>
+                <span class="sc-q-text" id="scQ2Text">식사 후 바로 눕지 않고 15~30분 가볍게 움직이시나요?</span>
+              </div>
+              <div class="sc-choices" role="group" aria-labelledby="scQ2Text">
+                <button type="button" class="sc-choice sc-choice--yes" data-q="1" data-val="yes" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">예</span><span class="sc-choice-sub">잘 지키고 있어요</span></span>
+                </button>
+                <button type="button" class="sc-choice sc-choice--no" data-q="1" data-val="no" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">아니오</span><span class="sc-choice-sub">아직 어려워요</span></span>
+                </button>
+              </div>
+            </li>
+            <li class="sc-item" data-tip="salt">
+              <div class="sc-q">
+                <span class="sc-num" aria-hidden="true">3</span>
+                <span class="sc-q-text" id="scQ3Text">국·찌개·김치 등 짠 음식 국물을 되도록 남기시나요?</span>
+              </div>
+              <div class="sc-choices" role="group" aria-labelledby="scQ3Text">
+                <button type="button" class="sc-choice sc-choice--yes" data-q="2" data-val="yes" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">예</span><span class="sc-choice-sub">잘 지키고 있어요</span></span>
+                </button>
+                <button type="button" class="sc-choice sc-choice--no" data-q="2" data-val="no" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">아니오</span><span class="sc-choice-sub">아직 어려워요</span></span>
+                </button>
+              </div>
+            </li>
+            <li class="sc-item" data-tip="exercise">
+              <div class="sc-q">
+                <span class="sc-num" aria-hidden="true">4</span>
+                <span class="sc-q-text" id="scQ4Text">일주일에 3일 이상, 하루 30분 넘게 걷기·근력운동을 하시나요?</span>
+              </div>
+              <div class="sc-choices" role="group" aria-labelledby="scQ4Text">
+                <button type="button" class="sc-choice sc-choice--yes" data-q="3" data-val="yes" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">예</span><span class="sc-choice-sub">잘 지키고 있어요</span></span>
+                </button>
+                <button type="button" class="sc-choice sc-choice--no" data-q="3" data-val="no" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">아니오</span><span class="sc-choice-sub">아직 어려워요</span></span>
+                </button>
+              </div>
+            </li>
+            <li class="sc-item" data-tip="med">
+              <div class="sc-q">
+                <span class="sc-num" aria-hidden="true">5</span>
+                <span class="sc-q-text" id="scQ5Text">처방받으신 혈압·만성질환 약을 거르지 않고 정해진 시간에 드시나요?</span>
+              </div>
+              <div class="sc-choices" role="group" aria-labelledby="scQ5Text">
+                <button type="button" class="sc-choice sc-choice--yes" data-q="4" data-val="yes" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">예</span><span class="sc-choice-sub">잘 지키고 있어요</span></span>
+                </button>
+                <button type="button" class="sc-choice sc-choice--no" data-q="4" data-val="no" aria-pressed="false">
+                  <span class="sc-choice-mark" aria-hidden="true">✓</span>
+                  <span class="sc-choice-text"><span class="sc-choice-main">아니오</span><span class="sc-choice-sub">아직 어려워요</span></span>
+                </button>
+              </div>
+            </li>
+          </ol>
+
+          <div class="sc-actions" id="scActions">
+            <button type="button" class="btn btn-navy sc-submit" id="scSubmit">결과 바로 보기</button>
+          </div>
+          <p class="sc-hint" id="scHint">5문항을 모두 누르면 결과가 저절로 나와요. 일부만 누르셨다면 ‘결과 바로 보기’를 눌러 주세요.</p>
+
+          <div class="sc-result" id="scResult" role="region" aria-labelledby="scResultPill" hidden>
+            <div class="sc-result-head">
+              <div class="sc-score" id="scScore" role="img" aria-label="5점 만점 중 0점">
+                <span class="sc-score-num" id="scScoreNum">0</span>
+                <span class="sc-score-unit">/ 5점 만점</span>
+              </div>
+              <div class="sc-result-info">
+                <span class="pill pill-gold" id="scResultPill">나의 자가체크 결과</span>
+                <h3 class="sc-grade" id="scGrade">결과</h3>
+                <p class="sc-grade-desc" id="scGradeDesc"></p>
+                <p class="sc-partial-note" id="scPartialNote" hidden></p>
+              </div>
+            </div>
+
+            <div class="sc-tip">
+              <span class="sc-tip-label">오늘 실천할 건강 팁 1가지</span>
+              <h4 class="sc-tip-title" id="scTipTitle"></h4>
+              <p class="sc-tip-body" id="scTipBody"></p>
+              <p class="sc-tip-why"><strong>왜 도움이 될까요?</strong> <span id="scTipWhy"></span></p>
+            </div>
+
+            <div class="sc-actions sc-result-actions">
+              <button type="button" class="btn btn-gold" id="scCopyBtn">결과 문구 복사하기</button>
+              <button type="button" class="btn btn-outline-navy" id="scResetBtn">다시 해보기</button>
+            </div>
+            <p class="sc-copy-status" id="scCopyStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <p class="sc-sr" id="scStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <p class="sc-disclaimer"><strong>꼭 읽어 주세요:</strong> 이 자가체크는 건강 생활습관 참고용이며, 정확한 진단과 약 조절은 반드시 담당 의사와 상의하세요.</p>
       </div>
     </section>
 
@@ -178,5 +823,317 @@
 
   <script src="assets/js/data.js?v=20261220-13"></script>
   <script src="assets/js/app.js?v=20261220-13"></script>
+  <script>
+    /* 🩺 30초 내 혈압·생활습관 자가체크 (health.html 전용)
+       - 서버 통신·localStorage 저장 없이 이 화면 안에서만 점수를 계산합니다. */
+    (function () {
+      'use strict';
+
+      var root = document.getElementById('selfcheck');
+      if (!root) return;
+
+      var SHARE_URL = 'https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html#selfcheck';
+      var COPY_LABEL = '결과 문구 복사하기';
+
+      // 체크하지 못한 항목 중 '가장 효과 큰' 것부터 고를 우선순위 (숫자가 작을수록 먼저)
+      var TIPS = {
+        med: {
+          priority: 1,
+          title: '약 먹는 시간을 눈에 띄게 붙여 두세요',
+          body: '오늘 약 먹는 시간을 식탁이나 냉장고에 크게 써 붙이고, 휴대폰 알람도 함께 맞춰 보세요. 처방받은 혈압약은 증상이 없어도 꾸준히 먹어야 혈압이 안정됩니다.',
+          why: '빼먹은 것을 알았다고 해서 스스로 두 배로 드시면 안 됩니다. 잊어버린 날은 약국이나 병원에 전화해 어떻게 해야 하는지 여쭤보세요.'
+        },
+        salt: {
+          priority: 2,
+          title: '오늘 한 끼는 국물을 반만 남겨 보세요',
+          body: '국·찌개는 건더기 위주로 먹고 국물은 한두 숟가락만 남겨 보세요. 김치도 양념 국물을 살짝 털어내면 소금을 적게 먹을 수 있습니다.',
+          why: '국물 한 그릇에는 하루에 먹어도 되는 소금의 절반 가까이가 들어 있을 만큼, 국물을 줄이는 것이 짠맛을 줄이는 가장 빠른 길입니다. 2~4주쯤 지나면 입맛이 싱겁게 적응합니다.'
+        },
+        bp: {
+          priority: 3,
+          title: '아침·저녁 같은 시간에 혈압을 재서 적어 보세요',
+          body: '아침에는 일어나서 소변을 본 뒤 식사 전에, 저녁에는 잠들기 전에 재 보세요. 의자에 등을 기대고 5분 쉬었다가, 팔을 심장 높이로 올려 1~2분 간격으로 두 번 재어 평균을 적습니다.',
+          why: '날짜와 함께 숫자를 적어 두면 병원에서 혈압약을 조절할 때 아주 큰 도움이 됩니다. 일주일에 1번 이상 꾸준히 재는 것부터 시작해 보세요.'
+        },
+        exercise: {
+          priority: 4,
+          title: '오늘은 10분만 빠르게 걸어 보세요',
+          body: '집 근처를 10분만, 옆 사람과 이야기는 되지만 노래를 부르기는 조금 힘든 속도로 걸어 보세요. 집에서는 의자에서 일어났다 앉기를 10번씩 두세 번 해 보셔도 좋습니다.',
+          why: '일주일에 3일 이상, 하루 30분을 차차 늘려 가면 됩니다. 무릎이나 허리가 아프시거나 어지럼증이 있으면 무리하지 말고 담당 의사에게 운동 방법을 먼저 물어보세요.'
+        },
+        walk: {
+          priority: 5,
+          title: '오늘 저녁 식사 뒤 15분만 천천히 걸어 보세요',
+          body: '식사가 끝나면 바로 눕지 말고, 집 안을 걷거나 집 주변을 15분 정도 천천히 걸어 보세요. 설거지나 집 안 정리만 해도 훌륭한 활동입니다.',
+          why: '식사 뒤 가볍게 움직이면 식후에 오르는 혈당을 눌러 주고, 바로 눕지 않아 속쓰림과 역류를 줄이는 데도 좋습니다.'
+        },
+        maintain: {
+          priority: 99,
+          title: '지금 잘하고 계세요! 오늘도 같은 시간에 혈압을 재 보세요',
+          body: '5가지 습관을 모두 잘 지키고 계세요. 오늘도 아침·저녁 같은 시간에 혈압을 재고, 식사 후 15분 가볍게 걷는 습관을 이어 가시면 충분합니다.',
+          why: '혈압과 혈당은 느낌만으로는 알기 어렵습니다. 3개월에 한 번은 병원에서 혈압·혈당을 점검하고, 복용 중인 약이 바뀌면 담당 의사에게 꼭 알려 주세요.'
+        }
+      };
+
+      var items = Array.prototype.slice.call(root.querySelectorAll('.sc-item'));
+      if (!items.length) return;
+      var answers = items.map(function () { return null; });
+      var choiceButtons = Array.prototype.slice.call(root.querySelectorAll('.sc-choice'));
+
+      var progressText = document.getElementById('scProgressText');
+      var progressTrack = document.getElementById('scProgressTrack');
+      var progressFill = document.getElementById('scProgressFill');
+      var actionsEl = document.getElementById('scActions');
+      var submitBtn = document.getElementById('scSubmit');
+      var hintEl = document.getElementById('scHint');
+      var resultEl = document.getElementById('scResult');
+      var scoreEl = document.getElementById('scScore');
+      var scoreNumEl = document.getElementById('scScoreNum');
+      var gradeEl = document.getElementById('scGrade');
+      var gradeDescEl = document.getElementById('scGradeDesc');
+      var partialEl = document.getElementById('scPartialNote');
+      var tipTitleEl = document.getElementById('scTipTitle');
+      var tipBodyEl = document.getElementById('scTipBody');
+      var tipWhyEl = document.getElementById('scTipWhy');
+      var copyBtn = document.getElementById('scCopyBtn');
+      var resetBtn = document.getElementById('scResetBtn');
+      var copyStatusEl = document.getElementById('scCopyStatus');
+      var statusEl = document.getElementById('scStatus');
+
+      var resultVisible = false;
+      var copyTimer = null;
+
+      function prefersReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      function updateProgress() {
+        var answered = answers.filter(function (a) { return a !== null; }).length;
+        var total = items.length;
+        progressText.textContent = answered === total
+          ? total + '문항 모두 응답 완료'
+          : total + '문항 중 ' + answered + '문항 응답';
+        progressText.classList.toggle('is-complete', answered === total);
+        progressTrack.setAttribute('aria-valuenow', String(answered));
+        progressFill.style.width = (answered / total * 100) + '%';
+      }
+
+      function syncChoices() {
+        items.forEach(function (item, i) {
+          item.classList.toggle('is-answered', answers[i] !== null);
+          Array.prototype.forEach.call(item.querySelectorAll('.sc-choice'), function (btn) {
+            var on = btn.getAttribute('data-val') === answers[i];
+            btn.classList.toggle('is-selected', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      }
+
+      function computeResult() {
+        var total = items.length;
+        var yesCount = answers.filter(function (a) { return a === 'yes'; }).length;
+        var unanswered = answers.filter(function (a) { return a === null; }).length;
+        var missed = [];
+        items.forEach(function (item, i) {
+          if (answers[i] !== 'yes') {
+            missed.push({ key: item.getAttribute('data-tip'), answer: answers[i] });
+          }
+        });
+
+        var grade;
+        var desc;
+        if (yesCount === total) {
+          grade = '튼튼 관리형';
+          desc = '5가지 습관을 모두 잘 지키고 계세요. 지금처럼만 이어 가시면 충분합니다.';
+        } else if (yesCount >= 3) {
+          grade = '조금만 더 챙기면 좋아요';
+          desc = '잘 지키고 있는 습관이 ' + yesCount + '가지예요. 남은 ' + (total - yesCount) + '가지만 하나씩 챙겨 보세요.';
+        } else {
+          grade = '오늘부터 하나씩 시작해요';
+          desc = '잘 지키고 있는 습관은 ' + yesCount + '가지예요. 오늘 딱 한 가지만 골라 시작해 보세요. 작은 습관 하나가 쌓이면 큰 힘이 됩니다.';
+        }
+
+        // 직접 '아니오'를 누른 항목을 먼저 보고, 그런 항목이 없을 때만 아직 답하지 않은 항목에서 고릅니다.
+        var explicitNo = missed.filter(function (m) { return m.answer === 'no'; });
+        var pool = explicitNo.length ? explicitNo : missed;
+        var tipKey = 'maintain';
+        if (pool.length) {
+          pool.sort(function (a, b) { return TIPS[a.key].priority - TIPS[b.key].priority; });
+          tipKey = pool[0].key;
+        }
+
+        return {
+          yesCount: yesCount,
+          unanswered: unanswered,
+          total: total,
+          grade: grade,
+          desc: desc,
+          tip: TIPS[tipKey],
+          tipKey: tipKey
+        };
+      }
+
+      function clearCopyFeedback() {
+        if (copyTimer) {
+          window.clearTimeout(copyTimer);
+          copyTimer = null;
+        }
+        copyStatusEl.textContent = '';
+        copyStatusEl.classList.remove('is-success');
+        copyBtn.textContent = COPY_LABEL;
+      }
+
+      function showResult(opts) {
+        opts = opts || {};
+        var r = computeResult();
+        scoreNumEl.textContent = String(r.yesCount);
+        scoreEl.setAttribute('aria-label', '5점 만점 중 ' + r.yesCount + '점');
+        gradeEl.textContent = r.grade;
+        gradeDescEl.textContent = r.desc;
+
+        if (r.unanswered > 0) {
+          partialEl.textContent = '아직 답하지 않은 ' + r.unanswered + '개 문항은 ‘아니오’로 계산했어요.';
+          partialEl.hidden = false;
+        } else {
+          partialEl.textContent = '';
+          partialEl.hidden = true;
+        }
+
+        tipTitleEl.textContent = r.tip.title;
+        tipBodyEl.textContent = r.tip.body;
+        tipWhyEl.textContent = r.tip.why;
+
+        resultEl.setAttribute('data-level', r.yesCount === r.total ? 'great' : (r.yesCount >= 3 ? 'good' : 'start'));
+        resultEl.hidden = false;
+        actionsEl.hidden = true;
+        hintEl.hidden = true;
+        resultVisible = true;
+        clearCopyFeedback();
+
+        statusEl.textContent = '자가체크 결과가 나왔습니다. 5점 만점 중 ' + r.yesCount + '점, ' + r.grade + '입니다.';
+
+        if (opts.scroll) {
+          window.setTimeout(function () {
+            resultEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+          }, 60);
+        }
+        if (opts.focus) {
+          try { resultEl.focus({ preventScroll: true }); } catch (e) { resultEl.focus(); }
+        }
+      }
+
+      function resetAll() {
+        for (var i = 0; i < answers.length; i += 1) answers[i] = null;
+        syncChoices();
+        updateProgress();
+        resultVisible = false;
+        resultEl.hidden = true;
+        actionsEl.hidden = false;
+        hintEl.hidden = false;
+        clearCopyFeedback();
+        statusEl.textContent = '자가체크를 처음 상태로 되돌렸습니다.';
+
+        var firstChoice = items[0].querySelector('.sc-choice');
+        if (firstChoice) {
+          try { firstChoice.focus({ preventScroll: true }); } catch (e) { firstChoice.focus(); }
+        }
+        root.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '0';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          area.setSelectionRange(0, area.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function buildShareText() {
+        var r = computeResult();
+        var lines = [
+          '🩺 30초 건강 자가체크 결과 (노후 나침반)',
+          '',
+          '• 점수: 5점 만점 중 ' + r.yesCount + '점',
+          '• 상태: ' + r.grade
+        ];
+        if (r.unanswered > 0) {
+          lines.push('  (아직 답하지 않은 ' + r.unanswered + '개 문항은 ‘아니오’로 계산했어요)');
+        }
+        lines.push('');
+        lines.push('💡 오늘 실천할 건강 팁: ' + r.tip.title);
+        lines.push(r.tip.body);
+        lines.push('');
+        lines.push('▶ 나도 30초 만에 체험해 보기');
+        lines.push(SHARE_URL);
+        lines.push('');
+        lines.push('※ 참고용 자가체크입니다. 정확한 진단과 약 조절은 담당 의사와 상의하세요.');
+        return lines.join('\n');
+      }
+
+      choiceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = parseInt(btn.getAttribute('data-q'), 10);
+          answers[q] = btn.getAttribute('data-val');
+          syncChoices();
+          updateProgress();
+
+          var allAnswered = answers.every(function (a) { return a !== null; });
+          if (resultVisible) {
+            showResult({ scroll: false, focus: false });
+          } else if (allAnswered) {
+            showResult({ scroll: true, focus: false });
+          }
+        });
+      });
+
+      submitBtn.addEventListener('click', function () {
+        showResult({ scroll: true, focus: true });
+      });
+
+      resetBtn.addEventListener('click', resetAll);
+
+      copyBtn.addEventListener('click', function () {
+        var text = buildShareText();
+
+        function done(ok) {
+          if (ok) {
+            copyStatusEl.textContent = '결과 문구를 복사했어요. 카카오톡 대화창에 길게 눌러 붙여넣어 보내 보세요.';
+            copyStatusEl.classList.add('is-success');
+            copyBtn.textContent = '복사했어요 ✓';
+            statusEl.textContent = copyStatusEl.textContent;
+            if (copyTimer) window.clearTimeout(copyTimer);
+            copyTimer = window.setTimeout(function () {
+              copyBtn.textContent = COPY_LABEL;
+              copyTimer = null;
+            }, 2600);
+          } else {
+            copyStatusEl.textContent = '자동 복사가 되지 않았어요. 결과 화면을 길게 눌러 직접 복사해 주세요.';
+            copyStatusEl.classList.remove('is-success');
+            statusEl.textContent = copyStatusEl.textContent;
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+          done(fallbackCopy(text));
+        }
+      });
+
+      syncChoices();
+      updateProgress();
+    })();
+  </script>
 </body>
 </html>
