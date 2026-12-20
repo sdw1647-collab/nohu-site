@@ -26,3 +26,9 @@
   from = "/api/submit-inquiry"
   to = "/.netlify/functions/submit-inquiry"
   status = 200
+  [[redirects]]
+  from = "/*"
+  to = "https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/:splat"
+  status = 301
+  force = true
+
