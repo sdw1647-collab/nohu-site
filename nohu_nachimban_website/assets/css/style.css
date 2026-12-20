@@ -404,7 +404,7 @@ h3,
   box-shadow: 0 26px 54px rgba(0, 0, 0, 0.42);
 }
 
-.hero-figure img {
+.hero-figure > img:not(.hero-seal) {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -426,16 +426,19 @@ h3,
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
 }
 
-.hero-seal {
+.hero-figure .hero-seal {
   position: absolute;
-  top: -18px;
-  right: -18px;
-  width: 76px;
-  height: 76px;
+  top: -20px;
+  right: -20px;
+  width: 78px;
+  height: 78px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border-radius: 50%;
   border: 3px solid #f0d59a;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
   background: var(--navy-dark);
+  z-index: 2;
 }
 
 /* 히어로 아래로 살짝 겹쳐 올라오는 2027 핵심 카드 */
@@ -1876,11 +1879,11 @@ table.data-table tr:last-child th {
   .hero p {
     font-size: 1rem;
   }
-  .hero-seal {
+  .hero-figure .hero-seal {
     width: 60px;
     height: 60px;
     top: -12px;
-    right: -8px;
+    right: -6px;
   }
   .hero-key-section {
     margin-top: -78px;
