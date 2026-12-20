@@ -283,7 +283,7 @@ h3,
   line-height: 1.2;
 }
 
-/* 상단 메뉴 8개 항목(홈·연금·건강·쇼츠·블로그·올드팝·질문·안내)이 1200px+에서 한 줄에 들어가도록 여백·글자 크기 조정 */
+/* 상단 메뉴 9개 항목(홈·연금·건강·쇼츠·블로그·올드팝·사기 예방·질문·안내)이 1200px+에서 한 줄에 들어가도록 여백·글자 크기 조정 */
 .main-nav {
   display: flex;
   flex-wrap: wrap;
@@ -318,7 +318,7 @@ h3,
   box-shadow: 0 4px 10px rgba(22, 42, 69, 0.22);
 }
 
-/* 아주 크게 보기(23px)에서도 데스크톱(1200px+) 8개 메뉴가 한 줄에 유지되도록 살짝 조정 */
+/* 아주 크게 보기(23px)에서도 데스크톱(1200px+) 9개 메뉴가 한 줄에 유지되도록 살짝 조정 */
 @media (min-width: 1200px) {
   html[data-font-size="23"] .nav-link {
     font-size: 0.88rem;
@@ -2394,6 +2394,65 @@ table.data-table tr:last-child th {
   font-size: 0.95rem;
   color: var(--text-muted);
   line-height: 1.65;
+}
+
+/* 사기 예방 페이지(safety.html) — 금융피해 사례 & 예방법 카드 */
+#safetyCaseFilters .filter-chip:hover {
+  border-color: var(--gold-dark);
+  background: var(--gold-soft);
+}
+
+#safetyCaseFilters .filter-chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.safety-case-card {
+  gap: 10px;
+  border-top-color: var(--navy);
+}
+
+.safety-case-card .list-card-meta {
+  justify-content: space-between;
+}
+
+.safety-case-card h3 {
+  margin: 2px 0 4px;
+  font-size: 1.12rem;
+}
+
+.safety-case-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.safety-case-tip {
+  margin: 2px 0 0;
+  padding: 10px 14px;
+  background: var(--green-soft);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  color: #14402f;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.safety-case-tip strong {
+  margin-right: 4px;
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.safety-case-source {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 /* ------------------------------------------------------------

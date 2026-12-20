@@ -832,6 +832,99 @@
     update();
   }
 
+  // 10-1) 사기 예방 페이지(safety.html): 최신 금융피해 사례 & 예방법 카드 목록
+  const SAFETY_CATEGORY_ORDER = ['보이스피싱', '스미싱', '파밍·메신저피싱', '원격앱·신종수법'];
+
+  function safetyCaseCardHtml(item) {
+    let pillClass = 'pill-navy';
+    if (item.category === '스미싱') pillClass = 'pill-navy';
+    else if (item.category === '파밍·메신저피싱') pillClass = 'pill-green';
+    else if (item.category === '원격앱·신종수법') pillClass = 'pill-gold';
+
+    return `
+      <article class="list-card safety-case-card">
+        <div class="list-card-meta">
+          <span class="pill ${pillClass}">${esc(item.category)}</span>
+        </div>
+        <h3>${esc(item.title)}</h3>
+        <p class="safety-case-desc">${esc(item.method)}</p>
+        <p class="safety-case-tip"><strong>예방법</strong> ${esc(item.tip)}</p>
+        <p class="safety-case-source">출처: ${esc(item.source)}</p>
+      </article>
+    `;
+  }
+
+  function renderSafetyCases() {
+    const grid = document.getElementById('safetyCaseGrid');
+    const data = window.NOHU_DATA;
+    if (!grid || !data || !Array.isArray(data.SAFETY_CASES)) return;
+    const cases = data.SAFETY_CASES;
+    const searchInput = document.getElementById('safetyCaseSearchInput');
+    const filterWrap = document.getElementById('safetyCaseFilters');
+    const countEl = document.getElementById('safetyCaseCount');
+
+    const extraCats = [...new Set(cases.map((c) => c.category))].filter(
+      (cat) => !SAFETY_CATEGORY_ORDER.includes(cat)
+    );
+    const categories = [
+      '전체',
+      ...SAFETY_CATEGORY_ORDER.filter((cat) => cases.some((c) => c.category === cat)),
+      ...extraCats,
+    ];
+    let activeCat = '전체';
+
+    function update() {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const filtered = cases.filter((c) => {
+        const catOk = activeCat === '전체' || c.category === activeCat;
+        const textBlob = [c.title, c.method, c.tip, c.category, c.source, ...(c.keywords || [])]
+          .join(' ')
+          .toLowerCase();
+        const queryOk = !q || textBlob.includes(q);
+        return catOk && queryOk;
+      });
+      if (countEl) countEl.textContent = `총 ${filtered.length}건의 금융피해 사례`;
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<p class="empty-state">검색어와 일치하는 피해 사례가 없습니다. 다른 단어로 찾아보시거나 필터를 ‘전체’로 바꿔 주세요.</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(safetyCaseCardHtml).join('');
+    }
+
+    if (filterWrap) {
+      filterWrap.innerHTML = categories
+        .map(
+          (cat) => `
+            <button
+              type="button"
+              class="filter-chip${cat === '전체' ? ' is-active' : ''}"
+              data-cat="${esc(cat)}"
+              aria-pressed="${cat === '전체' ? 'true' : 'false'}"
+            >
+              ${esc(cat)}
+            </button>
+          `
+        )
+        .join('');
+
+      filterWrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          filterWrap.querySelectorAll('button').forEach((b) => {
+            const isOn = b === btn;
+            b.classList.toggle('is-active', isOn);
+            b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          });
+          update();
+        });
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', update);
+    update();
+  }
+
   // 11. 사이트 공통 정보(개인정보 이메일·공식 블로그·유튜브 채널 링크 등) 반영
   function applySiteMeta() {
     const meta = window.NOHU_DATA && window.NOHU_DATA.SITE_META;
@@ -922,6 +1015,7 @@
     applySiteMeta();
     renderBlogPosts();
     renderBlogArchive();
+    renderSafetyCases();
     renderPensionTabs();
     renderHealthPage();
     renderShortsArchive();
