@@ -180,10 +180,10 @@
       : [`${base}/frame0.jpg`];
     const altText = titleText ? `${titleText} 영상 썸네일` : '유튜브 영상 썸네일';
     return `
-      <div class="card-thumb ${info.isShort ? 'is-shorts' : 'is-landscape'}">
+      <a class="card-thumb ${info.isShort ? 'is-shorts' : 'is-landscape'}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(altText)} 유튜브에서 보기">
         <img src="${thumbUrl}" data-fallback-src="${fallbackList.join(',')}" alt="${esc(altText)}" loading="lazy" decoding="async" />
         <span class="play-badge" aria-hidden="true"></span>
-      </div>
+      </a>
     `;
   }
 

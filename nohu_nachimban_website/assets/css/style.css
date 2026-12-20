@@ -1012,6 +1012,19 @@ h3,
   width: 100%;
 }
 
+/* 썸네일 전체를 누르면 유튜브로 바로 이동하는 링크 */
+a.card-thumb {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.card-thumb:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
 .card-thumb img {
   width: 100%;
   height: 100%;
@@ -1124,6 +1137,29 @@ h3,
 
 .shorts-card:hover .play-badge {
   transform: scale(1.08);
+}
+
+/* 썸네일 링크(a.card-thumb) 자체에 마우스를 올리거나 키보드로 초점을 맞췄을 때의 반응 */
+a.card-thumb.is-landscape:hover .play-badge,
+a.card-thumb.is-landscape:focus-visible .play-badge {
+  transform: scale(1.08);
+  background: var(--gold-light);
+}
+
+a.card-thumb.is-shorts:hover .play-badge,
+a.card-thumb.is-shorts:focus-visible .play-badge {
+  background: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+a.card-thumb:hover img,
+a.card-thumb:focus-visible img {
+  transform: scale(1.045);
+}
+
+a.card-thumb.is-shorts:hover img,
+a.card-thumb.is-shorts:focus-visible img {
+  transform: scale(1.02);
 }
 
 /* 썸네일을 불러오지 못했을 때의 대체 배경 */
