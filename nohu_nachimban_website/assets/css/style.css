@@ -1817,6 +1817,13 @@ table.data-table tr:last-child th {
  * 반응형 (태블릿 / 모바일)
  * ------------------------------------------------------------ */
 @media (max-width: 1020px) {
+  .hero::before {
+    opacity: 0.09;
+    right: -190px;
+    top: -40px;
+    width: 420px;
+    height: 420px;
+  }
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 30px;
