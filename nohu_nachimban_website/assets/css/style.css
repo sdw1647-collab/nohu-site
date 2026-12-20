@@ -361,7 +361,7 @@ h3,
   top: -90px;
   width: 500px;
   height: 500px;
-  background: url("../img/compass-emblem.png?v=20261220-11") center / contain no-repeat;
+  background: url("../img/compass-emblem.png?v=20261220-13") center / contain no-repeat;
   opacity: 0.14;
   pointer-events: none;
   border-radius: 50%;
@@ -586,7 +586,7 @@ h3,
   transform: translateY(-50%);
   width: 220px;
   height: 220px;
-  background: url("../img/compass-emblem.png?v=20261220-11") center / contain no-repeat;
+  background: url("../img/compass-emblem.png?v=20261220-13") center / contain no-repeat;
   opacity: 0.26;
   border-radius: 50%;
   pointer-events: none;
@@ -1183,7 +1183,7 @@ a.card-thumb.is-shorts:focus-visible img {
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  background: url("../img/compass-emblem.png?v=20261220-11") center / cover no-repeat;
+  background: url("../img/compass-emblem.png?v=20261220-13") center / cover no-repeat;
   opacity: 0.85;
   border: 2px solid var(--gold);
 }
@@ -2050,6 +2050,352 @@ table.data-table tr:last-child th {
 }
 
 /* ------------------------------------------------------------
+ * 5070 시니어 금융사기(보이스피싱·스미싱·파밍) 예방 가이드
+ * (info.html #safety-guide / index.html 배너)
+ * ------------------------------------------------------------ */
+.safety-hotlines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.safety-hotline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 16px 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--navy);
+  color: #ffffff;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.safety-hotline:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  background: var(--navy-dark);
+}
+
+.safety-hotline .num {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.safety-hotline .who {
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.safety-hotline .what {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #d6deea;
+}
+
+.safety-hotline-note {
+  margin: 0 0 26px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.safety-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 34px 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.safety-subtitle::before {
+  content: "";
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.safety-tactic {
+  border-top: 5px solid var(--navy);
+}
+
+.safety-tactic.is-green {
+  border-top-color: var(--green);
+}
+
+.safety-tactic.is-gold {
+  border-top-color: var(--gold);
+}
+
+.safety-tactic .safety-tactic-pill {
+  align-self: flex-start;
+}
+
+.safety-tactic p {
+  font-size: 0.97rem;
+}
+
+.safety-tactic .safety-rule,
+.content-card.safety-tactic p.safety-rule {
+  margin: 2px 0 0;
+  padding: 10px 14px;
+  background: var(--danger-soft);
+  border-left: 4px solid var(--danger);
+  border-radius: 10px;
+  color: #6f1d1d;
+  font-weight: 800;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.safety-forbidden {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.safety-forbidden-item {
+  background: var(--danger-soft);
+  border: 2px solid #e3b8b8;
+  border-top: 6px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.safety-forbidden-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.safety-forbidden-item h4 {
+  margin: 0 0 8px;
+  font-size: 1.14rem;
+  font-weight: 800;
+  color: #7a1f1f;
+  line-height: 1.45;
+}
+
+.safety-forbidden-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #3b2424;
+}
+
+.safety-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.safety-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--green);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.safety-step-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--green);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.safety-step h4 {
+  margin: 0 0 6px;
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.45;
+}
+
+.safety-step p {
+  margin: 0;
+  font-size: 0.97rem;
+}
+
+.safety-step p + p {
+  margin-top: 8px;
+}
+
+.safety-step strong {
+  color: var(--navy);
+}
+
+.safety-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.safety-step-actions .btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+}
+
+.safety-sources {
+  margin-top: 30px;
+}
+
+.safety-sources h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.safety-sources ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.safety-sources li::marker {
+  color: var(--gold);
+}
+
+.safety-sources a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.safety-checked {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #142033;
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+.safety-source-note {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 첫 화면(index.html) 예방 가이드 배너 */
+.safety-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 22px 26px;
+  background:
+    radial-gradient(420px 200px at 100% 0%, rgba(22, 42, 69, 0.1), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--navy);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.safety-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--gold);
+}
+
+.safety-banner-icon {
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: var(--navy-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.safety-banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.safety-banner-copy .pill {
+  margin-bottom: 2px;
+}
+
+.safety-banner-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.safety-banner-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ------------------------------------------------------------
  * 반응형 (태블릿 / 모바일)
  * ------------------------------------------------------------ */
 @media (max-width: 1020px) {
@@ -2252,6 +2598,34 @@ table.data-table tr:last-child th {
   }
   .oldpop-rest-banner {
     padding: 16px 16px;
+  }
+  .safety-hotlines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .safety-forbidden {
+    grid-template-columns: 1fr;
+  }
+  .safety-subtitle {
+    font-size: 1.16rem;
+  }
+  .safety-step {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+  .safety-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 1.25rem;
+  }
+  .safety-step-actions .btn {
+    flex: 1 1 auto;
+  }
+  .safety-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 18px;
   }
 }
 
