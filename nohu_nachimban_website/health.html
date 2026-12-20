@@ -679,7 +679,7 @@
           </div>
           <p class="sc-hint" id="scHint">5문항을 모두 누르면 결과가 저절로 나와요. 일부만 누르셨다면 ‘결과 바로 보기’를 눌러 주세요.</p>
 
-          <div class="sc-result" id="scResult" role="region" aria-labelledby="scResultPill" hidden>
+          <div class="sc-result" id="scResult" role="region" aria-labelledby="scResultPill" tabindex="-1" hidden>
             <div class="sc-result-head">
               <div class="sc-score" id="scScore" role="img" aria-label="5점 만점 중 0점">
                 <span class="sc-score-num" id="scScoreNum">0</span>
@@ -1010,7 +1010,7 @@
         resultVisible = true;
         clearCopyFeedback();
 
-        statusEl.textContent = '자가체크 결과가 나왔습니다. 5점 만점 중 ' + r.yesCount + '점, ' + r.grade + '입니다.';
+        statusEl.textContent = '자가체크 결과가 나왔습니다. 5점 만점 중 ' + r.yesCount + '점, 상태는 ‘' + r.grade + '’입니다.';
 
         if (opts.scroll) {
           window.setTimeout(function () {
