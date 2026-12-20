@@ -208,6 +208,25 @@
     true
   );
 
+  // 쇼츠 oardefault.jpg 대신 120px 자리표시 이미지가 내려오는 영상은 다음 대체 주소(sardefault → hqdefault)로 넘어감
+  document.addEventListener(
+    'load',
+    function (e) {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.closest && t.closest('.card-thumb')) {
+        if (t.naturalWidth > 0 && t.naturalWidth <= 200) {
+          const queue = (t.getAttribute('data-fallback-src') || '').split(',').filter(Boolean);
+          if (queue.length > 0) {
+            const nextSrc = queue.shift();
+            t.setAttribute('data-fallback-src', queue.join(','));
+            t.setAttribute('src', nextSrc);
+          }
+        }
+      }
+    },
+    true
+  );
+
   // 6. 네이버 블로그 글 렌더링 (홈 주제별 필터 + 블로그 전체 보관함 + 연금·건강 페이지 관련 글 자동 연동)
   const BLOG_CATEGORY_ORDER = ['연금·기초연금', '건보료·세금·혜택', '시니어 건강', '생활·AI·기타'];
   const SHORTS_CATEGORY_ORDER = [
