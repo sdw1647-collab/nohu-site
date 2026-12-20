@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220-7" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-8" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -50,6 +50,8 @@
         <a class="nav-link is-current" href="index.html" aria-current="page">홈</a>
         <a class="nav-link" href="pension.html">연금·건보료</a>
         <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="shorts.html">쇼츠 모아보기</a>
+        <a class="nav-link" href="blog.html">블로그 전체</a>
         <a class="nav-link" href="oldpop.html">오늘의 올드팝</a>
         <a class="nav-link" href="contact.html">질문·주제 제안</a>
         <a class="nav-link" href="info.html">안내</a>
@@ -168,13 +170,29 @@
       </div>
     </section>
 
-    <section class="section" id="blog-section">
+    <section class="section" id="featured-shorts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">쇼츠 클리핑</span>
+            <h2 class="section-title">노후 나침반 대표 쇼츠 3선</h2>
+            <p class="section-sub">최신 건강 쇼츠와 연금·세금 쇼츠를 골라 담았습니다. 세로 포스터를 누르면 유튜브에서 바로 보실 수 있습니다.</p>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-gold" href="shorts.html">쇼츠 전체 보기 →</a>
+          </div>
+        </div>
+        <div class="grid-3" id="homeFeaturedShorts"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="blog-section">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="section-kicker">노후 나침반 저널</span>
             <h2 class="section-title">주제별 네이버 블로그 대표 글</h2>
-            <p class="section-sub">주제 버튼을 눌러 골라 보시고, 더 자세한 이야기와 일러스트 정리는 공식 네이버 블로그에서 이어 보실 수 있습니다.</p>
+            <p class="section-sub">주제 버튼을 눌러 골라 보시고, 더 자세한 이야기와 일러스트 정리는 공식 네이버 블로그에서 이어 보실 수 있습니다. (화면에는 주제별 최신 6편씩 표시)</p>
           </div>
           <div class="section-actions">
             <a class="btn btn-outline-navy" href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">
@@ -186,7 +204,12 @@
           </div>
         </div>
         <div class="filter-row blog-filter-row" id="blogCategoryFilters" role="group" aria-label="블로그 주제 필터"></div>
+        <p class="blog-showing" id="homeBlogShowing" aria-live="polite"></p>
         <div class="grid-3" id="blogPostList"></div>
+        <div class="blog-more-cta">
+          <a class="btn btn-navy btn-xl" href="blog.html" data-blog-total>📚 블로그 전체 글(50편) 찾아보기 →</a>
+          <p class="blog-more-note">연금·기초연금, 건보료·세금·혜택, 시니어 건강, 생활·AI·기타 — 네이버 블로그에 올라온 모든 글을 주제별로 찾아볼 수 있습니다.</p>
+        </div>
         <div class="info-banner-navy">
           <strong>안내:</strong> 노후 나침반의 모든 건강·연금·건보료 정보는 이해를 돕기 위한 참고 자료입니다.
           개인의 건강 상태·소득·재산 조건에 따라 결과가 달라질 수 있으므로, 최종 결정 전에는 반드시 전문의 및 공식 공단(국민연금 1355, 건강보험 1577-1000)에 확인해 주세요.
@@ -208,6 +231,8 @@
           <ul class="footer-links">
             <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
             <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="shorts.html">쇼츠 전체 모아보기</a></li>
+            <li><a href="blog.html">블로그 전체 글 보관함</a></li>
             <li><a href="oldpop.html">월~토 오늘의 올드팝</a></li>
             <li><a href="contact.html">질문·주제 제안</a></li>
           </ul>
@@ -229,7 +254,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261220-7"></script>
-  <script src="assets/js/app.js?v=20261220-7"></script>
+  <script src="assets/js/data.js?v=20261220-8"></script>
+  <script src="assets/js/app.js?v=20261220-8"></script>
 </body>
 </html>

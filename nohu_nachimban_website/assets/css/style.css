@@ -212,6 +212,7 @@ h3,
 
 .header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -272,10 +273,13 @@ h3,
   line-height: 1.2;
 }
 
+/* 상단 메뉴 8개 항목(홈·연금·건강·쇼츠·블로그·올드팝·질문·안내)이 1200px+에서 한 줄에 들어가도록 여백·글자 크기 조정 */
 .main-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
+  gap: 2px;
 }
 
 .nav-link {
@@ -283,10 +287,11 @@ h3,
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 10px;
   border-radius: 12px;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.94rem;
+  letter-spacing: -0.02em;
   color: var(--text);
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -1500,6 +1505,52 @@ textarea.field-control {
   color: #ffffff;
 }
 
+/* 블로그 전체 보관함(blog.html) · 쇼츠 모아보기(shorts.html) 필터 */
+#blogArchiveFilters .filter-chip:hover {
+  border-color: var(--gold-dark);
+  background: var(--gold-soft);
+}
+
+#blogArchiveFilters .filter-chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+#shortsArchiveFilters .filter-chip:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+#shortsArchiveFilters .filter-chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+/* 홈: 지금 보여 주는 블로그 글 안내 · 블로그 전체 보기 큰 버튼 */
+.blog-showing {
+  margin: -10px 0 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.blog-more-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0 6px;
+  text-align: center;
+}
+
+.blog-more-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 .checklist-wrap {
   display: grid;
   gap: 12px;
@@ -1969,7 +2020,8 @@ table.data-table tr:last-child th {
   }
 }
 
-@media (max-width: 900px) {
+/* 8개 메뉴 항목이 한 줄에 들어가는 데스크톱(1200px+)보다 좁아지면 햄버거 메뉴로 전환 */
+@media (max-width: 1199px) {
   .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -1986,8 +2038,13 @@ table.data-table tr:last-child th {
     border-bottom: 3px solid var(--gold);
     padding: 12px 20px 20px;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 6px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     box-shadow: 0 16px 30px rgba(22, 42, 69, 0.16);
   }
   .main-nav.is-open {
@@ -1998,12 +2055,16 @@ table.data-table tr:last-child th {
     padding: 0 18px;
     min-height: 54px;
     font-size: 1.05rem;
+    letter-spacing: -0.01em;
     border: 1px solid transparent;
   }
   .nav-link:not(.is-current) {
     border-color: var(--border);
     background: var(--surface);
   }
+}
+
+@media (max-width: 900px) {
   .tab-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2103,6 +2164,9 @@ table.data-table tr:last-child th {
   }
   .section-actions .btn {
     flex: 1 1 100%;
+  }
+  .blog-more-cta .btn {
+    width: 100%;
   }
   .oldpop-rest-banner {
     padding: 16px 16px;

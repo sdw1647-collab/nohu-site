@@ -168,25 +168,38 @@
   }
 
   // 5-2. 유튜브 썸네일 + 재생 아이콘 배지 HTML (썸네일이 없으면 빈 문자열)
+  //   - 가로 영상: hqdefault.jpg
+  //   - 쇼츠(세로 9:16 포스터): oardefault.jpg(1080×1920) → sardefault.jpg → hqdefault.jpg 순서로 대체
   function buildThumbHtml(url, titleText) {
     const info = getYouTubeInfo(url);
     if (!info) return '';
-    const thumbUrl = `https://i.ytimg.com/vi/${info.id}/hqdefault.jpg`;
+    const base = `https://i.ytimg.com/vi/${info.id}`;
+    const thumbUrl = info.isShort ? `${base}/oardefault.jpg` : `${base}/hqdefault.jpg`;
+    const fallbackList = info.isShort
+      ? [`${base}/sardefault.jpg`, `${base}/hqdefault.jpg`]
+      : [`${base}/frame0.jpg`];
     const altText = titleText ? `${titleText} 영상 썸네일` : '유튜브 영상 썸네일';
     return `
       <div class="card-thumb ${info.isShort ? 'is-shorts' : 'is-landscape'}">
-        <img src="${thumbUrl}" alt="${esc(altText)}" loading="lazy" decoding="async" />
+        <img src="${thumbUrl}" data-fallback-src="${fallbackList.join(',')}" alt="${esc(altText)}" loading="lazy" decoding="async" />
         <span class="play-badge" aria-hidden="true"></span>
       </div>
     `;
   }
 
-  // 썸네일 이미지 로드 실패 시 대체 배경 표시
+  // 썸네일 이미지 로드 실패 시 다음 대체 주소로 넘어가고, 모두 실패하면 대체 배경 표시
   document.addEventListener(
     'error',
     function (e) {
       const t = e.target;
       if (t && t.tagName === 'IMG' && t.closest && t.closest('.card-thumb')) {
+        const queue = (t.getAttribute('data-fallback-src') || '').split(',').filter(Boolean);
+        if (queue.length > 0) {
+          const nextSrc = queue.shift();
+          t.setAttribute('data-fallback-src', queue.join(','));
+          t.setAttribute('src', nextSrc);
+          return;
+        }
         const box = t.closest('.card-thumb');
         box.classList.add('is-fallback');
         t.style.display = 'none';
@@ -195,8 +208,18 @@
     true
   );
 
-  // 6. 네이버 블로그 글 렌더링 (홈 주제별 필터 + 연금·건강 페이지 관련 글 자동 연동)
-  const BLOG_CATEGORY_ORDER = ['연금·기초연금', '건보료·혜택', '시니어 건강'];
+  // 6. 네이버 블로그 글 렌더링 (홈 주제별 필터 + 블로그 전체 보관함 + 연금·건강 페이지 관련 글 자동 연동)
+  const BLOG_CATEGORY_ORDER = ['연금·기초연금', '건보료·세금·혜택', '시니어 건강', '생활·AI·기타'];
+  const SHORTS_CATEGORY_ORDER = [
+    '연금·세금·혜택',
+    '뇌·기억력',
+    '혈압·혈관',
+    '식단·약',
+    '관절·근력',
+    '치아·검진',
+    '혈당·식습관',
+    '기타 건강',
+  ];
 
   function blogCardHtml(post) {
     return `
@@ -216,10 +239,17 @@
     if (!data || !Array.isArray(data.BLOG_POSTS)) return;
     const posts = data.BLOG_POSTS;
 
-    // 6-1) 홈(index.html): 주제별 필터 버튼 + 블로그 카드 목록
+    // 블로그 전체 편수 버튼(홈) 글자 자동 갱신
+    document.querySelectorAll('[data-blog-total]').forEach((el) => {
+      el.textContent = `📚 블로그 전체 글(${posts.length}편) 찾아보기 →`;
+    });
+
+    // 6-1) 홈(index.html): 주제별 필터 버튼 + 최신 6편만 표시
     const blogBox = document.getElementById('blogPostList');
     if (blogBox) {
+      const HOME_LIMIT = 6;
       const filterWrap = document.getElementById('blogCategoryFilters');
+      const showingEl = document.getElementById('homeBlogShowing');
       const extraCats = [...new Set(posts.map((p) => p.category))].filter(
         (cat) => !BLOG_CATEGORY_ORDER.includes(cat)
       );
@@ -232,12 +262,19 @@
 
       function updateBlogList() {
         const filtered = posts.filter((p) => activeCat === '전체' || p.category === activeCat);
+        if (showingEl) {
+          const shownCount = Math.min(HOME_LIMIT, filtered.length);
+          showingEl.textContent =
+            activeCat === '전체'
+              ? `전체 ${posts.length}편 중 최신 ${shownCount}편을 보여 드립니다.`
+              : `‘${activeCat}’ 주제 ${filtered.length}편 중 최신 ${shownCount}편을 보여 드립니다.`;
+        }
         if (filtered.length === 0) {
           blogBox.innerHTML =
             '<p class="empty-state">선택한 주제의 블로그 글이 아직 없습니다. ‘전체’를 눌러 모든 글을 확인해 주세요.</p>';
           return;
         }
-        blogBox.innerHTML = filtered.map(blogCardHtml).join('');
+        blogBox.innerHTML = filtered.slice(0, HOME_LIMIT).map(blogCardHtml).join('');
       }
 
       if (filterWrap) {
@@ -272,20 +309,52 @@
       updateBlogList();
     }
 
-    // 6-2) 서브페이지(pension.html, health.html): 지정 주제의 블로그 글 자동 렌더링
+    // 6-2) 서브페이지(pension.html, health.html): 지정 주제의 블로그 글 최신 N편 자동 렌더링
     document.querySelectorAll('[data-blog-categories]').forEach((box) => {
       const cats = (box.getAttribute('data-blog-categories') || '')
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
+      const limit = parseInt(box.getAttribute('data-blog-limit') || '6', 10) || 6;
       const related = posts.filter((p) => cats.includes(p.category));
       const section = box.closest('section');
       if (related.length === 0) {
         if (section) section.hidden = true;
         return;
       }
-      box.innerHTML = related.map(blogCardHtml).join('');
+      const shown = related.slice(0, limit);
+      box.innerHTML = shown.map(blogCardHtml).join('');
+      const note = section ? section.querySelector('[data-blog-note]') : null;
+      if (note) {
+        note.textContent = `${cats.join(' · ')} 글 ${related.length}편 중 최신 ${shown.length}편을 보여 드립니다. 전체 글은 ‘블로그 전체’에서 찾아보실 수 있습니다.`;
+      }
     });
+  }
+
+  // 6-3) 쇼츠 카드 HTML (health.html · shorts.html · 홈 대표 3선 · pension.html 공통)
+  function shortsCardHtml(item, options) {
+    const opts = options || {};
+    const btnLabel = opts.btnLabel || '유튜브에서 관련 쇼츠 보기 ↗';
+    const pillClass = item.category === '연금·세금·혜택' ? 'pill-navy' : 'pill-green';
+    return `
+      <article class="content-card shorts-card">
+        ${buildThumbHtml(item.youtubeUrl, item.title)}
+        <div class="card-body">
+          <div class="list-card-meta">
+            <span class="pill ${pillClass}">${esc(item.category)}</span>
+            <span class="meta-date">${esc(item.duration)}</span>
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.summary)}</p>
+          <div class="keyword-row">
+            ${(item.keywords || []).map((k) => `<span class="kw-tag">#${esc(k)}</span>`).join('')}
+          </div>
+          <a class="btn btn-outline-navy btn-full" href="${esc(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
+            ${btnLabel}
+          </a>
+        </div>
+      </article>
+    `;
   }
 
   // 7. 연금·건보료(pension.html) 6탭 렌더링
@@ -401,29 +470,7 @@
           return;
         }
 
-        grid.innerHTML = filtered
-          .map(
-            (item) => `
-              <article class="content-card shorts-card">
-                ${buildThumbHtml(item.youtubeUrl, item.title)}
-                <div class="card-body">
-                  <div class="list-card-meta">
-                    <span class="pill pill-green">${esc(item.category)}</span>
-                    <span class="meta-date">${esc(item.duration)}</span>
-                  </div>
-                  <h3>${esc(item.title)}</h3>
-                  <p>${esc(item.summary)}</p>
-                  <div class="keyword-row">
-                    ${(item.keywords || []).map((k) => `<span class="kw-tag">#${esc(k)}</span>`).join('')}
-                  </div>
-                  <a class="btn btn-outline-navy btn-full" href="${esc(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
-                    유튜브에서 관련 쇼츠 보기 ↗
-                  </a>
-                </div>
-              </article>
-            `
-          )
-          .join('');
+        grid.innerHTML = filtered.map((item) => shortsCardHtml(item)).join('');
       }
 
       if (searchInput) {
@@ -581,6 +628,191 @@
     }
   }
 
+  // 11-1. 홈(index.html): 노후 나침반 대표 쇼츠 3선 (최신 건강 쇼츠 2편 + 연금·세금 쇼츠 1편)
+  function renderHomeFeaturedShorts() {
+    const grid = document.getElementById('homeFeaturedShorts');
+    const data = window.NOHU_DATA;
+    if (!grid || !data || !Array.isArray(data.SHORTS_LIST)) return;
+    const list = data.SHORTS_LIST;
+    const PENSION_CAT = '연금·세금·혜택';
+    const healthPicks = list.filter((s) => s.category !== PENSION_CAT).slice(0, 2);
+    const moneyPicks = list.filter((s) => s.category === PENSION_CAT).slice(0, 1);
+    const picks = [...healthPicks, ...moneyPicks].sort((a, b) => list.indexOf(a) - list.indexOf(b));
+    if (picks.length === 0) {
+      const section = grid.closest('section');
+      if (section) section.hidden = true;
+      return;
+    }
+    grid.innerHTML = picks
+      .map((item) => shortsCardHtml(item, { btnLabel: '유튜브에서 쇼츠 보기 ↗' }))
+      .join('');
+  }
+
+  // 11-2. 연금·건보료(pension.html): 연금·세금 관련 쇼츠 최신 3편
+  function renderPensionShorts() {
+    const grid = document.getElementById('pensionRelatedShorts');
+    const data = window.NOHU_DATA;
+    if (!grid || !data || !Array.isArray(data.SHORTS_LIST)) return;
+    const related = data.SHORTS_LIST.filter((s) => s.category === '연금·세금·혜택');
+    const section = grid.closest('section');
+    if (related.length === 0) {
+      if (section) section.hidden = true;
+      return;
+    }
+    const shown = related.slice(0, 3);
+    grid.innerHTML = shown
+      .map((item) => shortsCardHtml(item, { btnLabel: '유튜브에서 쇼츠 보기 ↗' }))
+      .join('');
+    const note = document.getElementById('pensionShortsNote');
+    if (note) {
+      note.textContent = `연금·세금·혜택 쇼츠 ${related.length}편 중 최신 ${shown.length}편을 골라 담았습니다.`;
+    }
+  }
+
+  // 11-3. 쇼츠 모아보기(shorts.html): 검색·주제 필터 + 총 편수 표시
+  function renderShortsArchive() {
+    const grid = document.getElementById('shortsArchiveGrid');
+    const data = window.NOHU_DATA;
+    if (!grid || !data || !Array.isArray(data.SHORTS_LIST)) return;
+    const items = data.SHORTS_LIST;
+    const searchInput = document.getElementById('shortsArchiveSearchInput');
+    const filterWrap = document.getElementById('shortsArchiveFilters');
+    const countEl = document.getElementById('shortsArchiveCount');
+
+    const extraCats = [...new Set(items.map((s) => s.category))].filter(
+      (cat) => !SHORTS_CATEGORY_ORDER.includes(cat)
+    );
+    const categories = [
+      '전체',
+      ...SHORTS_CATEGORY_ORDER.filter((cat) => items.some((s) => s.category === cat)),
+      ...extraCats,
+    ];
+    let activeCat = '전체';
+
+    function update() {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const catOk = activeCat === '전체' || item.category === activeCat;
+        const textBlob = [item.title, item.summary, item.category, ...(item.keywords || [])]
+          .join(' ')
+          .toLowerCase();
+        const queryOk = !q || textBlob.includes(q);
+        return catOk && queryOk;
+      });
+      if (countEl) countEl.textContent = `총 ${filtered.length}편`;
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<p class="empty-state">검색어와 일치하는 쇼츠가 없습니다. 다른 단어로 찾아보시거나 필터를 ‘전체’로 바꿔 주세요.</p>';
+        return;
+      }
+      grid.innerHTML = filtered
+        .map((item) => shortsCardHtml(item, { btnLabel: '유튜브에서 쇼츠 보기 ↗' }))
+        .join('');
+    }
+
+    if (filterWrap) {
+      filterWrap.innerHTML = categories
+        .map(
+          (cat) => `
+            <button
+              type="button"
+              class="filter-chip${cat === '전체' ? ' is-active' : ''}"
+              data-cat="${esc(cat)}"
+              aria-pressed="${cat === '전체' ? 'true' : 'false'}"
+            >
+              ${esc(cat)}
+            </button>
+          `
+        )
+        .join('');
+
+      filterWrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          filterWrap.querySelectorAll('button').forEach((b) => {
+            const isOn = b === btn;
+            b.classList.toggle('is-active', isOn);
+            b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          });
+          update();
+        });
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', update);
+    update();
+  }
+
+  // 11-4. 블로그 전체 글 보관함(blog.html): 검색·주제 필터 + 총 OO편 표시
+  function renderBlogArchive() {
+    const grid = document.getElementById('blogArchiveGrid');
+    const data = window.NOHU_DATA;
+    if (!grid || !data || !Array.isArray(data.BLOG_POSTS)) return;
+    const posts = data.BLOG_POSTS;
+    const searchInput = document.getElementById('blogArchiveSearchInput');
+    const filterWrap = document.getElementById('blogArchiveFilters');
+    const countEl = document.getElementById('blogArchiveCount');
+
+    const extraCats = [...new Set(posts.map((p) => p.category))].filter(
+      (cat) => !BLOG_CATEGORY_ORDER.includes(cat)
+    );
+    const categories = [
+      '전체',
+      ...BLOG_CATEGORY_ORDER.filter((cat) => posts.some((p) => p.category === cat)),
+      ...extraCats,
+    ];
+    let activeCat = '전체';
+
+    function update() {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const filtered = posts.filter((p) => {
+        const catOk = activeCat === '전체' || p.category === activeCat;
+        const textBlob = [p.title, p.category, p.date].join(' ').toLowerCase();
+        const queryOk = !q || textBlob.includes(q);
+        return catOk && queryOk;
+      });
+      if (countEl) countEl.textContent = `총 ${filtered.length}편`;
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<p class="empty-state">검색어와 일치하는 블로그 글이 없습니다. 다른 단어로 찾아보시거나 필터를 ‘전체’로 바꿔 주세요.</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(blogCardHtml).join('');
+    }
+
+    if (filterWrap) {
+      filterWrap.innerHTML = categories
+        .map(
+          (cat) => `
+            <button
+              type="button"
+              class="filter-chip${cat === '전체' ? ' is-active' : ''}"
+              data-cat="${esc(cat)}"
+              aria-pressed="${cat === '전체' ? 'true' : 'false'}"
+            >
+              ${esc(cat)}
+            </button>
+          `
+        )
+        .join('');
+
+      filterWrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat');
+          filterWrap.querySelectorAll('button').forEach((b) => {
+            const isOn = b === btn;
+            b.classList.toggle('is-active', isOn);
+            b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+          });
+          update();
+        });
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', update);
+    update();
+  }
+
   // 11. 사이트 공통 정보(개인정보 이메일·공식 블로그·유튜브 채널 링크 등) 반영
   function applySiteMeta() {
     const meta = window.NOHU_DATA && window.NOHU_DATA.SITE_META;
@@ -670,8 +902,12 @@
     initShareButtons();
     applySiteMeta();
     renderBlogPosts();
+    renderBlogArchive();
     renderPensionTabs();
     renderHealthPage();
+    renderShortsArchive();
+    renderHomeFeaturedShorts();
+    renderPensionShorts();
     initOldpopRestNotice();
     renderOldpopPage();
   });

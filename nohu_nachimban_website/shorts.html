@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쇼츠 모아보기 — 노후 나침반</title>
+  <meta name="description" content="노후 나침반 유튜브 쇼츠 전체 모아보기. 연금·세금·혜택부터 뇌·기억력, 혈압·혈관, 식단·약, 관절·근력 등 시니어 건강 쇼츠를 키워드와 주제로 찾아보세요." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-8" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 · 선택값 자동 저장</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 크기</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 보기</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-emblem" src="assets/img/compass-emblem.png" alt="" width="54" height="54" />
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        메뉴 ☰
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link" href="pension.html">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link is-current" href="shorts.html" aria-current="page">쇼츠 모아보기</a>
+        <a class="nav-link" href="blog.html">블로그 전체</a>
+        <a class="nav-link" href="oldpop.html">오늘의 올드팝</a>
+        <a class="nav-link" href="contact.html">질문·주제 제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill pill-gold">유튜브 쇼츠 전체 모아보기</span>
+        <h1>노후 나침반 쇼츠 모아보기</h1>
+        <p>연금·세금·혜택부터 시니어 건강까지, 노후 나침반이 유튜브에 공개한 쇼츠를 한곳에 모았습니다. 키워드로 찾거나 주제 버튼을 눌러 골라 보세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">쇼츠 보관함</span>
+            <h2 class="section-title">공개된 쇼츠 전편</h2>
+            <p class="section-sub" id="shortsArchiveCount">불러오는 중...</p>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-outline-navy" href="https://www.youtube.com/@노후나침반-w3q/shorts" target="_blank" rel="noopener noreferrer">
+              유튜브 채널에서 보기 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <label for="shortsArchiveSearchInput" class="skip-link">쇼츠 키워드 검색</label>
+            <input
+              id="shortsArchiveSearchInput"
+              type="search"
+              class="field-control"
+              placeholder="키워드 검색 (예: 기초연금, 세금, 혈압, 무릎)"
+            />
+          </div>
+          <div class="filter-row" id="shortsArchiveFilters" role="group" aria-label="쇼츠 주제 필터"></div>
+        </div>
+
+        <div class="grid-3" id="shortsArchiveGrid"></div>
+
+        <div class="info-banner-navy">
+          <strong>쇼츠 안내:</strong> 위 목록은 노후 나침반 유튜브 채널(<strong>@노후나침반-w3q</strong>)에 현재 공개된 쇼츠만 담았습니다.
+          비공개 영상은 표시되지 않으며, 새 쇼츠가 올라오면 이 목록도 함께 갱신됩니다. 건강·연금 정보는 참고용이니 최종 결정 전 공식 기관과 전문가에게 확인해 주세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png" alt="" width="36" height="36" />노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="shorts.html">쇼츠 전체 모아보기</a></li>
+            <li><a href="blog.html">블로그 전체 글 보관함</a></li>
+            <li><a href="oldpop.html">월~토 오늘의 올드팝</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+            <li><a href="https://www.youtube.com/@노후나침반-w3q" target="_blank" rel="noopener noreferrer" data-channel="youtube">노후 나침반 유튜브 채널 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
+        <span data-meta="lastUpdatedDate">기준일: 2026-12-20</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=20261220-8"></script>
+  <script src="assets/js/app.js?v=20261220-8"></script>
+</body>
+</html>

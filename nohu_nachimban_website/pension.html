@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220-7" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220-8" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -50,6 +50,8 @@
         <a class="nav-link" href="index.html">홈</a>
         <a class="nav-link is-current" href="pension.html" aria-current="page">연금·건보료</a>
         <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="shorts.html">쇼츠 모아보기</a>
+        <a class="nav-link" href="blog.html">블로그 전체</a>
         <a class="nav-link" href="oldpop.html">오늘의 올드팝</a>
         <a class="nav-link" href="contact.html">질문·주제 제안</a>
         <a class="nav-link" href="info.html">안내</a>
@@ -248,13 +250,33 @@
           <div>
             <span class="section-kicker">네이버 블로그 연동</span>
             <h2 class="section-title">이 주제 네이버 블로그 글 더 보기</h2>
-            <p class="section-sub">연금·기초연금과 건보료·혜택 관련 대표 글을 네이버 블로그에서 이어서 볼 수 있습니다.</p>
+            <p class="section-sub">연금·기초연금과 건보료·세금·혜택 관련 대표 글을 네이버 블로그에서 이어서 볼 수 있습니다.</p>
+            <p class="section-sub" data-blog-note></p>
           </div>
-          <a class="btn btn-outline-navy" href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">
-            네이버 블로그 방문 ↗
-          </a>
+          <div class="section-actions">
+            <a class="btn btn-outline-navy" href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">
+              네이버 블로그 방문 ↗
+            </a>
+            <a class="btn btn-gold" href="blog.html">📚 블로그 전체 글 보기 →</a>
+          </div>
         </div>
-        <div class="grid-2" id="relatedBlogPosts" data-blog-categories="연금·기초연금,건보료·혜택"></div>
+        <div class="grid-2" id="relatedBlogPosts" data-blog-categories="연금·기초연금,건보료·세금·혜택" data-blog-limit="6"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="related-shorts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">유튜브 쇼츠 연동</span>
+            <h2 class="section-title">연금·세금 관련 쇼츠</h2>
+            <p class="section-sub" id="pensionShortsNote">연금·세금·혜택 쇼츠를 짧게 골라 담았습니다.</p>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-gold" href="shorts.html">쇼츠 전체 보기 →</a>
+          </div>
+        </div>
+        <div class="grid-3" id="pensionRelatedShorts"></div>
       </div>
     </section>
   </main>
@@ -272,6 +294,8 @@
           <ul class="footer-links">
             <li><a href="index.html">홈</a></li>
             <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="shorts.html">쇼츠 전체 모아보기</a></li>
+            <li><a href="blog.html">블로그 전체 글 보관함</a></li>
             <li><a href="oldpop.html">화·목·토 오늘의 올드팝</a></li>
             <li><a href="contact.html">질문·주제 제안</a></li>
           </ul>
@@ -293,8 +317,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261220-7"></script>
-  <script src="assets/js/calculators.js"></script>
-  <script src="assets/js/app.js?v=20261220-7"></script>
+  <script src="assets/js/data.js?v=20261220-8"></script>
+  <script src="assets/js/calculators.js?v=20261220-8"></script>
+  <script src="assets/js/app.js?v=20261220-8"></script>
 </body>
 </html>
