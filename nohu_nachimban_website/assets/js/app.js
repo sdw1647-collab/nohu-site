@@ -564,6 +564,23 @@
     updateList();
   }
 
+  // 10. 오늘의 올드팝 일요일 쉬어가기 안내 (oldpop.html)
+  function initOldpopRestNotice() {
+    const banner = document.getElementById('oldpopRestBanner');
+    if (!banner) return;
+    const message = document.getElementById('oldpopRestMessage');
+    const isSunday = new Date().getDay() === 0;
+    banner.classList.toggle('is-sunday', isSunday);
+    if (!message) return;
+    if (isSunday) {
+      message.textContent =
+        '오늘은 일요일이에요. 음악 라운지가 잠시 쉬어가고, 내일 월요일 오전 6시에 새 곡으로 찾아뵙겠습니다. 지난 선곡을 천천히 다시 들어 보세요.';
+    } else {
+      message.textContent =
+        '월요일 오전 6시에 새 곡이 올라옵니다. 아래에서 지난 선곡도 천천히 들어 보세요.';
+    }
+  }
+
   // 11. 사이트 공통 정보(개인정보 이메일·공식 블로그·유튜브 채널 링크 등) 반영
   function applySiteMeta() {
     const meta = window.NOHU_DATA && window.NOHU_DATA.SITE_META;
@@ -577,6 +594,29 @@
     if (inquiryFormUrl) {
       document.querySelectorAll('[data-meta="inquiryUrl"]').forEach((el) => {
         if (el.tagName === 'A') el.href = inquiryFormUrl;
+      });
+    }
+
+    // 한눈에 보는 6탭 모바일 요약집 링크 동기화
+    const sixTabHubUrl = meta.sixTabHubUrl || 'https://sdw1647-collab.github.io/';
+    document.querySelectorAll('[data-meta="sixTabHub"]').forEach((el) => {
+      if (el.tagName === 'A') {
+        el.href = sixTabHubUrl;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+    });
+
+    // 첫 화면 상단 배지·하단 기준일: data.js의 lastUpdated만 바꾸면 자동 반영
+    if (meta.lastUpdated) {
+      const raw = String(meta.lastUpdated).trim();
+      const dotted = raw.replace(/[.\-/]/g, '.');
+      const dashed = raw.replace(/[.\/]/g, '-');
+      document.querySelectorAll('[data-meta="lastUpdatedEyebrow"]').forEach((el) => {
+        el.textContent = `2027년 최신 기준 반영 · 최근 업데이트 ${dotted}`;
+      });
+      document.querySelectorAll('[data-meta="lastUpdatedDate"]').forEach((el) => {
+        el.textContent = `기준일: ${dashed}`;
       });
     }
 
@@ -632,6 +672,7 @@
     renderBlogPosts();
     renderPensionTabs();
     renderHealthPage();
+    initOldpopRestNotice();
     renderOldpopPage();
   });
 })();

@@ -1574,6 +1574,106 @@ textarea.field-control {
   color: var(--text);
 }
 
+/* ------------------------------------------------------------
+ * 한눈에 보는 6탭 모바일 요약집 배너 (index.html)
+ * ------------------------------------------------------------ */
+.six-tab-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-top: 26px;
+  padding: 24px 26px;
+  background:
+    radial-gradient(420px 200px at 100% 0%, rgba(200, 138, 43, 0.16), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.six-tab-banner-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.six-tab-banner-copy .pill {
+  margin-bottom: 8px;
+}
+
+.six-tab-banner-copy h3 {
+  margin: 0 0 8px;
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.six-tab-banner-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.six-tab-banner-copy p strong {
+  color: var(--navy);
+}
+
+.six-tab-banner .btn {
+  flex-shrink: 0;
+}
+
+.section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------
+ * 오늘의 올드팝 일요일 쉬어가기 안내 (oldpop.html)
+ * ------------------------------------------------------------ */
+.oldpop-rest-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 26px;
+  padding: 18px 22px;
+  background: var(--gold-soft);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-sm);
+  color: #2a2416;
+}
+
+.oldpop-rest-banner.is-sunday {
+  background: linear-gradient(135deg, #fdf6e7 0%, var(--gold-soft) 100%);
+  box-shadow: 0 8px 22px rgba(200, 138, 43, 0.16);
+}
+
+.oldpop-rest-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.oldpop-rest-title {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #2a2416;
+}
+
+.oldpop-rest-message {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #5b4a2a;
+}
+
 .hp-field {
   position: absolute;
   left: -10000px;
@@ -1991,6 +2091,21 @@ table.data-table tr:last-child th {
   }
   .card-thumb.is-shorts img {
     height: 330px;
+  }
+  .six-tab-banner {
+    padding: 20px 18px;
+  }
+  .six-tab-banner .btn {
+    width: 100%;
+  }
+  .section-actions {
+    width: 100%;
+  }
+  .section-actions .btn {
+    flex: 1 1 100%;
+  }
+  .oldpop-rest-banner {
+    padding: 16px 16px;
   }
 }
 

@@ -25,7 +25,8 @@ window.NOHU_DATA = {
     blogUrl: 'https://blog.naver.com/nohu_nachimban',
     privacyEmail: 'sdw1647@gmail.com', // 운영자 이메일 (개인정보 수정·삭제 요청 접수)
     inquiryFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScQR1cT6LGiyH6G5VtnqvT0pw98l8IkuSAWqEcbONqrCgzpCg/viewform', // 질문·주제 제안 구글 설문지
-    lastUpdated: '2026-12-20',
+    sixTabHubUrl: 'https://sdw1647-collab.github.io/', // 한눈에 보는 6탭 모바일 요약집 (GitHub Pages)
+    lastUpdated: '2026-12-20', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
   },
 
   // ------------------------------------------------------------
