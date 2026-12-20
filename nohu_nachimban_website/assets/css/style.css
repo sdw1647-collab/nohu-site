@@ -1075,6 +1075,61 @@ textarea.field-control {
   color: #6b1d1d;
 }
 
+/* 질문·주제 제안 구글 설문지 연결 (contact.html) */
+.inquiry-cta-card {
+  text-align: center;
+}
+
+.inquiry-cta-title {
+  margin: 12px 0 10px;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.inquiry-cta-lead {
+  margin: 0 auto 20px;
+  max-width: 560px;
+  color: var(--text-muted);
+}
+
+.btn-xl {
+  min-height: 68px;
+  padding: 18px 26px;
+  border-radius: 16px;
+  font-size: 1.22rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 20px rgba(27, 67, 50, 0.18);
+}
+
+.inquiry-cta-hint {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.inquiry-cta-hint a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.inquiry-steps {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 18px 20px;
+  background: var(--navy-soft);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  display: grid;
+  gap: 8px;
+  font-size: 0.96rem;
+}
+
+.inquiry-steps li strong {
+  color: var(--navy);
+  margin-right: 4px;
+}
+
 .empty-state {
   grid-column: 1 / -1;
   background: var(--surface);

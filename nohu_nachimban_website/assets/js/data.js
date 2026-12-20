@@ -23,8 +23,9 @@ window.NOHU_DATA = {
     siteUrl: 'https://nohu-nachimban.netlify.app',
     youtubeChannelUrl: 'https://www.youtube.com/@노후나침반-w3q',
     blogUrl: 'https://blog.naver.com/nohu_nachimban',
-    privacyEmail: 'privacy@nohu-nachimban.example', // 배포 전 실제 운영 이메일로 변경하세요
-    lastUpdated: '2026-12-19',
+    privacyEmail: 'sdw1647@gmail.com', // 운영자 이메일 (개인정보 수정·삭제 요청 접수)
+    inquiryFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScQR1cT6LGiyH6G5VtnqvT0pw98l8IkuSAWqEcbONqrCgzpCg/viewform', // 질문·주제 제안 구글 설문지
+    lastUpdated: '2026-12-20',
   },
 
   // ------------------------------------------------------------

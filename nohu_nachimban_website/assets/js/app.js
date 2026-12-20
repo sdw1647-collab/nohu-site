@@ -4,7 +4,7 @@
  * - 모바일 메뉴 열기/닫기
  * - 공유하기(navigator.share + 링크 복사 토스트)
  * - 각 페이지 콘텐츠 자동 렌더링(data.js 기반)
- * - 문의 폼 제출(허니팟, 연타/중복 방지, 서버리스 연동)
+ * - 질문·주제 제안 구글 설문지 링크 반영(contact.html)
  */
 
 (function () {
@@ -452,128 +452,6 @@
     updateList();
   }
 
-  // 10. 문의·주제 제안 폼(contact.html)
-  function initContactForm() {
-    const form = document.getElementById('inquiryForm');
-    const feedback = document.getElementById('inquiryFeedback');
-    const submitBtn = document.getElementById('inquirySubmitBtn');
-    const charCount = document.getElementById('messageCharCount');
-    const msgInput = document.getElementById('message');
-
-    if (!form || !feedback || !submitBtn) return;
-
-    let isSubmitting = false;
-    let lastSubmittedAt = 0;
-
-    if (msgInput && charCount) {
-      msgInput.addEventListener('input', () => {
-        charCount.textContent = `${msgInput.value.length} / 2,000자`;
-      });
-    }
-
-    function showFeedback(type, text) {
-      feedback.className = `form-feedback ${type === 'success' ? 'is-success' : 'is-error'}`;
-      feedback.textContent = text;
-      feedback.hidden = false;
-    }
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      // 연타/중복 제출 방지
-      const now = Date.now();
-      if (isSubmitting || now - lastSubmittedAt < 4000) {
-        showFeedback('error', '요청을 처리 중이거나 방금 접수했습니다. 잠시만 기다려 주세요.');
-        return;
-      }
-
-      const nickname = form.nickname.value.trim();
-      const email = form.email.value.trim();
-      const message = form.message.value.trim();
-      const privacyAgreed = form.privacyAgreed.checked;
-      const website = form.website ? form.website.value.trim() : ''; // 허니팟
-
-      if (!nickname) {
-        showFeedback('error', '닉네임 또는 이름을 입력해 주세요.');
-        form.nickname.focus();
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        showFeedback('error', '회신받으실 올바른 이메일 주소를 입력해 주세요.');
-        form.email.focus();
-        return;
-      }
-      if (message.length < 5) {
-        showFeedback('error', '문의 내용을 5자 이상 적어 주세요.');
-        form.message.focus();
-        return;
-      }
-      if (!privacyAgreed) {
-        showFeedback('error', '개인정보 수집·이용 동의에 체크해 주세요.');
-        form.privacyAgreed.focus();
-        return;
-      }
-
-      isSubmitting = true;
-      submitBtn.disabled = true;
-      submitBtn.textContent = '접수 중입니다...';
-      feedback.hidden = true;
-
-      try {
-        const res = await fetch('/.netlify/functions/submit-inquiry', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nickname,
-            email,
-            message,
-            privacyAgreed,
-            website,
-          }),
-        });
-
-        let payload = {};
-        try {
-          payload = await res.json();
-        } catch {
-          payload = {};
-        }
-
-        if (res.ok && payload.ok) {
-          lastSubmittedAt = Date.now();
-          form.reset();
-          if (charCount) charCount.textContent = '0 / 2,000자';
-          showFeedback(
-            'success',
-            payload.message || '소중한 문의가 정상적으로 접수되었습니다. 확인 후 회신드리겠습니다.'
-          );
-          showToast('문의가 정상적으로 접수되었습니다.');
-        } else if (res.status === 503 && payload.code === 'NOT_CONFIGURED') {
-          showFeedback('error', payload.message);
-        } else if (res.status === 404) {
-          showFeedback(
-            'error',
-            '현재 로컬 미리보기 환경이라 서버리스 접수 기능이 연결되지 않았습니다. Netlify 배포 및 환경변수 설정 후 정상 작동합니다.'
-          );
-        } else {
-          showFeedback(
-            'error',
-            payload.message || '접수 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'
-          );
-        }
-      } catch {
-        showFeedback(
-          'error',
-          '로컬 미리보기이거나 네트워크 연결이 불안정합니다. 배포 후 다시 시도하거나 안내 페이지의 이메일로 연락해 주세요.'
-        );
-      } finally {
-        isSubmitting = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = '질문·주제 제안 보내기';
-      }
-    });
-  }
-
   // 11. 사이트 공통 정보(개인정보 이메일·공식 블로그·유튜브 채널 링크 등) 반영
   function applySiteMeta() {
     const meta = window.NOHU_DATA && window.NOHU_DATA.SITE_META;
@@ -582,6 +460,13 @@
       el.textContent = meta.privacyEmail;
       if (el.tagName === 'A') el.href = `mailto:${meta.privacyEmail}`;
     });
+
+    const inquiryFormUrl = meta.inquiryFormUrl;
+    if (inquiryFormUrl) {
+      document.querySelectorAll('[data-meta="inquiryUrl"]').forEach((el) => {
+        if (el.tagName === 'A') el.href = inquiryFormUrl;
+      });
+    }
 
     const blogUrl = meta.blogUrl || 'https://blog.naver.com/nohu_nachimban';
     const youtubeChannelUrl =
@@ -636,6 +521,5 @@
     renderPensionTabs();
     renderHealthPage();
     renderOldpopPage();
-    initContactForm();
   });
 })();
