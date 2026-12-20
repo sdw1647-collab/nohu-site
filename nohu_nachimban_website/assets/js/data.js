@@ -12,7 +12,7 @@
  * 2. 시니어 건강 쇼츠 추가/수정       -> HEALTH_SHORTS
  * 3. 부모님과 함께 보는 체크리스트    -> HEALTH_CHECKLIST
  * 4. 월~토 오늘의 올드팝 추가/수정 -> OLDPOP_LIST
- * 5. 홈 '오늘의 핵심 요약' & 블로그 링크 -> TODAY_HIGHLIGHTS / BLOG_POSTS
+ * 5. 네이버 블로그 대표 글 & 주제별 필터 -> BLOG_POSTS
  */
 
 window.NOHU_DATA = {
@@ -29,35 +29,29 @@ window.NOHU_DATA = {
   },
 
   // ------------------------------------------------------------
-  // 1. 홈(index.html) '오늘의 핵심 요약' 카드 (3~4줄 권장)
-  // 복붙 예시: { tag: '연금', title: '제목', summary: '한 줄 설명', link: 'pension.html' },
-  // ------------------------------------------------------------
-  TODAY_HIGHLIGHTS: [
-    {
-      tag: '연금',
-      title: '국민연금 조기 1년당 -6%, 연기 1년당 +7.2%',
-      summary: '최대 5년 앞당기면 30% 감액(평생 유지), 5년 미루면 36% 증액됩니다.',
-      link: 'pension.html#calc-pension',
-    },
-    {
-      tag: '건보료',
-      title: '2026 피부양자 핵심선: 소득 2,000만·과표 5.4억',
-      summary: '재산은 시세가 아니라 재산세 과세표준 합계로 판단합니다.',
-      link: 'pension.html#calc-nhis',
-    },
-    {
-      tag: '건강',
-      title: '깜빡이는 기억력, 뇌 게임보다 10분 걷기',
-      summary: '뉴욕대 뇌과학자가 밝힌 기억력 지키는 3가지 습관을 54초 쇼츠로 만나 보세요.',
-      link: 'health.html',
-    },
-  ],
-
-  // ------------------------------------------------------------
-  // 2. 네이버 블로그 최신 대표 글 요약 (index.html / pension.html 연동)
-  // 복붙 예시: { category: '연금', title: '글 제목', date: '2026.12.19', url: 'https://blog.naver.com/nohu_nachimban' },
+  // 1. 네이버 블로그 최신 대표 글 (홈 index.html 주제별 필터 · pension.html/health.html 관련 글 자동 연동)
+  //    category 는 '연금·기초연금' / '건보료·혜택' / '시니어 건강' 중 하나로 적어 주세요.
+  // 복붙 예시: { category: '시니어 건강', title: '글 제목', date: '2026.12.19', url: 'https://blog.naver.com/nohu_nachimban/글번호' },
   // ------------------------------------------------------------
   BLOG_POSTS: [
+    {
+      category: '시니어 건강',
+      title: '겨울철 혈압 혈당 낮추는 식단, 2026년 12월 질병관리청 기준 5070 국물·간식 전·후 비교표',
+      date: '2026.12.19',
+      url: 'https://blog.naver.com/nohu_nachimban/224523172045',
+    },
+    {
+      category: '연금·기초연금',
+      title: '[2027년 개편 추진] 기초연금 차등 지급 OX, 하위 30% 월 38만 원·부부감액 10% 핵심 정리',
+      date: '2026.12.18',
+      url: 'https://blog.naver.com/nohu_nachimban/224521952012',
+    },
+    {
+      category: '연금·기초연금',
+      title: '2026년 국민연금 유족연금 총정리 | 배우자 사망 시 40·50·60%, 내 연금과 겹치면 30%만 더합니다',
+      date: '2026.12.17',
+      url: 'https://blog.naver.com/nohu_nachimban/224521379876',
+    },
     {
       category: '시니어 건강',
       title: '겨울철 혈압·혈관 지키는 식탁 총정리 | 하루 소금 5g 줄이고 꼭 챙길 제철 음식 5가지와 혈압약 주의사항',
@@ -65,7 +59,13 @@ window.NOHU_DATA = {
       url: 'https://blog.naver.com/nohu_nachimban/224520286427',
     },
     {
-      category: '연금·건보료',
+      category: '건보료·혜택',
+      title: '2026년 건강보험료 조정신청 총정리 | 퇴직·폐업 후 올랐다면 12월분부터 줄이는 3가지 체크',
+      date: '2026.12.16',
+      url: 'https://blog.naver.com/nohu_nachimban/224520128394',
+    },
+    {
+      category: '건보료·혜택',
       title: '2027년 보험료·연금 문턱 총정리 | 국민연금 10%, 건보료 동결, 기초연금 개편',
       date: '2026.12.16',
       url: 'https://blog.naver.com/nohu_nachimban/224519011867',

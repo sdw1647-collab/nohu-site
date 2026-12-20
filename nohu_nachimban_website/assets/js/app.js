@@ -195,46 +195,97 @@
     true
   );
 
-  // 6. 홈(index.html) 오늘의 핵심 요약 & 최신 블로그 렌더링
-  function renderHomeHighlights() {
+  // 6. 네이버 블로그 글 렌더링 (홈 주제별 필터 + 연금·건강 페이지 관련 글 자동 연동)
+  const BLOG_CATEGORY_ORDER = ['연금·기초연금', '건보료·혜택', '시니어 건강'];
+
+  function blogCardHtml(post) {
+    return `
+      <a class="list-card" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="list-card-meta">
+          <span class="pill pill-navy">${esc(post.category)}</span>
+          <span class="meta-date">${esc(post.date)}</span>
+        </div>
+        <h3>${esc(post.title)}</h3>
+        <span class="card-link-label">네이버 블로그에서 보기 ↗</span>
+      </a>
+    `;
+  }
+
+  function renderBlogPosts() {
     const data = window.NOHU_DATA;
-    if (!data) return;
+    if (!data || !Array.isArray(data.BLOG_POSTS)) return;
+    const posts = data.BLOG_POSTS;
 
-    const highlightBox = document.getElementById('todayHighlights');
-    if (highlightBox && Array.isArray(data.TODAY_HIGHLIGHTS)) {
-      highlightBox.innerHTML = data.TODAY_HIGHLIGHTS.map(
-        (item, idx) => `
-          <a class="summary-card" href="${esc(item.link)}">
-            ${buildThumbHtml(item.youtubeUrl, item.title)}
-            <div class="card-body">
-              <div class="list-card-meta">
-                <span class="summary-index">${String(idx + 1).padStart(2, '0')}</span>
-                <span class="pill pill-gold">${esc(item.tag)}</span>
-              </div>
-              <h3>${esc(item.title)}</h3>
-              <p>${esc(item.summary)}</p>
-              <span class="card-link-label">자세히 보기 →</span>
-            </div>
-          </a>
-        `
-      ).join('');
-    }
-
+    // 6-1) 홈(index.html): 주제별 필터 버튼 + 블로그 카드 목록
     const blogBox = document.getElementById('blogPostList');
-    if (blogBox && Array.isArray(data.BLOG_POSTS)) {
-      blogBox.innerHTML = data.BLOG_POSTS.map(
-        (post) => `
-          <a class="list-card" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer">
-            <div class="list-card-meta">
-              <span class="pill pill-navy">${esc(post.category)}</span>
-              <span class="meta-date">${esc(post.date)}</span>
-            </div>
-            <h3>${esc(post.title)}</h3>
-            <span class="card-link-label">네이버 블로그에서 보기 ↗</span>
-          </a>
-        `
-      ).join('');
+    if (blogBox) {
+      const filterWrap = document.getElementById('blogCategoryFilters');
+      const extraCats = [...new Set(posts.map((p) => p.category))].filter(
+        (cat) => !BLOG_CATEGORY_ORDER.includes(cat)
+      );
+      const categories = [
+        '전체',
+        ...BLOG_CATEGORY_ORDER.filter((cat) => posts.some((p) => p.category === cat)),
+        ...extraCats,
+      ];
+      let activeCat = '전체';
+
+      function updateBlogList() {
+        const filtered = posts.filter((p) => activeCat === '전체' || p.category === activeCat);
+        if (filtered.length === 0) {
+          blogBox.innerHTML =
+            '<p class="empty-state">선택한 주제의 블로그 글이 아직 없습니다. ‘전체’를 눌러 모든 글을 확인해 주세요.</p>';
+          return;
+        }
+        blogBox.innerHTML = filtered.map(blogCardHtml).join('');
+      }
+
+      if (filterWrap) {
+        filterWrap.innerHTML = categories
+          .map(
+            (cat) => `
+              <button
+                type="button"
+                class="filter-chip${cat === '전체' ? ' is-active' : ''}"
+                data-cat="${esc(cat)}"
+                aria-pressed="${cat === '전체' ? 'true' : 'false'}"
+              >
+                ${esc(cat)}
+              </button>
+            `
+          )
+          .join('');
+
+        filterWrap.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCat = btn.getAttribute('data-cat');
+            filterWrap.querySelectorAll('button').forEach((b) => {
+              const isOn = b === btn;
+              b.classList.toggle('is-active', isOn);
+              b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+            });
+            updateBlogList();
+          });
+        });
+      }
+
+      updateBlogList();
     }
+
+    // 6-2) 서브페이지(pension.html, health.html): 지정 주제의 블로그 글 자동 렌더링
+    document.querySelectorAll('[data-blog-categories]').forEach((box) => {
+      const cats = (box.getAttribute('data-blog-categories') || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const related = posts.filter((p) => cats.includes(p.category));
+      const section = box.closest('section');
+      if (related.length === 0) {
+        if (section) section.hidden = true;
+        return;
+      }
+      box.innerHTML = related.map(blogCardHtml).join('');
+    });
   }
 
   // 7. 연금·건보료(pension.html) 6탭 렌더링
@@ -578,7 +629,7 @@
     initMobileMenu();
     initShareButtons();
     applySiteMeta();
-    renderHomeHighlights();
+    renderBlogPosts();
     renderPensionTabs();
     renderHealthPage();
     renderOldpopPage();

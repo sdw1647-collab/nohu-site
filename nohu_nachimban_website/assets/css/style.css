@@ -973,6 +973,11 @@ h3,
   font-size: 1.16rem;
 }
 
+.list-card .card-link-label {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
 /* ------------------------------------------------------------
  * 유튜브 썸네일 & 재생 배지
  * ------------------------------------------------------------ */
@@ -1477,6 +1482,22 @@ textarea.field-control {
   background: var(--gold);
   border-color: var(--gold);
   color: #142033;
+}
+
+/* 홈 주제별 블로그 필터 */
+.blog-filter-row {
+  margin-bottom: 22px;
+}
+
+#blogCategoryFilters .filter-chip:hover {
+  border-color: var(--gold-dark);
+  background: var(--gold-soft);
+}
+
+#blogCategoryFilters .filter-chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
 }
 
 .checklist-wrap {
