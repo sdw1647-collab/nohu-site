@@ -2718,3 +2718,380 @@ table.data-table tr:last-child th {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------
+ * 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21 신설)
+ * - 방문자가 홈(index.html)을 열면 가장 먼저 보이는 환영 화면
+ * - 큰 '노후 나침반 들어가기' 버튼을 누르면 부드럽게 걷히며 본문 표시
+ * ------------------------------------------------------------ */
+body.welcome-open {
+  overflow: hidden;
+}
+
+.welcome-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: #fff9ee;
+  background:
+    radial-gradient(820px 460px at 50% -8%, rgba(233, 194, 123, 0.24), transparent 68%),
+    radial-gradient(620px 460px at 92% 108%, rgba(200, 138, 43, 0.2), transparent 62%),
+    radial-gradient(520px 420px at 4% 100%, rgba(61, 105, 170, 0.28), transparent 65%),
+    linear-gradient(165deg, #0a1730 0%, #122347 48%, #1b315e 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.welcome-gate[hidden] {
+  display: none;
+}
+
+.welcome-gate.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.welcome-gate.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 은은한 별빛 장식 */
+.welcome-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 249, 238, 0.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 84% 12%, rgba(233, 194, 123, 0.6), transparent 100%),
+    radial-gradient(1px 1px at 26% 76%, rgba(255, 249, 238, 0.4), transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 84%, rgba(233, 194, 123, 0.45), transparent 100%),
+    radial-gradient(1px 1px at 92% 58%, rgba(255, 249, 238, 0.35), transparent 100%),
+    radial-gradient(1px 1px at 6% 52%, rgba(233, 194, 123, 0.4), transparent 100%);
+}
+
+.welcome-gate-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: auto;
+  padding: 10px 0;
+  text-align: center;
+  animation: welcomeRise 0.8s ease both;
+}
+
+.welcome-emblem-wrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 24px;
+}
+
+.welcome-emblem-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 194, 123, 0.5);
+  box-shadow: 0 0 0 12px rgba(233, 194, 123, 0.07), 0 0 70px rgba(233, 194, 123, 0.28);
+  animation: welcomeHalo 4.8s ease-in-out infinite;
+}
+
+.welcome-emblem {
+  position: relative;
+  display: block;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e9c27b;
+  background: #122347;
+  box-shadow: 0 18px 44px rgba(4, 12, 28, 0.5);
+  animation: welcomeFloat 5.5s ease-in-out infinite;
+}
+
+.welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 194, 123, 0.55);
+  background: rgba(233, 194, 123, 0.14);
+  color: #f6dcab;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.welcome-title {
+  margin: 18px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4.6vw + 0.55rem, 3.15rem);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: #fff9ee;
+  text-shadow: 0 3px 22px rgba(4, 12, 28, 0.55);
+  word-break: keep-all;
+}
+
+.welcome-desc {
+  max-width: 720px;
+  margin: 18px auto 0;
+  font-size: clamp(1.02rem, 1.4vw + 0.55rem, 1.22rem);
+  line-height: 1.8;
+  color: #efe4d1;
+  word-break: keep-all;
+}
+
+.welcome-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 860px;
+  margin: 30px auto 34px;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-pills li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 108px;
+  padding: 16px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(233, 194, 123, 0.34);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #fff9ee;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.welcome-pill-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.welcome-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 76px;
+  max-width: 100%;
+  padding: 18px 48px;
+  border-radius: 999px;
+  border: 2px solid #f6dcab;
+  background: linear-gradient(180deg, #efcc8b 0%, #c88a2b 100%);
+  color: #142033;
+  font-family: var(--font-body);
+  font-size: clamp(1.18rem, 2.2vw + 0.5rem, 1.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(200, 138, 43, 0.42), 0 3px 0 rgba(120, 76, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.welcome-enter-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 40px rgba(200, 138, 43, 0.5), 0 3px 0 rgba(120, 76, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.welcome-enter-btn:active {
+  transform: translateY(1px);
+}
+
+.welcome-enter-btn:focus-visible {
+  outline: 4px solid #fff9ee;
+  outline-offset: 5px;
+}
+
+.welcome-note {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 249, 238, 0.8);
+  word-break: keep-all;
+}
+
+.welcome-timer {
+  margin-top: 2px;
+}
+
+.welcome-progress {
+  width: min(320px, 78%);
+  height: 6px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 249, 238, 0.18);
+  overflow: hidden;
+}
+
+.welcome-progress-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold) 0%, #f6dcab 100%);
+}
+
+@keyframes welcomeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes welcomeHalo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(233, 194, 123, 0.07), 0 0 60px rgba(233, 194, 123, 0.24);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(233, 194, 123, 0.04), 0 0 84px rgba(233, 194, 123, 0.38);
+  }
+}
+
+@keyframes welcomeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 웰컴 게이트 뒤로 본문이 열린 뒤에는 본문 포커스 테두리 숨김 */
+#mainContent:focus {
+  outline: none;
+}
+
+/* 푸터 '웰컴 소개 다시 보기' 버튼 */
+.footer-replay-wrap {
+  margin: 12px 0 0;
+}
+
+.footer-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 194, 123, 0.55);
+  background: rgba(233, 194, 123, 0.1);
+  color: #f6dcab;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-replay-btn:hover {
+  background: rgba(233, 194, 123, 0.22);
+  border-color: #e9c27b;
+}
+
+.footer-replay-btn:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 780px) {
+  .welcome-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 560px;
+  }
+  .welcome-pills li {
+    min-height: 92px;
+    padding: 12px 8px;
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-gate {
+    padding: 22px 14px;
+  }
+  .welcome-emblem-wrap,
+  .welcome-emblem {
+    width: 128px;
+    height: 128px;
+  }
+  .welcome-emblem-wrap {
+    margin-bottom: 18px;
+  }
+  .welcome-emblem-wrap::before {
+    inset: -12px;
+  }
+  .welcome-eyebrow {
+    font-size: 0.82rem;
+    padding: 5px 16px;
+  }
+  .welcome-title {
+    margin-top: 14px;
+  }
+  .welcome-desc {
+    margin-top: 12px;
+  }
+  .welcome-pills {
+    margin: 22px auto 26px;
+    gap: 9px;
+  }
+  .welcome-pills li {
+    min-height: 84px;
+    gap: 5px;
+    padding: 10px 6px;
+    font-size: 0.86rem;
+    border-radius: 14px;
+  }
+  .welcome-pill-icon {
+    font-size: 1.5rem;
+  }
+  .welcome-enter-btn {
+    width: 100%;
+    min-height: 68px;
+    padding: 15px 18px;
+  }
+  .welcome-note {
+    font-size: 0.86rem;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-gate-inner,
+  .welcome-emblem,
+  .welcome-emblem-wrap::before {
+    animation: none !important;
+  }
+}

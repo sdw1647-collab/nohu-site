@@ -17,10 +17,53 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220-13" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261221-2" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- 웰컴 인트로 게이트 (홈 index.html 전용 · 방문할 때마다 먼저 보여주는 환영 화면) -->
+  <div class="welcome-gate is-open" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeDesc">
+    <div class="welcome-gate-inner">
+      <div class="welcome-emblem-wrap" aria-hidden="true">
+        <img class="welcome-emblem" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="176" height="176" />
+      </div>
+      <span class="welcome-eyebrow">5070 인생 2막 · 생활 나침반</span>
+      <h1 class="welcome-title" id="welcomeTitle">노후 나침반에 오신 것을 환영합니다</h1>
+      <p class="welcome-desc" id="welcomeDesc">
+        어렵고 복잡한 연금·세금·건강부터 금융사기 예방, 추억의 올드팝까지 — 5070 세대를 위한 가장 쉬운 안내소입니다.
+      </p>
+      <ul class="welcome-pills" aria-label="노후 나침반에서 만날 수 있는 내용">
+        <li><span class="welcome-pill-icon" aria-hidden="true">💰</span><span>연금 · 세금 · 혜택</span></li>
+        <li><span class="welcome-pill-icon" aria-hidden="true">🩺</span><span>30초 건강 자가체크</span></li>
+        <li><span class="welcome-pill-icon" aria-hidden="true">🛡️</span><span>보이스피싱 · 사기 예방</span></li>
+        <li><span class="welcome-pill-icon" aria-hidden="true">🎧</span><span>동산중 12회 올드팝</span></li>
+      </ul>
+      <button type="button" class="welcome-enter-btn" id="welcomeEnterBtn">🧭 노후 나침반 들어가기 <span aria-hidden="true">→</span></button>
+      <div class="welcome-timer">
+        <p class="welcome-note" id="welcomeNote" aria-live="polite">4초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)</p>
+        <div class="welcome-progress" aria-hidden="true"><span class="welcome-progress-bar" id="welcomeProgressBar"></span></div>
+      </div>
+    </div>
+  </div>
+  <noscript>
+    <style>
+      #welcomeGate { display: none !important; }
+    </style>
+  </noscript>
+  <script>
+    (function () {
+      var gate = document.getElementById('welcomeGate');
+      if (!gate) return;
+      // index.html#main 처럼 해시 주소로 들어오면 웰컴 화면을 건너뛰고 바로 본문을 보여 줍니다.
+      if (location.hash && location.hash.length > 1) {
+        gate.hidden = true;
+        gate.classList.remove('is-open');
+      } else {
+        document.body.classList.add('welcome-open');
+      }
+    })();
+  </script>
 
   <div class="utility-bar">
     <div class="container utility-inner">
@@ -234,6 +277,7 @@
           <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="36" height="36" />노후 나침반</p>
           <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다. 과장 없는 정확한 기준 정리와 따뜻한 휴식을 지향합니다.</p>
           <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+          <p class="footer-replay-wrap"><button type="button" class="footer-replay-btn" data-action="welcome-replay">✨ 웰컴 소개 다시 보기</button></p>
         </div>
         <div>
           <h3>바로가기</h3>
@@ -265,6 +309,6 @@
   </footer>
 
   <script src="assets/js/data.js?v=20261220-13"></script>
-  <script src="assets/js/app.js?v=20261220-13"></script>
+  <script src="assets/js/app.js?v=20261221-2"></script>
 </body>
 </html>

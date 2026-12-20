@@ -1008,10 +1008,167 @@
 
   }
 
+  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21) ---- */
+  function initWelcomeGate() {
+    var gate = document.getElementById('welcomeGate');
+    if (!gate) return;
+    var enterBtn = document.getElementById('welcomeEnterBtn');
+    var main = document.getElementById('mainContent');
+    var replayBtn = document.querySelector('[data-action="welcome-replay"]');
+    var noteEl = document.getElementById('welcomeNote');
+    var barEl = document.getElementById('welcomeProgressBar');
+    var LEAVE_MS = 580;
+    var COUNTDOWN_MS = 4000;
+    var COUNTDOWN_TEXT = '초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)';
+    var leaveTimer = null;
+    var rafId = null;
+    var countdownStart = 0;
+    var lastFrame = 0;
+    var lastSec = -1;
+
+    function backgroundSiblings() {
+      return Array.prototype.filter.call(document.body.children, function (el) {
+        return el !== gate && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && el.tagName !== 'NOSCRIPT' && el.tagName !== 'LINK';
+      });
+    }
+
+    function setBackgroundInert(on) {
+      backgroundSiblings().forEach(function (el) {
+        if (on) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+      });
+    }
+
+    function isOpen() {
+      return !gate.hidden && gate.classList.contains('is-open');
+    }
+
+    function stopCountdown() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      countdownStart = 0;
+      lastFrame = 0;
+      lastSec = -1;
+    }
+
+    function startCountdown() {
+      stopCountdown();
+      var startSec = Math.ceil(COUNTDOWN_MS / 1000);
+      if (noteEl) noteEl.textContent = startSec + COUNTDOWN_TEXT;
+      if (barEl) barEl.style.width = '0%';
+      lastSec = startSec;
+      rafId = window.requestAnimationFrame(stepCountdown);
+    }
+
+    function stepCountdown(now) {
+      rafId = null;
+      if (!isOpen()) return;
+      if (!countdownStart) {
+        countdownStart = now;
+        lastFrame = now;
+      } else if (now - lastFrame > 250) {
+        // 탭이 뒤로 가 있거나 창이 가려져 잠시 멈췄던 시간은 세지 않습니다.
+        countdownStart += now - lastFrame - 16;
+      }
+      lastFrame = now;
+      var elapsed = now - countdownStart;
+      var remain = COUNTDOWN_MS - elapsed;
+      if (barEl) barEl.style.width = Math.min(100, Math.max(0, (elapsed / COUNTDOWN_MS) * 100)).toFixed(1) + '%';
+      if (remain <= 0) {
+        if (barEl) barEl.style.width = '100%';
+        if (noteEl) noteEl.textContent = '홈 화면으로 이동합니다…';
+        closeGate();
+        return;
+      }
+      var sec = Math.ceil(remain / 1000);
+      if (noteEl && sec !== lastSec) {
+        lastSec = sec;
+        noteEl.textContent = sec + COUNTDOWN_TEXT;
+      }
+      rafId = window.requestAnimationFrame(stepCountdown);
+    }
+
+    function openGate() {
+      if (leaveTimer) {
+        window.clearTimeout(leaveTimer);
+        leaveTimer = null;
+      }
+      gate.hidden = false;
+      gate.classList.remove('is-leaving');
+      void gate.offsetWidth; // 재생 애니메이션 재시작
+      gate.classList.add('is-open');
+      document.body.classList.add('welcome-open');
+      setBackgroundInert(true);
+      window.scrollTo(0, 0);
+      startCountdown();
+      window.setTimeout(function () {
+        if (enterBtn && isOpen()) enterBtn.focus({ preventScroll: true });
+      }, 80);
+    }
+
+    function closeGate() {
+      if (!isOpen()) return;
+      stopCountdown();
+      gate.classList.remove('is-open');
+      gate.classList.add('is-leaving');
+      document.body.classList.remove('welcome-open');
+      setBackgroundInert(false);
+      leaveTimer = window.setTimeout(function () {
+        leaveTimer = null;
+        gate.hidden = true;
+        gate.classList.remove('is-leaving');
+        window.scrollTo(0, 0);
+        if (main) {
+          if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+          try {
+            main.focus({ preventScroll: true });
+          } catch (e) {
+            main.focus();
+          }
+        }
+      }, LEAVE_MS);
+    }
+
+    if (enterBtn) enterBtn.addEventListener('click', closeGate);
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        openGate();
+      });
+    }
+
+    gate.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeGate();
+      } else if (ev.key === 'Enter' && ev.target !== enterBtn) {
+        ev.preventDefault();
+        closeGate();
+      } else if (ev.key === 'Tab') {
+        // 게이트 안에 포커스 가두기
+        if (enterBtn) {
+          ev.preventDefault();
+          enterBtn.focus();
+        }
+      }
+    });
+
+    if (isOpen()) {
+      document.body.classList.add('welcome-open');
+      setBackgroundInert(true);
+      startCountdown();
+      window.setTimeout(function () {
+        if (isOpen() && enterBtn) enterBtn.focus({ preventScroll: true });
+      }, 80);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initFontControls();
     initMobileMenu();
     initShareButtons();
+    initWelcomeGate();
     applySiteMeta();
     renderBlogPosts();
     renderBlogArchive();
