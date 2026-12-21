@@ -283,7 +283,7 @@ h3,
   line-height: 1.2;
 }
 
-/* 상단 메뉴 9개 항목(홈·연금·건강·쇼츠·블로그·올드팝·사기 예방·질문·안내)이 1200px+에서 한 줄에 들어가도록 여백·글자 크기 조정 */
+/* 상단 메뉴 9개 항목(홈·연금·건강·쇼츠·블로그·올드팝·생활금융·질문·안내)이 1200px+에서 한 줄에 들어가도록 여백·글자 크기 조정 */
 .main-nav {
   display: flex;
   flex-wrap: wrap;
@@ -2396,7 +2396,7 @@ table.data-table tr:last-child th {
   line-height: 1.65;
 }
 
-/* 사기 예방 페이지(safety.html) — 금융피해 사례 & 예방법 카드 */
+/* 생활금융·사기 예방 페이지(safety.html) — 알짜 생활금융 혜택 & 금융피해 사례·예방법 카드 */
 #safetyCaseFilters .filter-chip:hover {
   border-color: var(--gold-dark);
   background: var(--gold-soft);
@@ -2413,8 +2413,20 @@ table.data-table tr:last-child th {
   border-top-color: var(--navy);
 }
 
+.safety-case-card.is-finance {
+  border-top-color: var(--gold-dark);
+}
+
 .safety-case-card .list-card-meta {
-  justify-content: space-between;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.safety-case-card .pill-type {
+  background-color: var(--surface);
+  color: var(--navy);
+  border: 1.5px solid var(--border-strong);
 }
 
 .safety-case-card h3 {

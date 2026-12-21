@@ -832,23 +832,26 @@
     update();
   }
 
-  // 10-1) 사기 예방 페이지(safety.html): 최신 금융피해 사례 & 예방법 카드 목록
-  const SAFETY_CATEGORY_ORDER = ['보이스피싱', '스미싱', '파밍·메신저피싱', '원격앱·신종수법'];
+  // 10-1) 생활금융·사기 예방 페이지(safety.html): 알짜 생활금융 혜택 & 금융피해 사례·예방법 카드 목록
+  const SAFETY_CATEGORY_ORDER = ['생활금융·실질경제', '사기·피싱 예방'];
 
   function safetyCaseCardHtml(item) {
-    let pillClass = 'pill-navy';
-    if (item.category === '스미싱') pillClass = 'pill-navy';
-    else if (item.category === '파밍·메신저피싱') pillClass = 'pill-green';
-    else if (item.category === '원격앱·신종수법') pillClass = 'pill-gold';
+    const isFinance = item.category === '생활금융·실질경제';
+    const pillClass = isFinance ? 'pill-gold' : 'pill-navy';
+    const tipLabel = isFinance ? '챙기는 법' : '예방법';
+    const typeBadge = item.type
+      ? `<span class="pill pill-type">${esc(item.type)}</span>`
+      : '';
 
     return `
-      <article class="list-card safety-case-card">
+      <article class="list-card safety-case-card${isFinance ? ' is-finance' : ''}">
         <div class="list-card-meta">
           <span class="pill ${pillClass}">${esc(item.category)}</span>
+          ${typeBadge}
         </div>
         <h3>${esc(item.title)}</h3>
         <p class="safety-case-desc">${esc(item.method)}</p>
-        <p class="safety-case-tip"><strong>예방법</strong> ${esc(item.tip)}</p>
+        <p class="safety-case-tip"><strong>${tipLabel}</strong> ${esc(item.tip)}</p>
         <p class="safety-case-source">출처: ${esc(item.source)}</p>
       </article>
     `;
@@ -877,16 +880,24 @@
       const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
       const filtered = cases.filter((c) => {
         const catOk = activeCat === '전체' || c.category === activeCat;
-        const textBlob = [c.title, c.method, c.tip, c.category, c.source, ...(c.keywords || [])]
+        const textBlob = [c.title, c.method, c.tip, c.category, c.type, c.source, ...(c.keywords || [])]
           .join(' ')
           .toLowerCase();
         const queryOk = !q || textBlob.includes(q);
         return catOk && queryOk;
       });
-      if (countEl) countEl.textContent = `총 ${filtered.length}건의 금융피해 사례`;
+      if (countEl) {
+        if (activeCat === '전체') {
+          const finCount = filtered.filter((c) => c.category === '생활금융·실질경제').length;
+          const scamCount = filtered.filter((c) => c.category === '사기·피싱 예방').length;
+          countEl.textContent = `총 ${filtered.length}건 — 생활금융·실질경제 ${finCount}건 · 사기·피싱 예방 ${scamCount}건`;
+        } else {
+          countEl.textContent = `‘${activeCat}’ ${filtered.length}건`;
+        }
+      }
       if (filtered.length === 0) {
         grid.innerHTML =
-          '<p class="empty-state">검색어와 일치하는 피해 사례가 없습니다. 다른 단어로 찾아보시거나 필터를 ‘전체’로 바꿔 주세요.</p>';
+          '<p class="empty-state">검색어와 일치하는 안내가 없습니다. 다른 단어로 찾아보시거나 필터를 ‘전체’로 바꿔 주세요.</p>';
         return;
       }
       grid.innerHTML = filtered.map(safetyCaseCardHtml).join('');
@@ -894,18 +905,20 @@
 
     if (filterWrap) {
       filterWrap.innerHTML = categories
-        .map(
-          (cat) => `
+        .map((cat) => {
+          const count = cat === '전체' ? cases.length : cases.filter((c) => c.category === cat).length;
+          const label = `${cat} (${count})`;
+          return `
             <button
               type="button"
               class="filter-chip${cat === '전체' ? ' is-active' : ''}"
               data-cat="${esc(cat)}"
               aria-pressed="${cat === '전체' ? 'true' : 'false'}"
             >
-              ${esc(cat)}
+              ${esc(label)}
             </button>
-          `
-        )
+          `;
+        })
         .join('');
 
       filterWrap.querySelectorAll('button').forEach((btn) => {
