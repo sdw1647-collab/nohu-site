@@ -1258,11 +1258,12 @@
     gate.addEventListener('touchstart', handlePauseTrigger, { passive: true });
     gate.addEventListener('click', handlePauseTrigger);
 
-    gate.addEventListener('keydown', function (ev) {
+    document.addEventListener('keydown', function (ev) {
+      if (!isOpen()) return;
       if (ev.key === 'Escape') {
         ev.preventDefault();
         closeGate();
-      } else if (ev.key === 'Enter' && ev.target === gate) {
+      } else if (ev.key === 'Enter' && (ev.target === gate || ev.target === document.body)) {
         ev.preventDefault();
         closeGate();
       } else if (ev.key === 'Tab') {
