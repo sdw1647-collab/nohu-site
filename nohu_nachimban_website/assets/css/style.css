@@ -2821,8 +2821,10 @@ body.welcome-open {
   background: #122347;
   box-shadow: 0 18px 44px rgba(4, 12, 28, 0.5);
   transform-origin: 50% 50%;
-  /* 나침반이 좌우로 살짝 기울며 흔들림 (-5deg ↔ 5deg) */
-  animation: welcomeTilt 3.2s ease-in-out infinite;
+  /* 등장: -160°에서 힘있게 돌아 +10°를 지나 0°에 안착(0.9초)한 뒤, 나침반처럼 살짝 좌우로 흔들림 (-5deg ↔ 5deg) */
+  animation:
+    welcomeCompassSettle 0.9s cubic-bezier(0.22, 1.28, 0.36, 1) 0.05s both,
+    welcomeTilt 3.2s ease-in-out 1.05s infinite;
 }
 
 .welcome-eyebrow {
@@ -2859,30 +2861,34 @@ body.welcome-open {
 }
 
 .welcome-title-line-1 {
-  animation: welcomeTitleIn 0.62s cubic-bezier(0.2, 0.8, 0.25, 1) 0.12s both;
+  /* 줄 전체가 아니라 '노후 나침반' 5글자가 한 자씩 따로 떨어져 내려옵니다 (v5) */
+  animation: none;
 }
 
 .welcome-title-line-2 {
-  animation: welcomeTitleIn 0.62s cubic-bezier(0.2, 0.8, 0.25, 1) 0.26s both;
+  animation: welcomeTitleRest 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.58s both;
 }
 
-/* '노후 나침반' 황금빛 윤기 흐름
-   - iOS Safari / WKWebView에서도 확실히 보이도록 @supports 조건 없이 직접 적용
-   - filter를 같은 요소에 걸면 Safari에서 background-clip: text가 깨질 수 있어 filter는 쓰지 않음
-   - 지원 안 되는 환경에서는 color(#f6dcab)가 단색 금빛 대체로 보임 */
-.welcome-brand-shimmer {
+/* '노후 나침반' 5글자 낙하 등장 (2026-12-21 v5)
+   - iOS Safari에서 transform + background-clip: text 조합이 글자를 비게 만드는 문제가 있어
+     그라데이션 대신 또렷한 금빛 글씨(#f3d27a) + 따뜻한 금빛 text-shadow로 처리
+   - 위(-42px)에서 떨어져 살짝 튀어 오른 뒤(+5px) 제자리(0)에 안착, 착지 후에는 은은한 금빛 숨쉬기 */
+.welcome-drop-char {
   display: inline-block;
-  white-space: nowrap;
-  text-shadow: none;
-  background-image: linear-gradient(110deg, #d89b2b 0%, #f6dcab 30%, #ffffff 46%, #ffe28a 58%, #d89b2b 100%);
-  background-size: 260% 100%;
-  background-position: 200% 0;
-  background-repeat: repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: #f6dcab;
-  animation: welcomeShimmer 2.0s linear infinite, welcomeBrandGlow 2.0s ease-in-out infinite;
+  color: #f3d27a;
+  text-shadow:
+    0 0 12px rgba(255, 246, 220, 0.45),
+    0 0 24px rgba(243, 210, 122, 0.34),
+    0 3px 12px rgba(4, 12, 28, 0.55);
+  animation:
+    welcomeDropChar 0.72s cubic-bezier(0.22, 1.28, 0.36, 1) var(--d, 0s) both,
+    welcomeCharGlow 2.8s ease-in-out calc(var(--d, 0s) + 1.05s) infinite;
+}
+
+.welcome-title-rest {
+  display: inline-block;
+  color: #fff9ee;
+  animation: welcomeTitleRest 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) 0.48s both;
 }
 
 .welcome-desc {
@@ -3180,6 +3186,66 @@ body.welcome-open {
   }
 }
 
+@keyframes welcomeCompassSettle {
+  0% {
+    opacity: 0;
+    transform: rotate(-160deg) scale(0.85);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(10deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes welcomeDropChar {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+  82% {
+    transform: translateY(-1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeCharGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 12px rgba(255, 246, 220, 0.4),
+      0 0 24px rgba(243, 210, 122, 0.32),
+      0 3px 12px rgba(4, 12, 28, 0.55);
+  }
+  50% {
+    text-shadow:
+      0 0 18px rgba(255, 246, 220, 0.78),
+      0 0 36px rgba(255, 226, 138, 0.7),
+      0 3px 12px rgba(4, 12, 28, 0.5);
+  }
+}
+
+@keyframes welcomeTitleRest {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes welcomeTilt {
   0%,
   100% {
@@ -3391,6 +3457,8 @@ body.welcome-open {
   .welcome-emblem-wrap::before,
   .welcome-eyebrow,
   .welcome-title-line,
+  .welcome-drop-char,
+  .welcome-title-rest,
   .welcome-desc,
   .welcome-pills li,
   .welcome-enter-btn,
@@ -3401,16 +3469,5 @@ body.welcome-open {
   }
   .welcome-enter-btn::after {
     display: none !important;
-  }
-  /* 윤기 흐름 대신 또렷한 단색 금빛 글씨로 (투명 채움 문제 방지) */
-  .welcome-brand-shimmer {
-    animation: none !important;
-    background-image: none !important;
-    -webkit-background-clip: border-box !important;
-    background-clip: border-box !important;
-    color: #f6dcab !important;
-    -webkit-text-fill-color: #f6dcab !important;
-    filter: none !important;
-    opacity: 1 !important;
   }
 }

@@ -1008,7 +1008,7 @@
 
   }
 
-  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21 v4) ---- */
+  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21 v5: 글자 낙하·나침반 회전) ---- */
   function getWelcomeTodayStr() {
     try {
       var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
@@ -1183,6 +1183,15 @@
       } catch (e) {}
     }
 
+    // 다시 보기·재진입 때 글자 낙하와 나침반 회전이 처음부터 깨끗하게 다시 재생되도록
+    function restartIntroAnimations() {
+      var els = gate.querySelectorAll('.welcome-drop-char, .welcome-title-rest, .welcome-title-line-2, .welcome-emblem');
+      if (!els.length) return;
+      Array.prototype.forEach.call(els, function (el) { el.style.animation = 'none'; });
+      void gate.offsetWidth;
+      Array.prototype.forEach.call(els, function (el) { el.style.animation = ''; });
+    }
+
     function openGate() {
       if (leaveTimer) {
         window.clearTimeout(leaveTimer);
@@ -1191,6 +1200,7 @@
       gate.hidden = false;
       gate.classList.remove('is-leaving', 'is-paused');
       void gate.offsetWidth; // 재생 애니메이션 재시작
+      restartIntroAnimations();
       gate.classList.add('is-open');
       document.body.classList.add('welcome-open');
       setBackgroundInert(true);
