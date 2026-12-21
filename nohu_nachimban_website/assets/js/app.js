@@ -1196,9 +1196,12 @@
       } catch (e) {}
     }
 
-    // 다시 보기·재진입 때 글자 낙하와 나침반 회전이 처음부터 깨끗하게 다시 재생되도록
+    // 다시 보기·재진입 때 글자 낙하와 나침반 회전을 포함한 인트로 등장이 처음부터 깨끗하게 다시 재생되도록
+    // (0.45초 첫 글자 대기 + 0.14초 간격 낙하 0.85초 + 나침반 회전 1.0초 → 전체 약 2.6초, 자동 이동 6초 안에 여유롭게 끝남)
     function restartIntroAnimations() {
-      var els = gate.querySelectorAll('.welcome-drop-char, .welcome-title-rest, .welcome-title-line-2, .welcome-emblem');
+      var els = gate.querySelectorAll(
+        '.welcome-emblem-wrap, .welcome-emblem, .welcome-eyebrow, .welcome-drop-char, .welcome-title-rest, .welcome-title-line-2, .welcome-desc, .welcome-pills li, .welcome-enter-btn, .welcome-timer, .welcome-news-pill'
+      );
       if (!els.length) return;
       Array.prototype.forEach.call(els, function (el) { el.style.animation = 'none'; });
       void gate.offsetWidth;

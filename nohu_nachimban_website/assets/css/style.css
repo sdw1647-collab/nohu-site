@@ -2802,7 +2802,7 @@ body.welcome-open {
   text-align: center;
 }
 
-/* 순차 등장: 엠블럼 → 문구 → 제목 1·2줄 → 설명 → 카드 4장 → 버튼 → 타이머 (총 약 1.2초) */
+/* 순차 등장: 엠블럼 → 문구 → 제목 1·2줄(낙하 0.45~1.86초) → 설명 → 카드 4장 → 버튼 → 타이머 (총 약 2.6초, 아이폰 인앱 브라우저에서도 또렷하게 보이도록 여유 있게) */
 .welcome-emblem-wrap {
   position: relative;
   width: 176px;
@@ -2833,10 +2833,10 @@ body.welcome-open {
   background: #122347;
   box-shadow: 0 18px 44px rgba(4, 12, 28, 0.5);
   transform-origin: 50% 50%;
-  /* 등장: -160°에서 힘있게 돌아 +10°를 지나 0°에 안착(0.9초)한 뒤, 나침반처럼 살짝 좌우로 흔들림 (-5deg ↔ 5deg) */
+  /* 등장: 시트가 올라온 뒤 0.40초 기다렸다가 -160°에서 힘있게 돌아 +10°를 지나 0°에 안착(1.0초)한 뒤, 나침반처럼 살짝 좌우로 흔들림 (-5deg ↔ 5deg, 1.50초부터) */
   animation:
-    welcomeCompassSettle 0.9s cubic-bezier(0.22, 1.28, 0.36, 1) 0.05s both,
-    welcomeTilt 3.2s ease-in-out 1.05s infinite;
+    welcomeCompassSettle 1.0s cubic-bezier(0.22, 1.28, 0.36, 1) 0.40s both,
+    welcomeTilt 3.2s ease-in-out 1.50s infinite;
 }
 
 .welcome-eyebrow {
@@ -2852,7 +2852,7 @@ body.welcome-open {
   font-weight: 800;
   line-height: 1.5;
   letter-spacing: 0.05em;
-  animation: welcomeRise 0.45s ease 0.08s both;
+  animation: welcomeRise 0.45s ease 0.20s both;
 }
 
 .welcome-title {
@@ -2878,13 +2878,15 @@ body.welcome-open {
 }
 
 .welcome-title-line-2 {
-  animation: welcomeTitleRest 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.58s both;
+  /* '반'이 착지하는 ~1.30초 직후인 1.34초에 이어서 나타남 */
+  animation: welcomeTitleRest 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 1.34s both;
 }
 
 /* '노후 나침반' 5글자 낙하 등장 (2026-12-21 v5)
    - iOS Safari에서 transform + background-clip: text 조합이 글자를 비게 만드는 문제가 있어
      그라데이션 대신 또렷한 금빛 글씨(#f3d27a) + 따뜻한 금빛 text-shadow로 처리
-   - 위(-42px)에서 떨어져 살짝 튀어 오른 뒤(+5px) 제자리(0)에 안착, 착지 후에는 은은한 금빛 숨쉬기 */
+   - 위(-64px, 0.88배)에서 떨어져 살짝 튀어 오른 뒤(+7px, 1.04배) 제자리(0)에 안착, 착지 후에는 은은한 금빛 숨쉬기
+   - 0.85초로 여유 있게 낙하(아이폰 인앱 브라우저에서도 낙하 동작이 또렷하게 보이도록) */
 .welcome-drop-char {
   display: inline-block;
   color: #f3d27a;
@@ -2893,14 +2895,15 @@ body.welcome-open {
     0 0 24px rgba(243, 210, 122, 0.34),
     0 3px 12px rgba(4, 12, 28, 0.55);
   animation:
-    welcomeDropChar 0.72s cubic-bezier(0.22, 1.28, 0.36, 1) var(--d, 0s) both,
+    welcomeDropChar 0.85s cubic-bezier(0.22, 1.28, 0.36, 1) var(--d, 0s) both,
     welcomeCharGlow 2.8s ease-in-out calc(var(--d, 0s) + 1.05s) infinite;
 }
 
 .welcome-title-rest {
   display: inline-block;
   color: #fff9ee;
-  animation: welcomeTitleRest 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) 0.48s both;
+  /* '반'이 착지하는 ~1.30초 직후에 이어서 나타남 */
+  animation: welcomeTitleRest 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) 1.24s both;
 }
 
 .welcome-desc {
@@ -2910,7 +2913,7 @@ body.welcome-open {
   line-height: 1.8;
   color: #efe4d1;
   word-break: keep-all;
-  animation: welcomeRise 0.5s ease 0.4s both;
+  animation: welcomeRise 0.5s ease 1.55s both;
 }
 
 .welcome-pills {
@@ -3005,19 +3008,19 @@ body.welcome-open {
 }
 
 .welcome-pills li:nth-child(1) {
-  animation-delay: 0.46s;
+  animation-delay: 1.62s;
 }
 
 .welcome-pills li:nth-child(2) {
-  animation-delay: 0.53s;
+  animation-delay: 1.70s;
 }
 
 .welcome-pills li:nth-child(3) {
-  animation-delay: 0.6s;
+  animation-delay: 1.78s;
 }
 
 .welcome-pills li:nth-child(4) {
-  animation-delay: 0.67s;
+  animation-delay: 1.86s;
 }
 
 .welcome-pill-icon {
@@ -3048,7 +3051,7 @@ body.welcome-open {
   cursor: pointer;
   box-shadow: 0 14px 34px rgba(200, 138, 43, 0.42), 0 3px 0 rgba(120, 76, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-  animation: welcomeRise 0.5s ease 0.7s both;
+  animation: welcomeRise 0.5s ease 1.95s both;
 }
 
 .welcome-enter-btn:hover {
@@ -3090,7 +3093,7 @@ body.welcome-open {
 
 .welcome-timer {
   margin-top: 2px;
-  animation: welcomeRise 0.45s ease 0.78s both;
+  animation: welcomeRise 0.45s ease 2.05s both;
 }
 
 .welcome-progress {
@@ -3132,7 +3135,7 @@ body.welcome-open {
   -webkit-tap-highlight-color: rgba(246, 220, 171, 0.28);
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   /* backwards: 입장 뒤에는 일반 스타일로 돌아가 hover의 translateY(-2px)가 그대로 먹도록 */
-  animation: welcomeRise 0.45s ease 0.86s backwards;
+  animation: welcomeRise 0.45s ease 2.15s backwards;
 }
 
 .welcome-news-pill[hidden] {
@@ -3216,18 +3219,18 @@ body.welcome-open {
 @keyframes welcomeDropChar {
   0% {
     opacity: 0;
-    transform: translateY(-42px);
+    transform: translateY(-64px) scale(0.88);
   }
   60% {
     opacity: 1;
-    transform: translateY(5px);
+    transform: translateY(7px) scale(1.04);
   }
   82% {
-    transform: translateY(-1.5px);
+    transform: translateY(-2px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
