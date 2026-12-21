@@ -30,7 +30,7 @@ window.NOHU_DATA = {
     privacyEmail: 'sdw1647@gmail.com', // 운영자 이메일 (개인정보 수정·삭제 요청 접수)
     inquiryFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScQR1cT6LGiyH6G5VtnqvT0pw98l8IkuSAWqEcbONqrCgzpCg/viewform', // 질문·주제 제안 구글 설문지
     sixTabHubUrl: 'https://sdw1647-collab.github.io/', // 한눈에 보는 6탭 모바일 요약집 (GitHub Pages)
-    lastUpdated: '2026-12-21', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
+    lastUpdated: '2026-12-22', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
   },
 
   // ------------------------------------------------------------
@@ -713,11 +713,21 @@ window.NOHU_DATA = {
 
   // ------------------------------------------------------------
   // 6. 월~토 오늘의 올드팝 라운지 (oldpop.html)
-  // ★ 단톡방에 실제 공유한 곡(#01~#11)을 최신 회차부터 모아 두었습니다.
+  // ★ 단톡방에 실제 공유한 곡(#01~#12)을 최신 회차부터 모아 두었습니다.
   // 복붙 예시:
   // { id: 'p11', day: '월요일', mood: '따뜻한 저녁', title: '#11 곡 제목', artist: '가수명', year: '1970년대', story: '한 줄 감상 안내', youtubeUrl: 'https://www.youtube.com/watch?v=...' }
   // ------------------------------------------------------------
   OLDPOP_LIST: [
+    {
+      id: 'p12',
+      day: '화요일',
+      mood: '동지 새 아침',
+      title: '#12 Morning Has Broken',
+      artist: 'Cat Stevens',
+      year: '1971',
+      story: "1931년에 나온 45초짜리 영국 찬송가를 캣 스티븐스가 3분 넘는 노래로 다듬은 곡으로, 녹음실에 우연히 들른 예스의 릭 웨이크먼이 피아노 전주를 맡아 빌보드 6위까지 올렸습니다.",
+      youtubeUrl: 'https://www.youtube.com/watch?v=DmAOBosGlHY',
+    },
     {
       id: 'p11',
       day: '월요일',
