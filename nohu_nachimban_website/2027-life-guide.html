@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📋 2027 생활·정책 변화 14선 — 은행·교통·건강·복지 한눈에 | 노후 나침반</title>
+  <meta name="description" content="2026년 12월 22일 공식 자료 기준으로 검증한 2027년 생활·정책 변화 14선입니다. 은행 영업시간 09:30 개점, 청년 문화패스 19~34세 확대, 고속도로 갓길 정차 무인 단속, 휴게소 실속 커피, HPV 9가 무료접종 12~26세, 요양병원 간병비 건강보험 시범, 가족 요청 수시 적성검사, 공공심야약국 확대, 최저임금 10,700원, K-패스 모두의 카드, 노인일자리 130만 개, 완전 무치악 임플란트, 복지급여 신청주의 개선, 가상자산 과세 유예·예금자보호 1억 원까지 확정·시범·예산안 구분 배지로 쉽게 정리했습니다." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1" />
+  <style>
+    /* ============================================================
+     * 2027 생활·정책 변화 14선 (2027-life-guide.html 전용 보조 스타일)
+     * - 공통 디자인(assets/css/style.css)의 색·글씨 체계를 그대로 사용
+     * - 분류 색: 생활금융·경제 = 남색 / 교통·안전 = 황금 / 건강·돌봄 = 에메랄드 / 복지·청년·가족 = 보라
+     * ============================================================ */
+    #timeline, #summary, #items, #contacts, #sources { scroll-margin-top: 88px; }
+
+    /* 상단 검증 배지 상자 */
+    .lg-verify {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(233, 194, 123, 0.6);
+      border-radius: 14px;
+      color: #f6ecd8;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .lg-verify strong { color: #ffffff; font-weight: 800; }
+    .lg-vp {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    .lg-vp.is-ok { background: #2e8b6b; color: #ffffff; }
+    .lg-vp.is-plan { background: #c88a2b; color: #142033; }
+    .lg-vp.is-urgent { background: #b8433a; color: #ffffff; }
+
+    /* 시행일 타임라인 */
+    .lg-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .lg-tl-item a {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      column-gap: 22px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--navy);
+      border-radius: 16px;
+      padding: 15px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .lg-tl-item a:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .lg-tl-item.cat-finance a { border-left-color: var(--navy); }
+    .lg-tl-item.cat-traffic a { border-left-color: var(--gold); }
+    .lg-tl-item.cat-health a { border-left-color: var(--green); }
+    .lg-tl-item.cat-family a { border-left-color: #7a5a9a; }
+    .lg-tl-date {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.04rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .lg-tl-date small {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .lg-tl-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .lg-tl-body strong { color: var(--navy); font-size: 1.03rem; line-height: 1.5; }
+    .lg-tl-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+    .lg-tl-more { margin: 14px 0 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* 한눈에 보는 요약표 */
+    .lg-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .lg-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.95rem; }
+    .lg-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .lg-table td { padding: 12px 16px; border-top: 1px solid var(--border); vertical-align: middle; line-height: 1.55; }
+    .lg-table tbody tr:nth-child(even) { background: #fbf9f4; }
+    .lg-table td.lg-td-num { width: 52px; font-family: var(--font-serif); font-weight: 900; color: var(--gold-dark); }
+    .lg-table td.lg-td-title a { color: var(--navy); font-weight: 800; text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 3px; }
+    .lg-td-when { white-space: nowrap; font-weight: 800; color: var(--navy); }
+    .lg-table-scroll-note { display: none; margin: 0 0 8px; font-size: 0.84rem; color: var(--text-muted); }
+
+    /* 분류·상태 필터 */
+    .lg-filter-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+    .lg-filter-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lg-filter-label { min-width: 72px; font-weight: 800; font-size: 0.9rem; color: var(--navy); }
+    .lg-chip-count { margin-left: 4px; font-size: 0.84em; font-weight: 800; opacity: 0.85; }
+    #lifeGuideCategoryFilters .filter-chip.is-active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    #lifeGuideStatusFilters .filter-chip { min-height: 44px; padding: 0 14px; font-size: 0.9rem; }
+    #lifeGuideStatusFilters .filter-chip:hover { border-color: var(--gold-dark); background: var(--gold-soft); }
+    #lifeGuideStatusFilters .filter-chip.is-active { background: var(--gold); border-color: var(--gold-dark); color: #142033; }
+    .lg-count { margin: 6px 0 0; font-size: 0.94rem; font-weight: 700; color: var(--text-muted); }
+    .lg-legend {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.89rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      display: grid;
+      gap: 4px;
+    }
+    .lg-legend b { color: var(--navy); }
+
+    /* 상태 배지 */
+    .lg-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .lg-badge.is-ok { background: var(--green-soft); color: var(--green-dark); border: 1px solid #b9d6c8; }
+    .lg-badge.is-plan { background: #fdf3dc; color: #7a4d08; border: 1px solid #e8cf99; }
+    .lg-badge.is-urgent { background: #fdecea; color: #8e2c1d; border: 1px solid #ecc0b8; }
+
+    /* 14선 카드 */
+    .lg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 20px; }
+    .lg-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 24px 24px 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 92px;
+    }
+    .lg-card[hidden] { display: none !important; }
+    .lg-card:target { box-shadow: 0 0 0 4px var(--gold-light), var(--shadow); }
+    .lg-card.cat-finance { border-top-color: var(--navy); }
+    .lg-card.cat-traffic { border-top-color: var(--gold); }
+    .lg-card.cat-health { border-top-color: var(--green); }
+    .lg-card.cat-family { border-top-color: #7a5a9a; }
+    .lg-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lg-num { font-family: var(--font-serif); font-weight: 900; font-size: 1.35rem; color: var(--gold-dark); line-height: 1; margin-right: 2px; }
+    .lg-cat { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--navy-soft); color: var(--navy); }
+    .lg-card.cat-finance .lg-cat { background: #e9eef5; color: #162a45; }
+    .lg-card.cat-traffic .lg-cat { background: #fbf1dd; color: #7a5310; }
+    .lg-card.cat-health .lg-cat { background: #e3f1ea; color: #15503d; }
+    .lg-card.cat-family .lg-cat { background: #f1eaf6; color: #5b3a78; }
+    .lg-card h3 { margin: 2px 0 0; font-family: var(--font-serif); font-size: 1.24rem; font-weight: 900; color: var(--navy); line-height: 1.42; }
+    .lg-lead { margin: 0; font-size: 1rem; color: var(--text); line-height: 1.72; }
+    .lg-figs { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0; }
+    .lg-fig { flex: 1 1 120px; min-width: 0; background: var(--bg-alt); border-radius: 12px; padding: 9px 12px; }
+    .lg-fig span { display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); line-height: 1.4; }
+    .lg-fig strong { display: block; font-size: 1.02rem; font-weight: 800; color: var(--navy); line-height: 1.4; word-break: keep-all; }
+    .lg-points { margin: 2px 0 0; padding-left: 1.15em; display: grid; gap: 5px; }
+    .lg-points li { font-size: 0.95rem; line-height: 1.68; color: var(--text); }
+    .lg-points li::marker { color: var(--gold-dark); }
+    .lg-points li strong { color: var(--navy); }
+    .lg-note { margin-top: 2px; padding: 11px 14px; border-radius: 12px; background: #fbf6ea; border-left: 4px solid var(--gold); color: #3f3524; font-size: 0.9rem; line-height: 1.65; }
+    .lg-note.is-caution { background: #fdf4f2; border-left-color: #b0453a; color: #532019; }
+    .lg-note.is-tip { background: #eef6f1; border-left-color: var(--green); color: #1c3d31; }
+    .lg-note strong { font-weight: 800; }
+    .lg-card-foot { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.84rem; color: var(--text-muted); }
+    .lg-when { font-weight: 800; color: var(--navy); }
+    .lg-src-inline { font-size: 0.78rem; }
+    .lg-src-inline a { text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 2px; }
+    .lg-empty { margin: 20px 0 0; padding: 22px; border-radius: 16px; background: var(--bg-alt); border: 1px dashed var(--border-strong); text-align: center; font-weight: 700; color: var(--text-muted); }
+
+    /* 하단 상호 연결 배너 */
+    .lg-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+
+    /* 공식 출처 목록 */
+    .lg-sources { margin-top: 0; }
+    .lg-sources h3 { margin-top: 0; }
+    .lg-sources ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+    .lg-sources li { line-height: 1.65; }
+    .lg-sources li a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 3px; }
+    .lg-checked { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px; background: var(--navy-soft); color: var(--navy); font-weight: 800; font-size: 0.84rem; }
+
+    @media (max-width: 900px) {
+      .lg-grid { grid-template-columns: 1fr; }
+      .lg-related-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .lg-tl-item a { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 16px; }
+      .lg-tl-date { font-size: 1.02rem; }
+      .lg-tl-date small { display: inline; margin-left: 6px; }
+      .lg-table-scroll-note { display: block; }
+      .lg-filter-label { min-width: 100%; }
+      .lg-card { padding: 20px 17px 17px; }
+      .lg-card h3 { font-size: 1.14rem; }
+      .lg-legend { padding: 12px 14px; }
+      .lg-verify { padding: 11px 13px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 · 선택값 자동 저장</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 크기</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 보기</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-emblem" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="54" height="54" />
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        메뉴 ☰
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link" href="pension.html">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="shorts.html">쇼츠</a>
+        <a class="nav-link" href="blog.html">블로그</a>
+        <a class="nav-link" href="oldpop.html">올드팝</a>
+        <a class="nav-link is-current" href="safety.html" aria-current="true">생활금융</a>
+        <a class="nav-link" href="contact.html">질문·제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill pill-gold">📋 2027 생활·정책 변화 14선</span>
+        <h1>2027 생활·정책 변화 14선 — 내 돈·안전·건강에 바로 닿는 제도 한눈에</h1>
+        <p>은행 문 여는 시간부터 고속도로 갓길 단속, HPV 백신·간병비·임플란트, 최저임금·노인일자리·복지급여까지. 5070 세대의 생활에 바로 닿는 2027년 변화 14가지를 공식 자료로 확인해 쉬운 말로 정리했습니다.</p>
+        <div class="lg-verify" role="note" aria-label="검증 기준 안내">
+          <strong>2026년 12월 22일 공식 자료 기준 검증</strong>
+          <span class="lg-vp is-ok">확정</span>
+          <span class="lg-vp is-plan">시범 추진 · 예산안</span>
+          <span class="lg-vp is-urgent">마감 임박</span>
+          <span>구분 배지로 어디까지 정해졌는지 먼저 확인하세요</span>
+        </div>
+        <div class="hero-actions" style="margin-top: 18px;">
+          <a class="btn btn-gold" href="#timeline">🗓️ 시행일 타임라인 보기 ↓</a>
+          <a class="btn btn-outline-light" href="#items">📋 14선 전체 보기 ↓</a>
+          <a class="btn btn-outline-light" href="#contacts">📞 긴급·문의 번호 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">한눈에 보는 시행일</span>
+            <h2 class="section-title">2026년 12월 24일부터 2027년 10월까지, 언제 무엇이 바뀌나요?</h2>
+            <p class="section-sub">날짜를 누르면 아래 14선 카드의 해당 항목으로 바로 이동합니다. 법 시행일과 정부·공단의 계획 발표일을 기준으로 정리했습니다.</p>
+          </div>
+        </div>
+
+        <ol class="lg-timeline">
+          <li class="lg-tl-item cat-family">
+            <a href="#item-11">
+              <span class="lg-tl-date">2026.12.24<small>목요일 마감</small></span>
+              <span class="lg-tl-body">
+                <strong>2027년 노인일자리 집중 모집 마감 — 130만 개</strong>
+                <span class="lg-tl-desc">지역별 일정이 다르니 수행기관이나 상담 번호(1544-3388)로 먼저 확인하세요.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-finance">
+            <a href="#item-9">
+              <span class="lg-tl-date">2027.1.1<small>새해 첫날</small></span>
+              <span class="lg-tl-body">
+                <strong>최저임금 10,700원 · 대중교통 40% 소득공제 우대 폐지 · 완전 무치악 임플란트 건보</strong>
+                <span class="lg-tl-desc">2027년 사용분부터 교통비 우대공제가 없어지고, 만 65세 이상은 치아가 하나도 없는 턱에도 임플란트 2개 건보가 됩니다.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-family">
+            <a href="#item-13">
+              <span class="lg-tl-date">2027.1.21<small>시행</small></span>
+              <span class="lg-tl-body">
+                <strong>복지급여 '신청주의' 개선 6법 시행 — 신청 없이도 자동으로</strong>
+                <span class="lg-tl-desc">아동수당·부모급여·첫만남이용권, 기초연금·장애인연금, 위기가구 직권신청 길이 열립니다.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-traffic">
+            <a href="#item-4">
+              <span class="lg-tl-date">2027 설 연휴~<small>시범</small></span>
+              <span class="lg-tl-body">
+                <strong>고속도로 휴게소 직계약 시범 — 2,000원 이하 실속 커피</strong>
+                <span class="lg-tl-desc">전국 8개 휴게소에서 수수료를 낮춰 편의점 1+1·통신사 할인과 함께 실속 커피를 선보입니다.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-finance">
+            <a href="#item-1">
+              <span class="lg-tl-date">2027.4<small>은행별 확인</small></span>
+              <span class="lg-tl-body">
+                <strong>은행 영업시간 09:30~16:00으로 30분 단축</strong>
+                <span class="lg-tl-desc">2026년 10월 6일 금융노사 임단협 최종 체결. 세부 운영·시행일은 은행별로 다를 수 있습니다.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-traffic">
+            <a href="#item-3">
+              <span class="lg-tl-date">2027.4.14<small>시행</small></span>
+              <span class="lg-tl-body">
+                <strong>고속도로 갓길 정차·주차 무인 단속 — 과태료 상한 20만 원</strong>
+                <span class="lg-tl-desc">카메라 영상으로 적발해 과태료를 매깁니다. 단순 통화·휴식 정차도 금지입니다.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-health">
+            <a href="#item-6">
+              <span class="lg-tl-date">2027 상반기<small>시범</small></span>
+              <span class="lg-tl-body">
+                <strong>요양병원 간병비 건강보험 시범 — 전국 335곳</strong>
+                <span class="lg-tl-desc">최고도·고도 중증환자부터 적용. 본인부담률은 20~30%로 건정심 확정 전입니다.</span>
+              </span>
+            </a>
+          </li>
+          <li class="lg-tl-item cat-traffic">
+            <a href="#item-7">
+              <span class="lg-tl-date">2027.10.14<small>시행</small></span>
+              <span class="lg-tl-body">
+                <strong>가족·경찰 요청에 의한 수시 적성검사 신설</strong>
+                <span class="lg-tl-desc">배우자·직계존비속이 경찰청장에게 요청할 수 있게 됩니다. 요청만으로 면허가 취소되지는 않습니다.</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+        <p class="lg-tl-more">이 밖에 <strong>2027년 중</strong> 청년 문화패스 19~34세 확대, HPV 9가 백신 무료접종 12~26세 여성 전체, 공공심야약국 265곳 확대가 시행 예정이며, 코인(가상자산) 과세는 2029년으로 2년 더 미뤄집니다.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="summary">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">14선 한눈에 요약표</span>
+            <h2 class="section-title">표 한 장으로 먼저 훑어보고, 궁금한 줄을 누르세요</h2>
+            <p class="section-sub">항목 이름을 누르면 아래 상세 카드로 이동합니다. 상태 배지로 '확정'과 '시범·계획'을 구분해 보세요.</p>
+          </div>
+        </div>
+        <p class="lg-table-scroll-note">↔ 표를 옆으로 밀면 나머지 칸을 볼 수 있습니다.</p>
+        <div class="lg-table-wrap">
+          <table class="lg-table">
+            <caption class="skip-link">2027 생활·정책 변화 14선 요약표</caption>
+            <thead>
+              <tr>
+                <th scope="col">번호</th>
+                <th scope="col">항목</th>
+                <th scope="col">핵심 내용</th>
+                <th scope="col">시행 시점</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="lg-td-num">01</td>
+                <td class="lg-td-title"><a href="#item-1">은행 영업시간 단축</a></td>
+                <td>오전 9시 → 9시 30분 개점, 오후 4시 폐점 유지</td>
+                <td class="lg-td-when">2027.4</td>
+                <td><span class="lg-badge is-ok">협약 체결</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">02</td>
+                <td class="lg-td-title"><a href="#item-2">청년 문화패스 확대</a></td>
+                <td>19~34세 전체, 체육 추가, 수도권 10만·비수도권 15만 원</td>
+                <td class="lg-td-when">2027년</td>
+                <td><span class="lg-badge is-ok">예산 확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">03</td>
+                <td class="lg-td-title"><a href="#item-3">고속도로 갓길 정차 무인 단속</a></td>
+                <td>카메라 영상으로 과태료, 상한 20만 원 이하</td>
+                <td class="lg-td-when">2027.4.14</td>
+                <td><span class="lg-badge is-ok">법 확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">04</td>
+                <td class="lg-td-title"><a href="#item-4">휴게소 커피 가격 인하</a></td>
+                <td>전국 8곳 직계약 시범, 2,000원 이하 실속 커피</td>
+                <td class="lg-td-when">2027 설 연휴~</td>
+                <td><span class="lg-badge is-plan">시범 추진</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">05</td>
+                <td class="lg-td-title"><a href="#item-5">HPV 백신 무료 접종 확대</a></td>
+                <td>12~26세 여성 전체, 9가 백신, 남성 12~13세</td>
+                <td class="lg-td-when">2027년</td>
+                <td><span class="lg-badge is-ok">예산 확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">06</td>
+                <td class="lg-td-title"><a href="#item-6">요양병원 간병비 건강보험</a></td>
+                <td>전국 335곳 시범, 본인부담률 20~30%(확정 전)</td>
+                <td class="lg-td-when">2027 상반기</td>
+                <td><span class="lg-badge is-plan">시범계획 공개</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">07</td>
+                <td class="lg-td-title"><a href="#item-7">가족 요청 수시 적성검사</a></td>
+                <td>경찰·배우자·직계존비속이 요청 가능</td>
+                <td class="lg-td-when">2027.10.14</td>
+                <td><span class="lg-badge is-ok">법 확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">08</td>
+                <td class="lg-td-title"><a href="#item-8">공공심야약국 확대</a></td>
+                <td>240곳 → 265곳, 예산 약 64억 원</td>
+                <td class="lg-td-when">2027년</td>
+                <td><span class="lg-badge is-plan">정부 예산안</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">09</td>
+                <td class="lg-td-title"><a href="#item-9">2027년 최저임금</a></td>
+                <td>시급 10,700원(+3.7%), 월 2,236,300원</td>
+                <td class="lg-td-when">2027.1.1</td>
+                <td><span class="lg-badge is-ok">확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">10</td>
+                <td class="lg-td-title"><a href="#item-10">K-패스 모두의 카드 · 소득공제</a></td>
+                <td>대중교통 40% 우대 폐지, 모두의 카드 예산 8,720억 원</td>
+                <td class="lg-td-when">2027년 사용분~</td>
+                <td><span class="lg-badge is-ok">확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">11</td>
+                <td class="lg-td-title"><a href="#item-11">2027년 노인일자리 130만 개</a></td>
+                <td>올해보다 14.8만 개 증가, 12월 24일(목) 모집 마감</td>
+                <td class="lg-td-when">2026.12.24 마감</td>
+                <td><span class="lg-badge is-urgent">모집 마감 임박</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">12</td>
+                <td class="lg-td-title"><a href="#item-12">완전 무치악 임플란트 건보</a></td>
+                <td>만 65세 이상, 치아 없는 턱도 평생 2개</td>
+                <td class="lg-td-when">2027.1~</td>
+                <td><span class="lg-badge is-ok">확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">13</td>
+                <td class="lg-td-title"><a href="#item-13">복지급여 신청주의 개선 6법</a></td>
+                <td>신청 없이 조사·직권 확인으로 지급 길 확대</td>
+                <td class="lg-td-when">2027.1.21</td>
+                <td><span class="lg-badge is-ok">법 확정</span></td>
+              </tr>
+              <tr>
+                <td class="lg-td-num">14</td>
+                <td class="lg-td-title"><a href="#item-14">가상자산 과세 유예 · 예금자보호</a></td>
+                <td>코인 과세 2029년으로 유예, 예금자보호 1억 원</td>
+                <td class="lg-td-when">확정 / 현행</td>
+                <td><span class="lg-badge is-ok">확정 · 시행 중</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="items">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">2027 생활·정책 변화 14선 상세</span>
+            <h2 class="section-title">분류 버튼을 눌러 궁금한 항목만 골라 보세요</h2>
+            <p class="section-sub">분류(4가지)와 상태(3가지)를 함께 고를 수 있습니다. 카드마다 '언제부터', '얼마나', '무엇을 확인해야 하는지'를 함께 적었습니다.</p>
+          </div>
+        </div>
+
+        <div class="lg-filter-stack">
+          <div class="lg-filter-line">
+            <span class="lg-filter-label" id="lifeGuideCategoryLabel">분류</span>
+            <div class="filter-row" id="lifeGuideCategoryFilters" role="group" aria-labelledby="lifeGuideCategoryLabel">
+              <button type="button" class="filter-chip is-active" data-cat="all" aria-pressed="true">전체<span class="lg-chip-count">14</span></button>
+              <button type="button" class="filter-chip" data-cat="finance" aria-pressed="false">💰 생활금융·경제<span class="lg-chip-count">4</span></button>
+              <button type="button" class="filter-chip" data-cat="traffic" aria-pressed="false">🚗 교통·안전<span class="lg-chip-count">3</span></button>
+              <button type="button" class="filter-chip" data-cat="health" aria-pressed="false">🩺 건강·돌봄<span class="lg-chip-count">4</span></button>
+              <button type="button" class="filter-chip" data-cat="family" aria-pressed="false">👪 복지·청년·가족<span class="lg-chip-count">3</span></button>
+            </div>
+          </div>
+          <div class="lg-filter-line">
+            <span class="lg-filter-label" id="lifeGuideStatusLabel">상태</span>
+            <div class="filter-row" id="lifeGuideStatusFilters" role="group" aria-labelledby="lifeGuideStatusLabel">
+              <button type="button" class="filter-chip is-active" data-status="all" aria-pressed="true">전체 상태<span class="lg-chip-count">14</span></button>
+              <button type="button" class="filter-chip" data-status="ok" aria-pressed="false">✅ 확정<span class="lg-chip-count">10</span></button>
+              <button type="button" class="filter-chip" data-status="plan" aria-pressed="false">🧪 시범·계획<span class="lg-chip-count">3</span></button>
+              <button type="button" class="filter-chip" data-status="urgent" aria-pressed="false">⏰ 마감 임박<span class="lg-chip-count">1</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="lg-count" id="lifeGuideCount" aria-live="polite">14개 항목을 모두 보여 드리고 있습니다.</p>
+
+        <div class="lg-legend" aria-label="상태 배지 설명">
+          <span><span class="lg-badge is-ok">✅ 확정</span> 법 개정·예산 확정·협약 체결·고시까지 끝나 예정대로 시행되는 내용입니다.</span>
+          <span><span class="lg-badge is-plan">🧪 시범·계획</span> 시범사업·추진계획 공개·정부 예산안 단계여서 세부 내용이 바뀔 수 있습니다.</span>
+          <span><span class="lg-badge is-urgent">⏰ 마감 임박</span> 신청 기한이 곧 끝나는 항목입니다.</span>
+          <span><b>참고:</b> 2026년 9월 28일 잠정합의였던 은행 영업시간 단축은 2026년 10월 6일 금융노사 임단협이 최종 체결되어 <b>확정</b> 배지로 표시했습니다.</span>
+        </div>
+
+        <div class="lg-grid" id="lifeGuideGrid">
+
+          <!-- 01 -->
+          <article class="lg-card cat-finance" id="item-1" data-category="finance" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">01</span>
+              <span class="lg-cat">💰 생활금융·경제</span>
+              <span class="lg-badge is-ok">협약 체결 · 2027.4 시행</span>
+            </div>
+            <h3>은행 영업시간 단축 — 오전 9시 30분 개점, 오후 4시 폐점</h3>
+            <p class="lg-lead">2027년 4월부터 은행 영업점이 <strong>오전 9시 30분에 문을 열고 오후 4시에 닫습니다.</strong> 2009년 이후 유지돼 온 정규 영업시간이 바뀌는 것입니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>개점 (기존 09:00)</span><strong>오전 09:30</strong></div>
+              <div class="lg-fig"><span>폐점 (그대로)</span><strong>오후 04:00</strong></div>
+              <div class="lg-fig"><span>하루 창구 이용</span><strong>6시간 30분</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li><strong>2026년 10월 6일 금융노사 임단협 최종 체결</strong>(2027년 4월부터 09:30~16:00) — 9월 28일 잠정합의 이후 열흘 만에 체결됐습니다.</li>
+              <li><strong>금요일 라스트콜</strong>(고객 마감)은 일괄 폐점이 아니며, 접수 기준을 은행·지부별로 정해 운영합니다.</li>
+              <li>하루 창구 이용 시간은 기존 7시간에서 <strong>6시간 30분</strong>으로 30분 줄어듭니다.</li>
+            </ul>
+            <div class="lg-note is-caution"><strong>확인 필요:</strong> 세부 운영·시행일은 은행별로 다를 수 있습니다. 바쁜 일은 창구 방문 전에 해당 은행 지점·앱에서 영업시간과 탄력점포(주말·야간) 운영을 확인하세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 4월(은행별 확인)</span>
+              <span class="lg-src-inline">출처: <a href="https://www.fnnews.com/news/202610061133319274" target="_blank" rel="noopener noreferrer">파이낸셜뉴스</a>·<a href="https://www.ytn.co.kr/_ln/0102_202610061432213365" target="_blank" rel="noopener noreferrer">YTN</a>(2026-10-06)</span>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="lg-card cat-family" id="item-2" data-category="family" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">02</span>
+              <span class="lg-cat">👪 복지·청년·가족</span>
+              <span class="lg-badge is-ok">예산 확정</span>
+            </div>
+            <h3>청년 문화패스 — 19~34세 전체로 커지고 체육 분야도 추가</h3>
+            <p class="lg-lead">공연·전시·영화·도서에 쓰는 <strong>청년 문화패스</strong>가 2027년부터 <strong>19~34세 청년 전체</strong>로 확대되고 체육 분야까지 쓸 수 있게 됩니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>2027년 예산</span><strong>6,855억 원</strong></div>
+              <div class="lg-fig"><span>기존 대비</span><strong>약 19배 ↑</strong></div>
+              <div class="lg-fig"><span>대상</span><strong>19~34세</strong></div>
+              <div class="lg-fig"><span>국비 지원</span><strong>수도권 10만 · 비수도권 15만 원</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>2026년 12월 3일 <strong>문화체육관광부 2027년 예산(9조 6,307억 원)이 최종 확정</strong>되며 청년문화패스 예산도 6,855억 원으로 확정됐습니다. 2026년 361억 원에서 약 19배 늘었습니다.</li>
+              <li>기존 '청년문화예술패스'를 확대·개편해 이름이 <strong>'청년문화패스'</strong>로 바뀌고, 이용 분야에 <strong>체육</strong>이 더해집니다.</li>
+              <li>기존 19~20세에서 <strong>19~34세 모든 청년</strong>으로 대상이 넓어집니다.</li>
+              <li>1인당 국비는 <strong>수도권 10만 원, 비수도권 15만 원</strong>입니다. 지자체가 따로 더 지원하는지는 해당 지자체에서 확인하세요.</li>
+            </ul>
+            <div class="lg-note is-tip"><strong>챙기기:</strong> 지원 방식이 '생애 1회'에서 해마다 받는 방식으로 바뀝니다. 신청 기간·사용처는 한국문화예술위원회(아르코)와 문체부 공고를 확인하세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년부터</span>
+              <span class="lg-src-inline">출처: 문화체육관광부(2026-12-03)</span>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="lg-card cat-traffic" id="item-3" data-category="traffic" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">03</span>
+              <span class="lg-cat">🚗 교통·안전</span>
+              <span class="lg-badge is-ok">법 확정 · 2027.4.14 시행</span>
+            </div>
+            <h3>고속도로 갓길 정차, 무인 카메라에 찍히면 과태료</h3>
+            <p class="lg-lead">2027년 4월 14일부터 고속도로·자동차전용도로에서 <strong>갓길에 정차·주차하는 위반</strong>이 <strong>무인 카메라 영상으로 적발돼 과태료</strong>가 부과됩니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>시행일</span><strong>2027.4.14</strong></div>
+              <div class="lg-fig"><span>과태료 상한</span><strong>20만 원 이하</strong></div>
+              <div class="lg-fig"><span>현행 현장 범칙금</span><strong>승용 4만 · 승합 5만 원</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>근거는 도로교통법 개정(<strong>법률 제22067호, 2026년 10월 13일 공포</strong>)입니다.</li>
+              <li>단순 통화·휴식을 위한 갓길 정차는 <strong>5분 이내라도 금지</strong>입니다. 전화·휴식은 꼭 <strong>휴게소·졸음쉼터</strong>에서 하세요.</li>
+              <li>차종별 세부 과태료 금액은 시행령에서 정할 예정이라 아직 확정되지 않았습니다.</li>
+              <li>고장·사고로 멈췄다면 <strong>비트밖스</strong>: ① 비상등 켜기 → ② 트렁크 열기 → ③ 가드레일 밖으로 대피 → ④ 안전한 곳에서 신고(112·119). <strong>무료 긴급견인 1588-2504</strong>도 이용하세요.</li>
+            </ul>
+            <div class="lg-note"><strong>알아 두세요:</strong> 지금도 고장·사고·경찰 지시 등 꼭 필요한 경우를 빼면 고속도로 정차·주차는 금지입니다. 4월 14일부터는 현장 단속이 없어도 영상으로 과태료가 갈 수 있습니다.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 4월 14일</span>
+              <span class="lg-src-inline">출처: 국가법령정보센터 도로교통법</span>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="lg-card cat-traffic" id="item-4" data-category="traffic" data-status="plan">
+            <div class="lg-card-top">
+              <span class="lg-num">04</span>
+              <span class="lg-cat">🚗 교통·안전</span>
+              <span class="lg-badge is-plan">시범 추진 · 2027 설 연휴~</span>
+            </div>
+            <h3>고속도로 휴게소 '실속 커피' 2,000원 이하 — 전국 8곳 시범</h3>
+            <p class="lg-lead">2027년 설 연휴부터 전국 <strong>8개 휴게소</strong>에서 중간 운영업체를 거치지 않고 한국도로공사가 직접 계약하는 <strong>직계약 시범운영</strong>이 시작됩니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>시범 휴게소</span><strong>전국 8곳</strong></div>
+              <div class="lg-fig"><span>수수료</span><strong>평균 33% → 8~9%</strong></div>
+              <div class="lg-fig"><span>실속 커피</span><strong>2,000원 이하</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>대상: <strong>여주(인천), 대천(서울·목포), 장유(서부산), 군위(부산), 월출산, 합천호(함양·울산)</strong> 등 8곳입니다.</li>
+              <li>중간 운영업체 수수료(평균 33%)를 <strong>8~9%(관리비 별도)</strong>로 낮춰, 줄어든 부담을 가격 인하와 서비스로 돌립니다.</li>
+              <li><strong>2,000원 이하 실속 커피</strong>, 편의점 1+1 할인, 통신사 할인·적립을 추진합니다.</li>
+            </ul>
+            <div class="lg-note is-caution"><strong>미리 아셔야 할 점:</strong> 전국 모든 휴게소가 한꺼번에 내려가는 것이 아닙니다. 8곳 시범운영 결과를 보고 확대 여부를 정합니다.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 설 연휴부터(시범)</span>
+              <span class="lg-src-inline">출처: 국토교통부·한국도로공사(2026-10-30)</span>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="lg-card cat-health" id="item-5" data-category="health" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">05</span>
+              <span class="lg-cat">🩺 건강·돌봄</span>
+              <span class="lg-badge is-ok">예산 확정</span>
+            </div>
+            <h3>HPV 백신 무료 접종 — 12~26세 여성 전체, 9가 백신으로</h3>
+            <p class="lg-lead">2027년부터 <strong>12~26세 여성 전체</strong>가 소득과 관계없이 <strong>HPV 9가 백신</strong>을 무료로 맞을 수 있습니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>2027년 예산</span><strong>771억 원</strong></div>
+              <div class="lg-fig"><span>여성 대상</span><strong>12~26세 전체</strong></div>
+              <div class="lg-fig"><span>백신</span><strong>4가 → 9가</strong></div>
+              <div class="lg-fig"><span>남성 청소년</span><strong>12~13세</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>2026년 12월 3일 질병관리청 예산(1조 4,808억 원) 확정과 함께 HPV 예방접종 예산이 771억 원으로 정해졌습니다.</li>
+              <li>기존에는 <strong>12~17세 여아 전체와 18~26세 저소득층 여성</strong>만 지원했는데, 이제 <strong>12~26세 여성 전체</strong>로 넓어집니다.</li>
+              <li>국가 지원 백신이 4가에서 <strong>9가</strong>로 바뀌어 예방할 수 있는 유형이 4종에서 9종으로 늘어납니다.</li>
+              <li>남성 청소년 무료 접종은 12세에서 <strong>12~13세</strong>로 확대합니다.</li>
+              <li>함께 바뀌는 것: <strong>75세 이상 어르신 독감 백신</strong>은 고면역원성 백신으로 전환, <strong>청소년 독감 무료접종</strong>은 14세에서 15세까지 확대합니다.</li>
+            </ul>
+            <div class="lg-note"><strong>확인:</strong> 접종 시작 시점과 지정 의료기관은 질병관리청 예방접종도우미에서 확인하세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년</span>
+              <span class="lg-src-inline">출처: 질병관리청(2026-12-03)</span>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="lg-card cat-health" id="item-6" data-category="health" data-status="plan">
+            <div class="lg-card-top">
+              <span class="lg-num">06</span>
+              <span class="lg-cat">🩺 건강·돌봄</span>
+              <span class="lg-badge is-plan">시범계획 공개 · 2027 상반기</span>
+            </div>
+            <h3>요양병원 간병비에도 건강보험 — 전국 335곳 시범</h3>
+            <p class="lg-lead">2027년 상반기부터 전국 <strong>요양병원 335곳</strong>에서 중증 환자부터 <strong>간병비에 건강보험을 적용하는 시범사업</strong>이 시작됩니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>시범 기관</span><strong>335곳 (병원형 20 · 병동형 315)</strong></div>
+              <div class="lg-fig"><span>본인부담률</span><strong>20~30% (확정 전)</strong></div>
+              <div class="lg-fig"><span>월 본인부담</span><strong>36만~79만 원</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>대상은 의료 필요도가 높은 <strong>최고도·고도 중증환자</strong> 우선입니다. 2028년부터 <strong>치매·파킨슨병 환자</strong>까지 넓힙니다.</li>
+              <li>본인부담률 20~30%는 아직 확정 전인 쟁점입니다. 30일 기준 <strong>20%면 월 36만~53만 원, 30%면 월 53만~79만 원</strong> 수준입니다(기존 공동간병 60~90만 원, 1:1 간병 370만 원 대비).</li>
+              <li>의료급여·차상위계층은 부담을 더 낮춰 줍니다.</li>
+              <li><strong>장기입원 주의:</strong> 120일을 넘기면 본인부담률이 단계적으로 오릅니다. <strong>361일 이상</strong> 장기입원은 최대 70%까지 오릅니다(의료급여 수급자와 최고도 환자 일부는 제외).</li>
+              <li>건강보험정책심의위원회(건정심) 확정을 거쳐 최종 방안을 정하고, 2030년 이후 본사업 전환을 목표로 합니다.</li>
+            </ul>
+            <div class="lg-note is-caution"><strong>확정 전:</strong> 참여 병원 명단과 최종 본인부담률은 건정심 결과와 국민건강보험공단(1577-1000) 안내로 확인하세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 상반기(시범)</span>
+              <span class="lg-src-inline">출처: 보건복지부 공청회안(2026-12-09)</span>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="lg-card cat-traffic" id="item-7" data-category="traffic" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">07</span>
+              <span class="lg-cat">🚗 교통·안전</span>
+              <span class="lg-badge is-ok">법 확정 · 2027.10.14 시행</span>
+            </div>
+            <h3>가족이 요청하는 '수시 적성검사' — 2027년 10월 14일 시행</h3>
+            <p class="lg-lead">2027년 10월 14일부터 <strong>경찰·배우자·직계존비속</strong>이 경찰청장에게 <strong>수시 적성검사</strong> 실시를 요청할 수 있게 됩니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>시행일</span><strong>2027.10.14</strong></div>
+              <div class="lg-fig"><span>요청 주체</span><strong>경찰·배우자·직계존비속</strong></div>
+              <div class="lg-fig"><span>처리 기간</span><strong>최장 10개월 → 약 5.5개월</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>고령자 전체가 자동으로 대상이 되는 것은 아닙니다. 치매·신체장애 등 <strong>수시 적성검사 대상에 해당한다고 인정할 만한 상당한 이유</strong>가 있는 경우에만 요청할 수 있습니다.</li>
+              <li><strong>요청만으로 면허가 바로 취소되지 않습니다.</strong> 수시 적성검사에 응하지 않거나 불합격하면 취소 절차가 진행됩니다.</li>
+              <li>2026년 8월 1일부터 대상자에게 월별로 통보해 처리 기간이 <strong>최장 10개월에서 약 5.5개월</strong>로 줄었습니다.</li>
+            </ul>
+            <div class="lg-note"><strong>근거:</strong> 도로교통법 제89조의2(법률 제22067호, 공포 후 1년이 지난 2027년 10월 14일 시행).</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 10월 14일</span>
+              <span class="lg-src-inline">출처: 국가법령정보센터 도로교통법</span>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="lg-card cat-health" id="item-8" data-category="health" data-status="plan">
+            <div class="lg-card-top">
+              <span class="lg-num">08</span>
+              <span class="lg-cat">🩺 건강·돌봄</span>
+              <span class="lg-badge is-plan">정부 예산안 · 265곳</span>
+            </div>
+            <h3>밤·휴일에도 문 여는 공공심야약국, 240곳 → 265곳</h3>
+            <p class="lg-lead">정부가 2027년 공공심야약국을 <strong>240곳에서 265곳으로 25곳 늘리는</strong> 계획을 세웠습니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>2026년 → 2027년</span><strong>240곳 → 265곳</strong></div>
+              <div class="lg-fig"><span>예산</span><strong>약 64억 원</strong></div>
+              <div class="lg-fig"><span>인구감소지역</span><strong>35곳</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li><strong>미지정 지역과 인구감소지역</strong>을 중심으로 늘립니다.</li>
+              <li>예산은 2026년 57억 원에서 2027년 64억 원으로 늘었습니다(2027년 정부 예산안 기준).</li>
+              <li>법적 심야 기준은 <strong>20시~다음 날 01시</strong>이지만, 약국별 실제 운영시간은 다릅니다.</li>
+            </ul>
+            <div class="lg-note is-caution"><strong>꼭 확인:</strong> 방문 전 <strong>응급의료포털(E-GEN, e-gen.or.kr)</strong>에서 오늘 문을 여는 심야약국인지 확인하세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년(정부 예산안 기준)</span>
+              <span class="lg-src-inline">출처: 보건복지부 2027년 예산안</span>
+            </div>
+          </article>
+
+          <!-- 09 -->
+          <article class="lg-card cat-finance" id="item-9" data-category="finance" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">09</span>
+              <span class="lg-cat">💰 생활금융·경제</span>
+              <span class="lg-badge is-ok">확정 · 2027.1.1</span>
+            </div>
+            <h3>2027년 최저임금 시급 10,700원 — 월 2,236,300원</h3>
+            <p class="lg-lead">2027년 1월 1일부터 최저임금이 <strong>시급 10,700원</strong>으로 오릅니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>2027년 시급</span><strong>10,700원</strong></div>
+              <div class="lg-fig"><span>2026년 대비</span><strong>+380원 (3.7%)</strong></div>
+              <div class="lg-fig"><span>월 환산액 (주 40시간·209시간)</span><strong>2,236,300원</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>2026년 시급 10,320원에서 380원(3.7%) 올랐습니다. 고용노동부가 2026년 8월 5일 확정·고시했습니다.</li>
+              <li>주 소정근로 40시간, 월 209시간 기준 월 환산액은 <strong>2,236,300원</strong>입니다.</li>
+              <li>사업의 종류별 구분 없이 <strong>모든 사업장</strong>에 똑같이 적용됩니다.</li>
+            </ul>
+            <div class="lg-note is-tip"><strong>챙기기:</strong> 단시간 근무(경비·청소·매장 아르바이트 등)도 시급 기준은 같습니다. 급여 명세서에 최저임금 이상인지 확인해 보세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 1월 1일 ~ 12월 31일</span>
+              <span class="lg-src-inline">출처: 고용노동부(2026-08-05)</span>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="lg-card cat-finance" id="item-10" data-category="finance" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">10</span>
+              <span class="lg-cat">💰 생활금융·경제</span>
+              <span class="lg-badge is-ok">확정 · 2027년 사용분부터</span>
+            </div>
+            <h3>교통비 40% 소득공제는 끝, K-패스 '모두의 카드'로 현금 환급 챙기기</h3>
+            <p class="lg-lead">2027년에 쓴 대중교통 요금부터 <strong>40% 소득공제 우대가 폐지</strong>됩니다. 대신 예산 8,720억 원이 확정된 <strong>K-패스 '모두의 카드'</strong> 앱 등록으로 환급을 챙기세요.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>대중교통 우대공제</span><strong>40% → 폐지</strong></div>
+              <div class="lg-fig"><span>모두의 카드 예산</span><strong>8,720억 원</strong></div>
+              <div class="lg-fig"><span>환급 조건</span><strong>월 15회 이상 이용</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li><strong>2026년에 쓴 교통비</strong>는 2027년 초 연말정산 때 지금처럼 40% 공제가 적용됩니다. <strong>2027년 사용분부터</strong> 우대공제가 없어집니다.</li>
+              <li>K-패스 '모두의 카드' 예산은 2026년 5,580억 원에서 <strong>2027년 8,720억 원</strong>으로 확정됐습니다.</li>
+              <li>모두의 카드는 새 카드가 아니라 <strong>K-패스 카드를 쓰면 자동으로 적용되는 환급 방식</strong>입니다. 한 달에 15회 이상 대중교통을 타면 이용액 일부를 돌려받습니다.</li>
+              <li>2027년 세부 기준금액·환급률은 아직 공고 전이니 K-패스 누리집·앱에서 확인하세요.</li>
+            </ul>
+            <div class="lg-note is-tip"><strong>챙기기:</strong> 세제 혜택이 줄어든 몫을 현금 환급으로 채우는 쪽이 유리합니다. K-패스 앱에 카드를 등록해 두면 따로 신청하지 않아도 자동 계산됩니다.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 사용분부터</span>
+              <span class="lg-src-inline">출처: 국토교통부·대도시권광역교통위원회</span>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="lg-card cat-family" id="item-11" data-category="family" data-status="urgent">
+            <div class="lg-card-top">
+              <span class="lg-num">11</span>
+              <span class="lg-cat">👪 복지·청년·가족</span>
+              <span class="lg-badge is-urgent">모집 마감 임박</span>
+            </div>
+            <h3>2027년 노인일자리 130만 개 — 모집 12월 24일(목) 마감</h3>
+            <p class="lg-lead">2027년 노인일자리가 올해보다 <strong>14만 8천 개 많은 130만 개</strong>로 확대됐습니다. 참여 신청은 <strong>2026년 12월 24일(목)</strong> 마감이니 서두르세요.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>2027년 일자리</span><strong>130만 개 (+14.8만)</strong></div>
+              <div class="lg-fig"><span>집중 모집 마감</span><strong>2026.12.24(목)</strong></div>
+              <div class="lg-fig"><span>상담 전화</span><strong>1544-3388</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>예산도 2조 8,204억 원으로 늘어 역대 최대 규모입니다. 유형별로 공익활동형 75만 9천 개, 역량활용형 26만 5천 개, 민간형 27만 6천 개입니다.</li>
+              <li><strong>지역별 모집 일정이 다릅니다.</strong> 주소지 행정복지센터, 시니어클럽, 노인복지관, 대한노인회 등 수행기관에 먼저 확인하세요.</li>
+              <li>온라인 신청은 <strong>'노인일자리 여기'(www.seniorro.or.kr)</strong>에서 할 수 있습니다.</li>
+              <li>어디로 가야 할지 모르겠으면 <strong>1544-3388</strong>로 전화하면 가장 가까운 수행기관으로 연결해 줍니다.</li>
+            </ul>
+            <div class="lg-note is-caution"><strong>준비물:</strong> 수행기관을 방문할 때는 신청일 기준 3개월 이내에 발급한 주민등록등본을 챙기세요. 선발 결과는 12월 중순부터 2027년 1월 초 사이에 개별 통보됩니다.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 모집 2026년 12월 24일(목) 마감</span>
+              <span class="lg-src-inline">출처: 보건복지부(2026-12)</span>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="lg-card cat-health" id="item-12" data-category="health" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">12</span>
+              <span class="lg-cat">🩺 건강·돌봄</span>
+              <span class="lg-badge is-ok">확정 · 2027.1~</span>
+            </div>
+            <h3>치아가 하나도 없어도 임플란트 2개 건강보험</h3>
+            <p class="lg-lead">2027년 1월부터 <strong>만 65세 이상 완전 무치악</strong>(치아가 하나도 없는 턱) 어르신도 <strong>평생 2개</strong> 임플란트에 건강보험을 적용받습니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>시행</span><strong>2027년 1월</strong></div>
+              <div class="lg-fig"><span>대상</span><strong>만 65세 이상 완전 무치악</strong></div>
+              <div class="lg-fig"><span>건보 개수</span><strong>평생 2개</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>그동안은 치아가 일부 남아 있는 부분 무치악 상태에만 임플란트 2개 건보 적용이 가능했습니다.</li>
+              <li><strong>완전틀니를 건강보험으로 지원받은 적이 있으면</strong> 지원일부터 <strong>7년이 지나야</strong> 임플란트 건보를 받을 수 있습니다.</li>
+              <li>정부는 약 7만 명이 혜택을 보고 1인당 평균 약 228만 원의 부담이 줄 것으로 예상했습니다.</li>
+              <li>임플란트에 틀니를 끼우는 <strong>피개의치</strong>는 급여 대상에서 제외됩니다.</li>
+            </ul>
+            <div class="lg-note"><strong>확인:</strong> 턱별 적용 범위·본인부담률 등 세부 기준은 고시로 정해지니, 시술 전에 치과와 국민건강보험공단(1577-1000)에서 대상자 확인을 받으세요.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 1월부터</span>
+              <span class="lg-src-inline">출처: 보건복지부 건정심(2026-09-08)</span>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="lg-card cat-family" id="item-13" data-category="family" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">13</span>
+              <span class="lg-cat">👪 복지·청년·가족</span>
+              <span class="lg-badge is-ok">법 확정 · 2027.1.21</span>
+            </div>
+            <h3>신청하지 않아도 받는 '자동 복지' — 복지급여 신청주의 개선 6법</h3>
+            <p class="lg-lead">2027년 1월 21일부터 국가와 지자체가 가진 정보로 수급 자격을 확인하면 <strong>별도 신청 없이도 조사·지급</strong>하는 길이 열립니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>시행일</span><strong>2027.1.21</strong></div>
+              <div class="lg-fig"><span>대상 법률</span><strong>6개 법</strong></div>
+              <div class="lg-fig"><span>핵심</span><strong>신청 없이 조사·직권 확인</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li><strong>아동수당·부모급여·첫만남이용권</strong>은 신청 절차 없이 출생신고 등으로 확인해 출생한 달부터 지급합니다.</li>
+              <li><strong>기초연금·장애인연금</strong>도 자격이 확인되면 신청한 것으로 봐 줍니다(예: 장애인연금 수급자가 만 65세가 되면 기초연금을 신청한 것으로 간주).</li>
+              <li>위기가구는 담당 공무원이 생계급여 등을 <strong>직권신청</strong>해 신속히 보호할 수 있습니다.</li>
+              <li>대상 법률: 사회보장기본법·사회보장급여법·아동수당법·기초연금법·장애인연금법·국민기초생활보장법입니다.</li>
+            </ul>
+            <div class="lg-note is-tip"><strong>그래도 가장 빠른 길:</strong> 내가 받을 수 있는 혜택인지 헷갈리면 주소지 행정복지센터나 복지로(www.bokjiro.go.kr)에 확인하는 것이 가장 빠릅니다.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 2027년 1월 21일</span>
+              <span class="lg-src-inline">출처: 보건복지부(2026-10-01)</span>
+            </div>
+          </article>
+
+          <!-- 14 -->
+          <article class="lg-card cat-finance" id="item-14" data-category="finance" data-status="ok">
+            <div class="lg-card-top">
+              <span class="lg-num">14</span>
+              <span class="lg-cat">💰 생활금융·경제</span>
+              <span class="lg-badge is-ok">확정 · 현행 시행 중</span>
+            </div>
+            <h3>코인 과세는 2029년으로, 예금자보호는 1억 원</h3>
+            <p class="lg-lead">가상자산(코인) 소득 과세가 <strong>2년 더 미뤄져 2029년</strong>부터 시작됩니다. 예금자보호 한도는 현행 <strong>1억 원</strong>입니다.</p>
+            <div class="lg-figs">
+              <div class="lg-fig"><span>가상자산 과세</span><strong>2029년부터</strong></div>
+              <div class="lg-fig"><span>2027년 코인 과세</span><strong>없음</strong></div>
+              <div class="lg-fig"><span>예금자보호</span><strong>1억 원 (2025.9~)</strong></div>
+            </div>
+            <ul class="lg-points">
+              <li>가상자산 과세가 2029년으로 연기돼 <strong>2027년에는 코인 투자 수익에 대한 과세가 없습니다.</strong></li>
+              <li>예금자보호 한도는 2025년 9월부터 <strong>1인당 1억 원</strong>(기존 5,000만 원)입니다.</li>
+              <li>은행·저축은행 등 예금자보호법상 금융기관이 망하면 예금·적금 등 보호 대상 예금은 <strong>금융기관별로 1억 원까지</strong> 보호받습니다.</li>
+              <li>큰 목돈은 여러 금융기관에 나눠 맡기면 기관별로 1억 원씩 보호받을 수 있습니다.</li>
+            </ul>
+            <div class="lg-note is-caution"><strong>주의:</strong> 1억 원을 넘는 초과분은 보호되지 않습니다. 같은 금융기관 안의 여러 예금·적금은 합쳐서 1억 원까지 계산합니다.</div>
+            <div class="lg-card-foot">
+              <span class="lg-when">📅 과세 2029년부터 · 예금자보호 현행 시행 중</span>
+              <span class="lg-src-inline">출처: 예금보험공단·정부 세제개편안</span>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="lg-empty" id="lifeGuideEmpty" hidden>조건에 맞는 항목이 없습니다. 다른 분류나 '전체 상태' 버튼을 눌러 주세요.</p>
+
+        <div class="info-banner-navy">
+          <strong>안내:</strong> 이 페이지는 2026년 12월 22일까지 확인한 법령·정부 보도자료·공단 공고를 바탕으로 정리한 참고 자료입니다. '시범·계획' 배지가 붙은 항목은 국회·건정심·시행령·사업 공고에 따라 내용이 바뀔 수 있으니, 실제 신청·이용 전에 아래 공식 출처에서 꼭 확인하세요.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contacts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">실전 긴급·문의 번호</span>
+            <h2 class="section-title">궁금할 때, 급할 때 바로 누르는 번호</h2>
+            <p class="section-sub">휴대폰에서 번호를 누르면 바로 전화가 걸립니다. E-GEN은 홈페이지로 열립니다.</p>
+          </div>
+        </div>
+
+        <div class="safety-hotlines" aria-label="2027 생활·정책 변화 관련 문의 번호">
+          <a class="safety-hotline" href="tel:15882504">
+            <span class="num">1588-2504</span>
+            <span class="who">한국도로공사</span>
+            <span class="what">고속도로 무료 긴급견인·고장 신고</span>
+          </a>
+          <a class="safety-hotline" href="tel:15443388">
+            <span class="num">1544-3388</span>
+            <span class="who">노인일자리 상담</span>
+            <span class="what">가까운 수행기관 연결·모집 안내</span>
+          </a>
+          <a class="safety-hotline" href="tel:15771000">
+            <span class="num">1577-1000</span>
+            <span class="who">국민건강보험공단</span>
+            <span class="what">임플란트·간병급여·건강보험 안내</span>
+          </a>
+          <a class="safety-hotline" href="https://www.e-gen.or.kr" target="_blank" rel="noopener noreferrer">
+            <span class="num">E-GEN</span>
+            <span class="who">응급의료포털</span>
+            <span class="what">밤·휴일 문 여는 약국·병원 확인 ↗</span>
+          </a>
+          <a class="safety-hotline" href="tel:18999988">
+            <span class="num">1899-9988</span>
+            <span class="who">치매상담콜센터</span>
+            <span class="what">치매 상담·적성검사 고민 상담</span>
+          </a>
+        </div>
+        <p class="safety-hotline-note">1394(보이스피싱)·112(경찰)·119(구급) 등 긴급 번호는 <a href="safety.html" style="text-decoration: underline; font-weight: 700;">생활금융·사기 예방 페이지</a>에서도 확인할 수 있습니다.</p>
+
+        <div class="six-tab-banner">
+          <div class="six-tab-banner-copy">
+            <span class="pill pill-gold">📊 함께 보면 좋은 가이드</span>
+            <h3>연금·건보료 2027 변화 한눈에 보기</h3>
+            <p>이 페이지의 14선과 함께, <strong>국민연금·건강보험료·세제 개편</strong>처럼 연금·건보료에 대한 2027년 변화는 별도 가이드에 모았습니다. 넘기며 보는 슬라이드 형식이라 휴대폰에서도 편하게 볼 수 있습니다.</p>
+          </div>
+          <a class="btn btn-gold" href="./2027-pension-guide.html">📊 연금·건보료 2027 변화 한눈에 보기 →</a>
+        </div>
+
+        <div class="lg-related-grid">
+          <a class="hub-card" href="safety.html">
+            <div>
+              <span class="hub-icon" aria-hidden="true">💰</span>
+              <h3>생활금융 · 사기 예방</h3>
+              <p>숨은 보험금·휴면예금 찾기, 카드 포인트 현금화, 비과세 종합저축, K-패스·통신비 감면과 보이스피싱 예방 3원칙을 확인하세요.</p>
+            </div>
+            <span class="card-link-label">생활금융 코너 가기 →</span>
+          </a>
+          <a class="hub-card is-green" href="pension.html">
+            <div>
+              <span class="hub-icon" aria-hidden="true">🧮</span>
+              <h3>연금·건보료 계산기</h3>
+              <p>국민연금 조기·연기 비교와 건강보험 피부양자 기준 체크를 큰 글씨 화면에서 바로 해 볼 수 있습니다.</p>
+            </div>
+            <span class="card-link-label">계산기·요약 가기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">공식 출처</span>
+            <h2 class="section-title">공식 출처와 확인 날짜</h2>
+            <p class="section-sub">제도와 숫자는 바뀔 수 있으므로, 신청·이용 전에 아래 공식 사이트에서 확인하세요. 확인 기준일은 2026년 12월 22일입니다.</p>
+          </div>
+        </div>
+
+        <div class="panel-card lg-sources">
+          <h3>공식 기관 · 법령</h3>
+          <ul>
+            <li><a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">법제처 국가법령정보센터</a> — 도로교통법(법률 제22067호, 2026-10-13 공포 / 2027-04-14 시행) 제64조·제89조의2·제160조·제161조, 국민기초생활보장법 등 신청주의 개선 6법(2027-01-21 시행)</li>
+            <li><a href="https://www.mcst.go.kr" target="_blank" rel="noopener noreferrer">문화체육관광부</a> — 2027년도 예산 9조 6,307억 원 확정(2026-12-03), 청년문화패스 6,855억 원·19~34세·체육 분야 추가</li>
+            <li><a href="https://www.kdca.go.kr" target="_blank" rel="noopener noreferrer">질병관리청</a> — 2027년도 예산 1조 4,808억 원 확정(2026-12-03), HPV 9가 백신 12~26세 여성 전체·남성 12~13세, 75세 이상 고면역원성 독감 백신</li>
+            <li><a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">보건복지부</a> — 요양병원 간병서비스 제도화 시범사업 추진계획 공청회(2026-12-09), 복지급여 신청주의 개선 6법(2026-10-01), 2027년 노인일자리 130만 개, 공공심야약국 확대</li>
+            <li><a href="https://www.molit.go.kr" target="_blank" rel="noopener noreferrer">국토교통부</a> — 고속도로 휴게소 직계약 시범사업(2026-10-30), K-패스·모두의 카드 2027년 예산 8,720억 원</li>
+            <li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener noreferrer">고용노동부</a> — 2027년도 적용 최저임금 시간급 10,700원 결정·고시(2026-08-05), 월 환산액 2,236,300원</li>
+          </ul>
+
+          <h3 style="margin-top: 22px;">이용 안내 · 확인 창구</h3>
+          <ul>
+            <li><a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단</a> — 치과 임플란트·틀니 급여, 요양병원 간병급여 안내(1577-1000)</li>
+            <li><a href="https://www.ex.co.kr" target="_blank" rel="noopener noreferrer">한국도로공사</a> — 고속도로 갓길 정차 예방, 무료 긴급견인 1588-2504, 휴게소 직계약 시범</li>
+            <li><a href="https://www.e-gen.or.kr" target="_blank" rel="noopener noreferrer">응급의료포털 E-GEN</a> — 밤·휴일 문 여는 공공심야약국·응급실 확인</li>
+            <li><a href="https://www.seniorro.or.kr" target="_blank" rel="noopener noreferrer">노인일자리 여기</a> — 2027년 노인일자리 모집 공고·온라인 신청(상담 1544-3388)</li>
+            <li><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로</a> — 내게 맞는 복지급여 확인·신청</li>
+            <li><a href="https://www.korea-pass.kr" target="_blank" rel="noopener noreferrer">K-패스(모두의 카드)</a> — 대중교통 환급 카드 등록·이용 안내</li>
+            <li><a href="https://www.korea.kr" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑</a> — 정부 부처 보도자료·정책 설명</li>
+          </ul>
+
+          <h3 style="margin-top: 22px;">은행 영업시간 단축 보도(2026-10-06)</h3>
+          <ul>
+            <li><a href="https://www.fnnews.com/news/202610061133319274" target="_blank" rel="noopener noreferrer">파이낸셜뉴스 「내년 4월부터 은행 문 9시30분 오픈 확정..금융노사 임단협 체결」</a>(2026-10-06)</li>
+            <li><a href="https://www.ytn.co.kr/_ln/0102_202610061432213365" target="_blank" rel="noopener noreferrer">YTN 「금융노사, 임금인상·근무체제 등 산별교섭 타결」</a>(2026-10-06)</li>
+            <li><a href="https://www.yna.co.kr/view/AKR20260928149500002" target="_blank" rel="noopener noreferrer">연합뉴스 「은행 점포 내년 4월부터 30분 늦게 문 연다…노사 잠정 합의」</a>(2026-09-28)</li>
+          </ul>
+
+          <span class="lg-checked">확인 날짜: 2026-12-22</span>
+          <p class="safety-source-note">※ 이 가이드는 일반적인 생활·정책 정보이며 법률·세무·의료·금융 자문이 아닙니다. 제도와 숫자는 국회 의결·시행령·고시·사업 공고에 따라 바뀔 수 있으니 신청·이용 전에 공식 기관에서 확인하세요. '시범·계획' 배지 항목(휴게소 커피, 요양병원 간병비, 공공심야약국)은 특히 세부 내용이 확정 전입니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="36" height="36" />노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
+            <li><a href="./2027-pension-guide.html">📊 2027년 변화 한눈에 보기</a></li>
+            <li><a href="2027-life-guide.html">📋 2027 생활·정책 변화 14선</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="shorts.html">쇼츠 전체 모아보기</a></li>
+            <li><a href="blog.html">블로그 전체 글 보관함</a></li>
+            <li><a href="oldpop.html">월~토 오늘의 올드팝</a></li>
+            <li><a href="safety.html">💰 생활금융·사기 예방 (숨은 돈·혜택·보이스피싱)</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+            <li><a href="https://sdw1647-collab.github.io/" target="_blank" rel="noopener noreferrer" data-meta="sixTabHub">6탭 모바일 요약집 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
+        <span data-meta="lastUpdatedDate">기준일: 2026-12-22</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=20261222-1"></script>
+  <script src="assets/js/app.js?v=20261222-1"></script>
+  <script>
+    /* 2027 생활·정책 변화 14선 — 분류·상태 필터 (이 페이지 전용) */
+    (function () {
+      var grid = document.getElementById('lifeGuideGrid');
+      if (!grid) return;
+
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.lg-card'));
+      var catBtns = Array.prototype.slice.call(document.querySelectorAll('#lifeGuideCategoryFilters .filter-chip'));
+      var statusBtns = Array.prototype.slice.call(document.querySelectorAll('#lifeGuideStatusFilters .filter-chip'));
+      var countEl = document.getElementById('lifeGuideCount');
+      var emptyEl = document.getElementById('lifeGuideEmpty');
+      var state = { cat: 'all', status: 'all' };
+
+      function matches(card, cat, status) {
+        return (cat === 'all' || card.getAttribute('data-category') === cat) &&
+               (status === 'all' || card.getAttribute('data-status') === status);
+      }
+
+      function fillCount(btn, n) {
+        var span = btn.querySelector('.lg-chip-count');
+        if (span) span.textContent = n;
+      }
+
+      function updateCounts() {
+        catBtns.forEach(function (btn) {
+          var cat = btn.getAttribute('data-cat');
+          fillCount(btn, cards.filter(function (c) { return matches(c, cat, state.status); }).length);
+        });
+        statusBtns.forEach(function (btn) {
+          var st = btn.getAttribute('data-status');
+          fillCount(btn, cards.filter(function (c) { return matches(c, state.cat, st); }).length);
+        });
+      }
+
+      function apply() {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var ok = matches(card, state.cat, state.status);
+          card.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        updateCounts();
+        if (countEl) {
+          countEl.textContent = shown === cards.length
+            ? '14개 항목을 모두 보여 드리고 있습니다.'
+            : '전체 ' + cards.length + '개 중 ' + shown + '개 항목을 보여 드리고 있습니다.';
+        }
+        if (emptyEl) emptyEl.hidden = shown !== 0;
+      }
+
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.cat = btn.getAttribute('data-cat');
+          catBtns.forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          apply();
+        });
+      });
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.status = btn.getAttribute('data-status');
+          statusBtns.forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          apply();
+        });
+      });
+
+      // #item-N 같은 해시 주소로 들어오면 필터를 '전체'로 돌려 해당 카드가 보이게 합니다.
+      function resetForHash() {
+        if (!location.hash || !/^#item-\d+$/.test(location.hash)) return;
+        state.cat = 'all';
+        state.status = 'all';
+        catBtns.forEach(function (b) {
+          var on = b.getAttribute('data-cat') === 'all';
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        statusBtns.forEach(function (b) {
+          var on = b.getAttribute('data-status') === 'all';
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        apply();
+        var target = document.querySelector(location.hash);
+        if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+      }
+
+      window.addEventListener('hashchange', resetForHash);
+      apply();
+      resetForHash();
+    })();
+  </script>
+</body>
+</html>
