@@ -2907,12 +2907,19 @@ body.welcome-open {
 
 .welcome-pills li {
   display: flex;
+  animation: welcomeCardIn 0.45s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+/* 4장 카드를 실제 클릭 가능한 바로가기 링크로 (2026-12-21 v4) */
+.welcome-pill-link {
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 108px;
-  padding: 16px 10px;
+  width: 100%;
+  min-height: 132px;
+  padding: 16px 10px 13px;
   border-radius: 18px;
   border: 1px solid rgba(233, 194, 123, 0.34);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
@@ -2921,8 +2928,62 @@ body.welcome-open {
   font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.45;
+  text-align: center;
+  text-decoration: none;
   word-break: keep-all;
-  animation: welcomeCardIn 0.45s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(246, 220, 171, 0.28);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.welcome-pill-link:hover,
+.welcome-pill-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: #f6dcab;
+  background: linear-gradient(180deg, rgba(233, 194, 123, 0.24), rgba(233, 194, 123, 0.09));
+  box-shadow: 0 12px 26px rgba(4, 12, 28, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.welcome-pill-link:active {
+  transform: translateY(0);
+}
+
+.welcome-pill-link:focus-visible {
+  outline: 4px solid #fff9ee;
+  outline-offset: 4px;
+}
+
+.welcome-pill-text {
+  display: block;
+}
+
+.welcome-pill-go {
+  margin-top: 1px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f6dcab;
+  opacity: 0.92;
+}
+
+.welcome-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 194, 123, 0.4);
+  background: radial-gradient(circle at 50% 35%, rgba(246, 220, 171, 0.16), rgba(246, 220, 171, 0.04));
+  box-shadow: inset 0 0 12px rgba(246, 220, 171, 0.12);
+  font-size: 0;
+  line-height: 0;
+}
+
+.welcome-pill-icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 .welcome-pills li:nth-child(1) {
@@ -3029,6 +3090,84 @@ body.welcome-open {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--gold) 0%, #f6dcab 100%);
+}
+
+/* 웰컴 인트로 하단 '오늘의 새 글' 한 줄 미리보기 링크 (2026-12-21 v4) */
+.welcome-news-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: min(680px, 100%);
+  min-height: 44px;
+  margin: 20px auto 2px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 194, 123, 0.42);
+  background: rgba(255, 249, 238, 0.07);
+  color: #f6dcab;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(246, 220, 171, 0.28);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  /* backwards: 입장 뒤에는 일반 스타일로 돌아가 hover의 translateY(-2px)가 그대로 먹도록 */
+  animation: welcomeRise 0.45s ease 0.86s backwards;
+}
+
+.welcome-news-pill[hidden] {
+  display: none;
+}
+
+.welcome-news-label {
+  flex: none;
+  white-space: nowrap;
+  color: #f6dcab;
+}
+
+.welcome-news-sep {
+  flex: none;
+  opacity: 0.6;
+}
+
+.welcome-news-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  color: #fff9ee;
+  font-weight: 600;
+  opacity: 0.94;
+}
+
+.welcome-news-arrow {
+  flex: none;
+  color: #f6dcab;
+}
+
+.welcome-news-pill:hover,
+.welcome-news-pill:focus-visible {
+  transform: translateY(-2px);
+  border-color: #f6dcab;
+  background: rgba(233, 194, 123, 0.18);
+}
+
+.welcome-news-pill:focus-visible {
+  outline: 4px solid #fff9ee;
+  outline-offset: 4px;
+}
+
+/* 터치·클릭으로 자동 이동이 멈춘 상태 */
+.welcome-gate.is-paused .welcome-progress {
+  opacity: 0.7;
+}
+
+.welcome-gate.is-paused .welcome-note {
+  color: #f6dcab;
 }
 
 @keyframes welcomeFloat {
@@ -3172,9 +3311,9 @@ body.welcome-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 560px;
   }
-  .welcome-pills li {
-    min-height: 92px;
-    padding: 12px 8px;
+  .welcome-pill-link {
+    min-height: 118px;
+    padding: 12px 8px 10px;
     font-size: 0.94rem;
   }
 }
@@ -3211,15 +3350,23 @@ body.welcome-open {
     margin: 22px auto 26px;
     gap: 9px;
   }
-  .welcome-pills li {
-    min-height: 84px;
+  .welcome-pill-link {
+    min-height: 108px;
     gap: 5px;
-    padding: 10px 6px;
+    padding: 10px 6px 9px;
     font-size: 0.86rem;
     border-radius: 14px;
   }
   .welcome-pill-icon {
-    font-size: 1.5rem;
+    width: 36px;
+    height: 36px;
+  }
+  .welcome-pill-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+  .welcome-pill-go {
+    font-size: 0.72rem;
   }
   .welcome-enter-btn {
     width: 100%;
@@ -3229,6 +3376,12 @@ body.welcome-open {
   .welcome-note {
     font-size: 0.86rem;
     margin-top: 12px;
+  }
+  .welcome-news-pill {
+    max-width: 100%;
+    margin-top: 16px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
   }
 }
 
@@ -3242,7 +3395,8 @@ body.welcome-open {
   .welcome-pills li,
   .welcome-enter-btn,
   .welcome-enter-btn::after,
-  .welcome-timer {
+  .welcome-timer,
+  .welcome-news-pill {
     animation: none !important;
   }
   .welcome-enter-btn::after {

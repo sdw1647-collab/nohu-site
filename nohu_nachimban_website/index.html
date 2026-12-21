@@ -17,12 +17,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221-4" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261221-5" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
 
-  <!-- 웰컴 인트로 게이트 (홈 index.html 전용 · 방문할 때마다 먼저 보여주는 환영 화면) -->
+  <!-- 웰컴 인트로 게이트 (홈 index.html 전용 · 하루 첫 방문에 먼저 보여주는 환영 화면, v4 2026-12-21) -->
   <div class="welcome-gate is-open" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeDesc">
     <div class="welcome-gate-inner">
       <div class="welcome-emblem-wrap" aria-hidden="true">
@@ -34,19 +34,71 @@
         <span class="welcome-title-line welcome-title-line-2">오신 것을 환영합니다</span>
       </h1>
       <p class="welcome-desc" id="welcomeDesc">
-        어렵고 복잡한 연금·세금·건강부터 금융사기 예방, 추억의 올드팝까지 — 5070 세대를 위한 가장 쉬운 안내소입니다.
+        어렵고 복잡한 연금·세금·건강부터 금융사기 예방, 추억의 올드팝까지 — 공식 자료로 확인한 숫자만 쉬운 말로 풀어드립니다.
       </p>
-      <ul class="welcome-pills" aria-label="노후 나침반에서 만날 수 있는 내용">
-        <li><span class="welcome-pill-icon" aria-hidden="true">💰</span><span>연금 · 건보료 · 세금</span></li>
-        <li><span class="welcome-pill-icon" aria-hidden="true">💓</span><span>시니어 건강 · 생활</span></li>
-        <li><span class="welcome-pill-icon" aria-hidden="true">🛡️</span><span>금융사기 · 피싱 예방</span></li>
-        <li><span class="welcome-pill-icon" aria-hidden="true">🎧</span><span>추억의 올드팝 · 주크박스</span></li>
+      <ul class="welcome-pills" aria-label="노후 나침반에서 만날 수 있는 내용 (누르면 바로 이동)">
+        <li>
+          <a class="welcome-pill-link" href="pension.html">
+            <span class="welcome-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="#f6dcab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="16" cy="16" r="12.2" />
+                <circle cx="16" cy="16" r="9.4" stroke-width="1.1" stroke-dasharray="2 2.6" opacity="0.7" />
+                <text x="16" y="20.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#f6dcab" stroke="none" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">₩</text>
+              </svg>
+            </span>
+            <span class="welcome-pill-text">연금 · 건보료 · 세금</span>
+            <span class="welcome-pill-go" aria-hidden="true">바로가기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="welcome-pill-link" href="health.html">
+            <span class="welcome-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="#f6dcab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M16 26.6C9.6 22 4.6 17.8 4.6 12.3 4.6 8.6 7.4 6 10.6 6c2.3 0 4.3 1.3 5.4 3.3 1.1-2 3.1-3.3 5.4-3.3 3.2 0 6 2.6 6 6.3 0 5.5-5 9.7-11.4 14.3z" />
+                <path d="M9.2 15.4h3.5l1.7-3.1 2.4 6 1.7-2.9h4.3" />
+              </svg>
+            </span>
+            <span class="welcome-pill-text">시니어 건강 · 생활</span>
+            <span class="welcome-pill-go" aria-hidden="true">바로가기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="welcome-pill-link" href="safety.html">
+            <span class="welcome-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="#f6dcab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M16 4.4 25.6 7.8v7.5c0 5.7-4.1 9.9-9.6 12.3-5.5-2.4-9.6-6.6-9.6-12.3V7.8L16 4.4z" />
+                <path d="m11.6 15.8 3.1 3.1 5.9-6.2" />
+              </svg>
+            </span>
+            <span class="welcome-pill-text">금융사기 · 피싱 예방</span>
+            <span class="welcome-pill-go" aria-hidden="true">바로가기 →</span>
+          </a>
+        </li>
+        <li>
+          <a class="welcome-pill-link" href="jukebox.html">
+            <span class="welcome-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="#f6dcab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M6.2 18.6v-2.2C6.2 11.1 10.6 6.8 16 6.8s9.8 4.3 9.8 9.6v2.2" />
+                <rect x="4.4" y="17.6" width="5.4" height="8.4" rx="2.4" />
+                <rect x="22.2" y="17.6" width="5.4" height="8.4" rx="2.4" />
+              </svg>
+            </span>
+            <span class="welcome-pill-text">추억의 올드팝 · 주크박스</span>
+            <span class="welcome-pill-go" aria-hidden="true">바로가기 →</span>
+          </a>
+        </li>
       </ul>
       <button type="button" class="welcome-enter-btn" id="welcomeEnterBtn">🧭 노후 나침반 들어가기 <span aria-hidden="true">→</span></button>
       <div class="welcome-timer">
-        <p class="welcome-note" id="welcomeNote" aria-live="polite">5초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)</p>
+        <p class="welcome-note" id="welcomeNote" aria-live="polite">6초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)</p>
         <div class="welcome-progress" aria-hidden="true"><span class="welcome-progress-bar" id="welcomeProgressBar"></span></div>
       </div>
+      <a class="welcome-news-pill" id="welcomeNewsPill" href="blog.html" target="_blank" rel="noopener noreferrer" hidden>
+        <span class="welcome-news-label" id="welcomeNewsLabel">📰 오늘의 새 글</span>
+        <span class="welcome-news-sep" aria-hidden="true">·</span>
+        <span class="welcome-news-title" id="welcomeNewsTitle"></span>
+        <span class="welcome-news-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
   <noscript>
@@ -58,8 +110,32 @@
     (function () {
       var gate = document.getElementById('welcomeGate');
       if (!gate) return;
+      // ?welcome=1 로 들어오면 이미 본 날이어도 웰컴 화면을 다시 보여 줍니다.
+      var forceWelcome = /[?&]welcome=1(?:&|$)/.test(location.search);
+      var seenToday = false;
+      if (!forceWelcome) {
+        try {
+          var today = '';
+          try {
+            var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+            var y = '', m = '', d = '';
+            for (var i = 0; i < parts.length; i++) {
+              if (parts[i].type === 'year') y = parts[i].value;
+              else if (parts[i].type === 'month') m = parts[i].value;
+              else if (parts[i].type === 'day') d = parts[i].value;
+            }
+            if (y && m && d) today = y + '-' + m + '-' + d;
+          } catch (e2) {}
+          if (!today) {
+            var now = new Date();
+            today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+          }
+          seenToday = !!today && localStorage.getItem('nohu_welcome_seen_date') === today;
+        } catch (e) {}
+      }
       // index.html#main 처럼 해시 주소로 들어오면 웰컴 화면을 건너뛰고 바로 본문을 보여 줍니다.
-      if (location.hash && location.hash.length > 1) {
+      // 같은 날 이미 인트로를 보고 들어간 방문자도 게이트 없이 바로 홈 화면을 보여 줍니다.
+      if (!forceWelcome && ((location.hash && location.hash.length > 1) || seenToday)) {
         gate.hidden = true;
         gate.classList.remove('is-open');
       } else {
@@ -312,6 +388,6 @@
   </footer>
 
   <script src="assets/js/data.js?v=20261220-13"></script>
-  <script src="assets/js/app.js?v=20261221-4"></script>
+  <script src="assets/js/app.js?v=20261221-5"></script>
 </body>
 </html>

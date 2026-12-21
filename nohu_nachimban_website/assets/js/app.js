@@ -1008,23 +1008,90 @@
 
   }
 
-  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21) ---- */
+  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21 v4) ---- */
+  function getWelcomeTodayStr() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var y = '', m = '', d = '';
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'year') y = parts[i].value;
+        else if (parts[i].type === 'month') m = parts[i].value;
+        else if (parts[i].type === 'day') d = parts[i].value;
+      }
+      if (y && m && d) return y + '-' + m + '-' + d;
+    } catch (e) {}
+    var now = new Date();
+    return now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  }
+
+  function markWelcomeSeenToday() {
+    try {
+      localStorage.setItem('nohu_welcome_seen_date', getWelcomeTodayStr());
+    } catch (e) {}
+  }
+
+  function isWelcomeSeenToday() {
+    try {
+      return localStorage.getItem('nohu_welcome_seen_date') === getWelcomeTodayStr();
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function initWelcomeNewsPill() {
+    var pill = document.getElementById('welcomeNewsPill');
+    var titleEl = document.getElementById('welcomeNewsTitle');
+    var labelEl = document.getElementById('welcomeNewsLabel');
+    if (!pill || !titleEl) return;
+    var data = window.NOHU_DATA || {};
+    var blog = Array.isArray(data.BLOG_POSTS) && data.BLOG_POSTS[0];
+    var oldpop = Array.isArray(data.OLDPOP_LIST) && data.OLDPOP_LIST[0];
+    var href = '';
+    var title = '';
+    if (blog && blog.title && blog.url) {
+      // 최신 네이버 블로그 글 바로가기
+      if (labelEl) labelEl.textContent = '📰 오늘의 새 글';
+      title = blog.title;
+      href = blog.url;
+    } else if (oldpop && oldpop.title) {
+      // 블로그 글이 없을 때는 최신 올드팝으로 대신
+      if (labelEl) labelEl.textContent = '🎵 오늘의 올드팝';
+      title = oldpop.title + (oldpop.artist ? ' — ' + oldpop.artist : '');
+      href = oldpop.youtubeUrl || 'oldpop.html';
+    }
+    if (!title || !href) {
+      pill.hidden = true;
+      return;
+    }
+    titleEl.textContent = title;
+    pill.setAttribute('href', href);
+    pill.setAttribute('target', '_blank');
+    pill.setAttribute('rel', 'noopener noreferrer');
+    pill.title = title;
+    pill.hidden = false;
+  }
+
   function initWelcomeGate() {
     var gate = document.getElementById('welcomeGate');
     if (!gate) return;
+    initWelcomeNewsPill();
     var enterBtn = document.getElementById('welcomeEnterBtn');
     var main = document.getElementById('mainContent');
     var replayBtn = document.querySelector('[data-action="welcome-replay"]');
     var noteEl = document.getElementById('welcomeNote');
     var barEl = document.getElementById('welcomeProgressBar');
+    var newsPill = document.getElementById('welcomeNewsPill');
+    var pillLinks = Array.prototype.slice.call(gate.querySelectorAll('.welcome-pill-link'));
     var LEAVE_MS = 580;
-    var COUNTDOWN_MS = 5000;
+    var COUNTDOWN_MS = 6000;
     var COUNTDOWN_TEXT = '초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)';
+    var PAUSED_TEXT = '화면 터치로 자동 이동이 멈췄습니다 (버튼을 누르면 바로 열려요)';
     var leaveTimer = null;
     var rafId = null;
     var countdownStart = 0;
     var lastFrame = 0;
     var lastSec = -1;
+    var paused = false;
 
     function backgroundSiblings() {
       return Array.prototype.filter.call(document.body.children, function (el) {
@@ -1055,6 +1122,8 @@
 
     function startCountdown() {
       stopCountdown();
+      paused = false;
+      gate.classList.remove('is-paused');
       var startSec = Math.ceil(COUNTDOWN_MS / 1000);
       if (noteEl) noteEl.textContent = startSec + COUNTDOWN_TEXT;
       if (barEl) barEl.style.width = '0%';
@@ -1064,12 +1133,12 @@
 
     function stepCountdown(now) {
       rafId = null;
-      if (!isOpen()) return;
+      if (!isOpen() || paused) return;
       if (!countdownStart) {
         countdownStart = now;
         lastFrame = now;
       } else if (now - lastFrame > 250) {
-        // 탭이 뒤로 가 있거나 창이 가려져 잠시 멈췄던 시간은 세지 않습니다.
+        // 탭이 뒤로 가 있거나 창이 가려져 잠시 멈춰던 시간은 세지 않습니다.
         countdownStart += now - lastFrame - 16;
       }
       lastFrame = now;
@@ -1090,13 +1159,37 @@
       rafId = window.requestAnimationFrame(stepCountdown);
     }
 
+    // 화면(배경·글·카드 바깥)을 터치하거나 클릭하면 자동 이동을 멈추고 천천히 읽을 수 있게 합니다.
+    function pauseCountdown() {
+      if (!isOpen() || paused) return;
+      paused = true;
+      stopCountdown();
+      gate.classList.add('is-paused');
+      if (noteEl) noteEl.textContent = PAUSED_TEXT;
+    }
+
+    function isInteractiveTarget(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest('#welcomeEnterBtn, .welcome-pill-link, .welcome-news-pill');
+    }
+
+    function stripForceWelcomeParam() {
+      try {
+        if (!/[?&]welcome=1(?:&|$)/.test(location.search)) return;
+        var u = new URL(location.href);
+        u.searchParams.delete('welcome');
+        var qs = u.searchParams.toString();
+        window.history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+      } catch (e) {}
+    }
+
     function openGate() {
       if (leaveTimer) {
         window.clearTimeout(leaveTimer);
         leaveTimer = null;
       }
       gate.hidden = false;
-      gate.classList.remove('is-leaving');
+      gate.classList.remove('is-leaving', 'is-paused');
       void gate.offsetWidth; // 재생 애니메이션 재시작
       gate.classList.add('is-open');
       document.body.classList.add('welcome-open');
@@ -1110,7 +1203,10 @@
 
     function closeGate() {
       if (!isOpen()) return;
+      markWelcomeSeenToday();
+      stripForceWelcomeParam();
       stopCountdown();
+      paused = true;
       gate.classList.remove('is-open');
       gate.classList.add('is-leaving');
       document.body.classList.remove('welcome-open');
@@ -1118,7 +1214,7 @@
       leaveTimer = window.setTimeout(function () {
         leaveTimer = null;
         gate.hidden = true;
-        gate.classList.remove('is-leaving');
+        gate.classList.remove('is-leaving', 'is-paused');
         window.scrollTo(0, 0);
         if (main) {
           if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
@@ -1138,19 +1234,67 @@
       });
     }
 
+    // 카드 링크를 누르면 해당 섹션으로 바로 이동하며 오늘 이미 인트로를 본 것으로 기록합니다.
+    pillLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        markWelcomeSeenToday();
+      });
+    });
+
+    // '오늘의 새 글' 링크를 누르면 새 글 탭이 열리고, 이 화면은 홈으로 들어간 상태로 넘깁니다.
+    if (newsPill) {
+      newsPill.addEventListener('click', function () {
+        markWelcomeSeenToday();
+        closeGate();
+      });
+    }
+
+    function handlePauseTrigger(ev) {
+      if (!isOpen() || paused) return;
+      if (isInteractiveTarget(ev.target)) return;
+      pauseCountdown();
+    }
+    gate.addEventListener('pointerdown', handlePauseTrigger);
+    gate.addEventListener('touchstart', handlePauseTrigger, { passive: true });
+    gate.addEventListener('click', handlePauseTrigger);
+
     gate.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
         ev.preventDefault();
         closeGate();
-      } else if (ev.key === 'Enter' && ev.target !== enterBtn) {
+      } else if (ev.key === 'Enter' && ev.target === gate) {
         ev.preventDefault();
         closeGate();
       } else if (ev.key === 'Tab') {
-        // 게이트 안에 포커스 가두기
-        if (enterBtn) {
-          ev.preventDefault();
-          enterBtn.focus();
-        }
+        // 게이트 안에 포커스를 가둠 (들어가기 버튼 + 카드 링크 4개 + 새 글 링크 순환)
+        var items = Array.prototype.filter.call(
+          gate.querySelectorAll('a[href], button:not([disabled])'),
+          function (el) {
+            if (el.hidden || (el.closest && el.closest('[hidden]'))) return false;
+            var rect = el.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0;
+          }
+        );
+        if (!items.length) return;
+        ev.preventDefault();
+        var idx = items.indexOf(document.activeElement);
+        var next;
+        if (idx === -1) next = ev.shiftKey ? items[items.length - 1] : items[0];
+        else next = items[(idx + (ev.shiftKey ? -1 : 1) + items.length) % items.length];
+        next.focus();
+      }
+    });
+
+    // 뒤로 가기(bfcache 복원)로 돌아왔을 때 이미 오늘 본 상태면 게이트를 바로 걷어 냅니다.
+    window.addEventListener('pageshow', function (ev) {
+      if (!ev.persisted) return;
+      if (isOpen() && isWelcomeSeenToday()) {
+        stopCountdown();
+        paused = true;
+        gate.hidden = true;
+        gate.classList.remove('is-open', 'is-leaving', 'is-paused');
+        document.body.classList.remove('welcome-open');
+        setBackgroundInert(false);
       }
     });
 
