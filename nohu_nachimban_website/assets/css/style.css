@@ -3412,6 +3412,14 @@ body.welcome-open {
 @media (max-width: 480px) {
   .welcome-gate {
     padding: 22px 14px;
+    /* 2026-12-22: 모바일은 카드 뒤로 인물 얼굴이 크게 비치므로 네이비 덮개를 조금 더 두껍게 */
+    background:
+      radial-gradient(820px 460px at 50% -8%, rgba(233, 194, 123, 0.22), transparent 68%),
+      radial-gradient(620px 460px at 92% 108%, rgba(200, 138, 43, 0.18), transparent 62%),
+      radial-gradient(520px 420px at 4% 100%, rgba(61, 105, 170, 0.24), transparent 65%),
+      linear-gradient(165deg, rgba(10, 23, 48, 0.88) 0%, rgba(16, 32, 66, 0.89) 46%, rgba(22, 42, 82, 0.91) 100%),
+      url("../images/couple-bg-intro.jpg") 28% 36% / cover no-repeat,
+      linear-gradient(165deg, #0a1730 0%, #122347 48%, #1b315e 100%);
   }
   .welcome-emblem-wrap,
   .welcome-emblem {
