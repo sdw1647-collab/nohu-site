@@ -121,7 +121,7 @@
 
 | 회차 | 곡명 | 아티스트 | 발매연도 | 요일 (공유일) | YouTube 링크 |
 | --- | --- | --- | --- | --- | --- |
-| #13 (p13) | If | Bread | 1971 | 수요일 (2026-12-23) | https://www.youtube.com/watch?v=n-cK70DXsSA |
+| #13 (p13) | If | Bread | 1971 | 수요일 (2026-12-23) | https://www.youtube.com/watch?v=sp4efed38ik |
 | #12 (p12) | A Whiter Shade of Pale | Procol Harum | 1967 | 화요일 (2026-12-22) | https://www.youtube.com/watch?v=z0vCwGUZe1I |
 | #11 (p11) | September | Earth, Wind & Fire | 1978 | 월요일 (2026-12-21) | https://www.youtube.com/watch?v=Gs069dndIYk |
 | #10 (p10) | Sultans of Swing | Dire Straits | 1978 | 토요일 (2026-12-19) | https://www.youtube.com/watch?v=h0ffIJ7ZO4U |

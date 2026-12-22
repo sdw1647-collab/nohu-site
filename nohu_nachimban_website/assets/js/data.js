@@ -777,7 +777,7 @@ window.NOHU_DATA = {
       artist: 'Bread',
       year: '1971',
       story: "1971년 브레드의 대표 발라드로, 데이비드 게이츠가 어느 날 밤 가족이 잠든 뒤 식탁에서 한 시간 반 만에 써 내려간 곡입니다. '내가 쓴 최고의 노래'라는 말처럼 잔잔한 멜로디가 오래 남아 빌보드 4위에 올랐고, 영국에서는 텔리 사바라스의 낭독 버전이 1위를 차지하기도 했지요.",
-      youtubeUrl: 'https://www.youtube.com/watch?v=n-cK70DXsSA',
+      youtubeUrl: 'https://www.youtube.com/watch?v=sp4efed38ik',
     },
     {
       id: 'p12',
