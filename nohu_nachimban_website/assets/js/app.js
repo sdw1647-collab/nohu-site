@@ -231,6 +231,7 @@
   const BLOG_CATEGORY_ORDER = ['연금·기초연금', '건보료·세금·혜택', '자산·투자', '시니어 건강', '생활·AI·기타'];
   const SHORTS_CATEGORY_ORDER = [
     '연금·세금·혜택',
+    '생활금융·사기예방',
     '뇌·기억력',
     '혈압·혈관',
     '식단·약',
@@ -354,7 +355,7 @@
   function shortsCardHtml(item, options) {
     const opts = options || {};
     const btnLabel = opts.btnLabel || '유튜브에서 관련 쇼츠 보기 ↗';
-    const pillClass = item.category === '연금·세금·혜택' ? 'pill-navy' : 'pill-green';
+    const pillClass = ['연금·세금·혜택', '생활금융·사기예방'].includes(item.category) ? 'pill-navy' : 'pill-green';
     return `
       <article class="content-card shorts-card">
         ${buildThumbHtml(item.youtubeUrl, item.title)}
@@ -654,8 +655,9 @@
     if (!grid || !data || !Array.isArray(data.SHORTS_LIST)) return;
     const list = data.SHORTS_LIST;
     const PENSION_CAT = '연금·세금·혜택';
-    const healthPicks = list.filter((s) => s.category !== PENSION_CAT).slice(0, 2);
-    const moneyPicks = list.filter((s) => s.category === PENSION_CAT).slice(0, 1);
+    const MONEY_CATS = [PENSION_CAT, '생활금융·사기예방'];
+    const healthPicks = list.filter((s) => !MONEY_CATS.includes(s.category)).slice(0, 2);
+    const moneyPicks = list.filter((s) => MONEY_CATS.includes(s.category)).slice(0, 1);
     const picks = [...healthPicks, ...moneyPicks].sort((a, b) => list.indexOf(a) - list.indexOf(b));
     if (picks.length === 0) {
       const section = grid.closest('section');
