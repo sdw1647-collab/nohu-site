@@ -3,7 +3,7 @@
 - **기준일**: 2026-12-23 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
 - **셀프 체크**: 데이터 `lastUpdated`: 2026-12-23
-- **한 줄 요약**: 쇼츠 **26편** · 네이버 블로그 **51편** · 아침 올드팝 **12곡** · 주요 가이드 페이지 **7개**
+- **한 줄 요약**: 쇼츠 **26편** · 네이버 블로그 **51편** · 아침 올드팝 **13곡** · 주요 가이드 페이지 **7개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
@@ -113,14 +113,15 @@
 
 ---
 
-## 3. 아침 올드팝 (12곡, #01~#12)
+## 3. 아침 올드팝 (13곡, #01~#13)
 
 - 순서: `data.js`의 `OLDPOP_LIST` 최신 회차 순
-- 곡명·아티스트·발매연도·요일은 `data.js` 값 그대로, 공유일은 회차 기록(2026-12-10~12-22, 일요일 휴무)과 요일을 맞춘 날짜입니다.
+- 곡명·아티스트·발매연도·요일은 `data.js` 값 그대로, 공유일은 회차 기록(2026-12-10~12-23, 일요일 휴무)과 요일을 맞춘 날짜입니다.
 - 매일 아침 친구 단톡방에 공유하는 1960~1980년대 올드팝 1곡입니다. 새 회차는 이전 곡과 겹치지 않게 골라 주세요.
 
 | 회차 | 곡명 | 아티스트 | 발매연도 | 요일 (공유일) | YouTube 링크 |
 | --- | --- | --- | --- | --- | --- |
+| #13 (p13) | If | Bread | 1971 | 수요일 (2026-12-23) | https://www.youtube.com/watch?v=n-cK70DXsSA |
 | #12 (p12) | A Whiter Shade of Pale | Procol Harum | 1967 | 화요일 (2026-12-22) | https://www.youtube.com/watch?v=z0vCwGUZe1I |
 | #11 (p11) | September | Earth, Wind & Fire | 1978 | 월요일 (2026-12-21) | https://www.youtube.com/watch?v=Gs069dndIYk |
 | #10 (p10) | Sultans of Swing | Dire Straits | 1978 | 토요일 (2026-12-19) | https://www.youtube.com/watch?v=h0ffIJ7ZO4U |
@@ -146,13 +147,13 @@
 | `2027-life-guide.html` | 2027 생활·정책 변화 14선 — 은행·교통·건강·복지 한눈에 | 2026-12-22 공식 자료 기준으로 검증한 2027년 생활·정책 변화 14선 (타임라인·요약표·분류/상태 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/2027-life-guide.html |
 | `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 8편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
 | `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 14건, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
-| `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 12곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
+| `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 13곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
 | `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 26편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 51편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 
-**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 8편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 14건 · `OLDPOP_LIST` 12곡 · `SHORTS_LIST` 26편 · `BLOG_POSTS` 51편
+**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 8편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 14건 · `OLDPOP_LIST` 13곡 · `SHORTS_LIST` 26편 · `BLOG_POSTS` 51편
 
 ---
 
