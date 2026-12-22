@@ -1023,7 +1023,7 @@
 
   }
 
-  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21 v5: 글자 낙하·나침반 회전) ---- */
+  /* ---- 웰컴 인트로 게이트 (index.html 전용 · 2026-12-21 v5: 글자 낙하·나침반 회전 · 2026-12-22 매번 표시로 변경) ---- */
   function getWelcomeTodayStr() {
     try {
       var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
@@ -1045,12 +1045,10 @@
     } catch (e) {}
   }
 
+  // 2026-12-22 건강맨님 요청: 홈에 들어올 때마다 웰컴 인트로를 매번 표시합니다.
+  // 같은 날 재방문 건너뛰기(nohu_welcome_seen_date)는 비활성화 — 날짜 기록만 남기고 판단에는 쓰지 않습니다.
   function isWelcomeSeenToday() {
-    try {
-      return localStorage.getItem('nohu_welcome_seen_date') === getWelcomeTodayStr();
-    } catch (e) {
-      return false;
-    }
+    return false;
   }
 
   function initWelcomeNewsPill() {
@@ -1314,18 +1312,8 @@
       }
     });
 
-    // 뒤로 가기(bfcache 복원)로 돌아왔을 때 이미 오늘 본 상태면 게이트를 바로 걷어 냅니다.
-    window.addEventListener('pageshow', function (ev) {
-      if (!ev.persisted) return;
-      if (isOpen() && isWelcomeSeenToday()) {
-        stopCountdown();
-        paused = true;
-        gate.hidden = true;
-        gate.classList.remove('is-open', 'is-leaving', 'is-paused');
-        document.body.classList.remove('welcome-open');
-        setBackgroundInert(false);
-      }
-    });
+    // 2026-12-22 매번 인트로 표시로 변경: 뒤로 가기(bfcache 복원)로 돌아온 경우에도
+    // 인트로를 건너뛰지 않습니다(열려 있으면 남은 카운트다운을 그대로 이어서 보여 줍니다).
 
     if (isOpen()) {
       document.body.classList.add('welcome-open');
