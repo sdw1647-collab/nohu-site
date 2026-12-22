@@ -351,26 +351,17 @@ h3,
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(90deg, #fbf7ee 0%, #fbf7ee 42%, rgba(251, 247, 238, 0.95) 50%, rgba(251, 247, 238, 0.86) 60%, rgba(251, 247, 238, 0.74) 72%, rgba(251, 247, 238, 0.62) 84%, rgba(251, 247, 238, 0.54) 100%),
+    linear-gradient(90deg, #fbf7ee 0%, #fbf7ee 42%, rgba(251, 247, 238, 0.96) 50%, rgba(251, 247, 238, 0.90) 60%, rgba(251, 247, 238, 0.82) 72%, rgba(251, 247, 238, 0.72) 84%, rgba(251, 247, 238, 0.64) 100%),
     url("../images/couple-bg-hero.jpg") right 34% / cover no-repeat,
     #fbf7ee;
   color: var(--navy);
   padding: 62px 0 128px;
 }
 
+/* 2026-12-22: 히어로 배경을 중년 부부 사진으로 바꾸면서 큰 나침반 워터마크는 인물 얼굴 위에 겹치지 않도록 제거
+ * (나침반 상징은 바로 위 헤더 로고·웰컴 인트로 엠블럼이 담당) */
 .hero::before {
-  content: "";
-  position: absolute;
-  right: -130px;
-  top: -120px;
-  width: 460px;
-  height: 460px;
-  background: url("../img/compass-emblem.png?v=20261220-13") center / contain no-repeat;
-  opacity: 0.10;
-  pointer-events: none;
-  border-radius: 50%;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 70%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 70%);
+  content: none;
 }
 
 .hero-inner {
@@ -2481,17 +2472,10 @@ table.data-table tr:last-child th {
 @media (max-width: 1020px) {
   .hero {
     background:
-      linear-gradient(90deg, rgba(251, 247, 238, 0.97) 0%, rgba(251, 247, 238, 0.95) 52%, rgba(251, 247, 238, 0.84) 74%, rgba(251, 247, 238, 0.68) 100%),
+      linear-gradient(90deg, rgba(251, 247, 238, 0.98) 0%, rgba(251, 247, 238, 0.96) 52%, rgba(251, 247, 238, 0.88) 74%, rgba(251, 247, 238, 0.74) 100%),
       url("../images/couple-bg-hero.jpg") 84% 30% / cover no-repeat,
       #fbf7ee;
     padding: 50px 0 116px;
-  }
-  .hero::before {
-    opacity: 0.08;
-    right: -150px;
-    top: -70px;
-    width: 400px;
-    height: 400px;
   }
   .hero-inner {
     grid-template-columns: 1fr;
@@ -2590,7 +2574,7 @@ table.data-table tr:last-child th {
   .hero {
     padding: 36px 0 112px;
     background:
-      linear-gradient(180deg, rgba(251, 247, 238, 0.95) 0%, rgba(251, 247, 238, 0.90) 55%, rgba(251, 247, 238, 0.82) 100%),
+      linear-gradient(180deg, rgba(251, 247, 238, 0.96) 0%, rgba(251, 247, 238, 0.92) 55%, rgba(251, 247, 238, 0.85) 100%),
       url("../images/couple-bg-hero.jpg") 88% 30% / cover no-repeat,
       #fbf7ee;
   }
@@ -2774,13 +2758,13 @@ body.welcome-open {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   color: #fff9ee;
-  /* 2026-12-22: 해 질 녘 강가의 중년 부부 배경(couple-bg-intro.jpg)을 아주 은은하게(약 16~20%) 깔고
+  /* 2026-12-22: 해 질 녘 강가의 중년 부부 배경(couple-bg-intro.jpg)을 아주 은은하고 희미하게(약 12~15%) 깔고
    * 딥 네이비 반투명 덮개를 두껍게 얹어 금빛 제목·나침반 엠블럼·4개 카드·버튼 글씨가 또렷하게 읽히도록 유지 */
   background:
     radial-gradient(820px 460px at 50% -8%, rgba(233, 194, 123, 0.24), transparent 68%),
     radial-gradient(620px 460px at 92% 108%, rgba(200, 138, 43, 0.2), transparent 62%),
     radial-gradient(520px 420px at 4% 100%, rgba(61, 105, 170, 0.26), transparent 65%),
-    linear-gradient(165deg, rgba(10, 23, 48, 0.80) 0%, rgba(16, 32, 66, 0.80) 46%, rgba(22, 42, 82, 0.84) 100%),
+    linear-gradient(165deg, rgba(10, 23, 48, 0.85) 0%, rgba(16, 32, 66, 0.86) 46%, rgba(22, 42, 82, 0.88) 100%),
     url("../images/couple-bg-intro.jpg") 28% 36% / cover no-repeat,
     linear-gradient(165deg, #0a1730 0%, #122347 48%, #1b315e 100%);
   opacity: 0;
