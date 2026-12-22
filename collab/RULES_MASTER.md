@@ -57,7 +57,7 @@
 
 - **공식 홈페이지**: https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/
   - 저장소는 **무료 GitHub Pages `sdw1647-collab/nohu-site`** 하나만 사용합니다.
-  - **Netlify 빌드·배포는 금지**합니다(무료 크레딧 보호). `sdw1647-collab.github.io` 저장소도 수정하지 않습니다.
+  - **Netlify 빌드·배포는 금지**합니다(무료 크레딧 보호). `sdw1647-collab.github.io` 저장소의 기존 홈페이지·루트·기존 6탭 요약 파일은 수정하지 않습니다. 단, 새로 작성한 블로그 글용 **신규 6탭 요약 폴더/파일 추가**만 예외적으로 허용합니다(기존 파일 무수정 · 무료 GitHub Pages).
 - **데이터 원본**: `nohu_nachimban_website/assets/js/data.js` 한 곳에 모여 있습니다.
   - `SHORTS_LIST`(쇼츠 전체) · `HEALTH_SHORTS`(건강 쇼츠) · `BLOG_POSTS`(블로그 글) · `OLDPOP_LIST`(아침 올드팝) · `SAFETY_CASES`(생활금융·사기예방) · `PENSION_TABS`(연금·건보료 6탭) · `SITE_META`
 - **홈페이지 반영 시점**: **공개 게시가 확인된 뒤에만** 반영합니다.
