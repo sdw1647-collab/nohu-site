@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-mob1" />
   <style>
     /* ============================================================
      * 2027 생활·정책 변화 14선 (2027-life-guide.html 전용 보조 스타일)
@@ -101,6 +101,9 @@
 
     /* 한눈에 보는 요약표 */
     .lg-table-wrap {
+      /* position: relative → 안쪽 절대위치 캡션이 스크롤 상자를 벗어나 페이지 폭을 넓히는 iOS Safari 문제 예방 */
+      position: relative;
+      max-width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -177,6 +180,7 @@
       box-shadow: var(--shadow-sm);
       scroll-margin-top: 92px;
     }
+    .lg-card { min-width: 0; }
     .lg-card[hidden] { display: none !important; }
     .lg-card:target { box-shadow: 0 0 0 4px var(--gold-light), var(--shadow); }
     .lg-card.cat-finance { border-top-color: var(--navy); }
@@ -222,8 +226,8 @@
     .lg-checked { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px; background: var(--navy-soft); color: var(--navy); font-weight: 800; font-size: 0.84rem; }
 
     @media (max-width: 900px) {
-      .lg-grid { grid-template-columns: 1fr; }
-      .lg-related-grid { grid-template-columns: 1fr; }
+      .lg-grid { grid-template-columns: minmax(0, 1fr); }
+      .lg-related-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 680px) {
       .lg-tl-item a { grid-template-columns: 1fr; row-gap: 4px; padding: 14px 16px; }
@@ -235,6 +239,57 @@
       .lg-card h3 { font-size: 1.14rem; }
       .lg-legend { padding: 12px 14px; }
       .lg-verify { padding: 11px 13px; font-size: 0.88rem; }
+    }
+
+    /* 표 캡션을 화면에서만 숨김 (스크린리더에는 표 이름으로 읽힘) */
+    .lg-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* 2026-12-24: 모바일·좁은 화면(≤820px)에서는 요약표를 가로 스크롤 대신 카드처럼 펼쳐 보여 주기
+     * (넓은 표(min-width 760px)가 페이지를 밀어내 iOS Safari에서 화면이 축소되고 오른쪽에 빈 여백이 생기는 문제의 근본 수정) */
+    @media (max-width: 820px) {
+      .lg-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+      .lg-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      .lg-table tbody { display: block; }
+      .lg-table tbody tr { display: block; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+      .lg-table tbody tr:last-child { border-bottom: none; }
+      .lg-table td { display: block; padding: 3px 0; border-top: none; }
+      .lg-table td.lg-td-num { display: inline-block; width: auto; margin-right: 8px; vertical-align: baseline; }
+      .lg-table td.lg-td-title { display: inline; padding: 0; }
+      .lg-table td.lg-td-title a { font-weight: 800; }
+      .lg-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-top: 4px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+        color: var(--text-muted);
+      }
+      .lg-table td.lg-td-when { white-space: normal; }
+      .lg-table-scroll-note { display: none; }
     }
   </style>
 </head>
@@ -401,7 +456,7 @@
         <p class="lg-table-scroll-note">↔ 표를 옆으로 밀면 나머지 칸을 볼 수 있습니다.</p>
         <div class="lg-table-wrap">
           <table class="lg-table">
-            <caption class="skip-link">2027 생활·정책 변화 14선 요약표</caption>
+            <caption class="lg-sr-only">2027 생활·정책 변화 14선 요약표</caption>
             <thead>
               <tr>
                 <th scope="col">번호</th>
@@ -415,100 +470,100 @@
               <tr>
                 <td class="lg-td-num">01</td>
                 <td class="lg-td-title"><a href="#item-1">은행 영업시간 단축</a></td>
-                <td>오전 9시 → 9시 30분 개점, 오후 4시 폐점 유지</td>
-                <td class="lg-td-when">2027.4</td>
-                <td><span class="lg-badge is-ok">협약 체결</span></td>
+                <td data-label="핵심 내용">오전 9시 → 9시 30분 개점, 오후 4시 폐점 유지</td>
+                <td class="lg-td-when" data-label="시행 시점">2027.4</td>
+                <td data-label="상태"><span class="lg-badge is-ok">협약 체결</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">02</td>
                 <td class="lg-td-title"><a href="#item-2">청년 문화패스 확대</a></td>
-                <td>19~34세 전체, 체육 추가, 수도권 10만·비수도권 15만 원</td>
-                <td class="lg-td-when">2027년</td>
-                <td><span class="lg-badge is-ok">예산 확정</span></td>
+                <td data-label="핵심 내용">19~34세 전체, 체육 추가, 수도권 10만·비수도권 15만 원</td>
+                <td class="lg-td-when" data-label="시행 시점">2027년</td>
+                <td data-label="상태"><span class="lg-badge is-ok">예산 확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">03</td>
                 <td class="lg-td-title"><a href="#item-3">고속도로 갓길 정차 무인 단속</a></td>
-                <td>카메라 영상으로 과태료, 상한 20만 원 이하</td>
-                <td class="lg-td-when">2027.4.14</td>
-                <td><span class="lg-badge is-ok">법 확정</span></td>
+                <td data-label="핵심 내용">카메라 영상으로 과태료, 상한 20만 원 이하</td>
+                <td class="lg-td-when" data-label="시행 시점">2027.4.14</td>
+                <td data-label="상태"><span class="lg-badge is-ok">법 확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">04</td>
                 <td class="lg-td-title"><a href="#item-4">휴게소 커피 가격 인하</a></td>
-                <td>전국 8곳 직계약 시범, 2,000원 이하 실속 커피</td>
-                <td class="lg-td-when">2027 설 연휴~</td>
-                <td><span class="lg-badge is-plan">시범 추진</span></td>
+                <td data-label="핵심 내용">전국 8곳 직계약 시범, 2,000원 이하 실속 커피</td>
+                <td class="lg-td-when" data-label="시행 시점">2027 설 연휴~</td>
+                <td data-label="상태"><span class="lg-badge is-plan">시범 추진</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">05</td>
                 <td class="lg-td-title"><a href="#item-5">HPV 백신 무료 접종 확대</a></td>
-                <td>12~26세 여성 전체, 9가 백신, 남성 12~13세</td>
-                <td class="lg-td-when">2027년</td>
-                <td><span class="lg-badge is-ok">예산 확정</span></td>
+                <td data-label="핵심 내용">12~26세 여성 전체, 9가 백신, 남성 12~13세</td>
+                <td class="lg-td-when" data-label="시행 시점">2027년</td>
+                <td data-label="상태"><span class="lg-badge is-ok">예산 확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">06</td>
                 <td class="lg-td-title"><a href="#item-6">요양병원 간병비 건강보험</a></td>
-                <td>전국 335곳 시범, 본인부담률 20~30%(확정 전)</td>
-                <td class="lg-td-when">2027 상반기</td>
-                <td><span class="lg-badge is-plan">시범계획 공개</span></td>
+                <td data-label="핵심 내용">전국 335곳 시범, 본인부담률 20~30%(확정 전)</td>
+                <td class="lg-td-when" data-label="시행 시점">2027 상반기</td>
+                <td data-label="상태"><span class="lg-badge is-plan">시범계획 공개</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">07</td>
                 <td class="lg-td-title"><a href="#item-7">가족 요청 수시 적성검사</a></td>
-                <td>경찰·배우자·직계존비속이 요청 가능</td>
-                <td class="lg-td-when">2027.10.14</td>
-                <td><span class="lg-badge is-ok">법 확정</span></td>
+                <td data-label="핵심 내용">경찰·배우자·직계존비속이 요청 가능</td>
+                <td class="lg-td-when" data-label="시행 시점">2027.10.14</td>
+                <td data-label="상태"><span class="lg-badge is-ok">법 확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">08</td>
                 <td class="lg-td-title"><a href="#item-8">공공심야약국 확대</a></td>
-                <td>240곳 → 265곳, 예산 약 64억 원</td>
-                <td class="lg-td-when">2027년</td>
-                <td><span class="lg-badge is-plan">정부 예산안</span></td>
+                <td data-label="핵심 내용">240곳 → 265곳, 예산 약 64억 원</td>
+                <td class="lg-td-when" data-label="시행 시점">2027년</td>
+                <td data-label="상태"><span class="lg-badge is-plan">정부 예산안</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">09</td>
                 <td class="lg-td-title"><a href="#item-9">2027년 최저임금</a></td>
-                <td>시급 10,700원(+3.7%), 월 2,236,300원</td>
-                <td class="lg-td-when">2027.1.1</td>
-                <td><span class="lg-badge is-ok">확정</span></td>
+                <td data-label="핵심 내용">시급 10,700원(+3.7%), 월 2,236,300원</td>
+                <td class="lg-td-when" data-label="시행 시점">2027.1.1</td>
+                <td data-label="상태"><span class="lg-badge is-ok">확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">10</td>
                 <td class="lg-td-title"><a href="#item-10">K-패스 모두의 카드 · 소득공제</a></td>
-                <td>대중교통 40% 우대 폐지, 모두의 카드 예산 8,720억 원</td>
-                <td class="lg-td-when">2027년 사용분~</td>
-                <td><span class="lg-badge is-ok">확정</span></td>
+                <td data-label="핵심 내용">대중교통 40% 우대 폐지, 모두의 카드 예산 8,720억 원</td>
+                <td class="lg-td-when" data-label="시행 시점">2027년 사용분~</td>
+                <td data-label="상태"><span class="lg-badge is-ok">확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">11</td>
                 <td class="lg-td-title"><a href="#item-11">2027년 노인일자리 130만 개</a></td>
-                <td>올해보다 14.8만 개 증가, 12월 24일(목) 모집 마감</td>
-                <td class="lg-td-when">2026.12.24 마감</td>
-                <td><span class="lg-badge is-urgent">모집 마감 임박</span></td>
+                <td data-label="핵심 내용">올해보다 14.8만 개 증가, 12월 24일(목) 모집 마감</td>
+                <td class="lg-td-when" data-label="시행 시점">2026.12.24 마감</td>
+                <td data-label="상태"><span class="lg-badge is-urgent">모집 마감 임박</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">12</td>
                 <td class="lg-td-title"><a href="#item-12">완전 무치악 임플란트 건보</a></td>
-                <td>만 65세 이상, 치아 없는 턱도 평생 2개</td>
-                <td class="lg-td-when">2027.1~</td>
-                <td><span class="lg-badge is-ok">확정</span></td>
+                <td data-label="핵심 내용">만 65세 이상, 치아 없는 턱도 평생 2개</td>
+                <td class="lg-td-when" data-label="시행 시점">2027.1~</td>
+                <td data-label="상태"><span class="lg-badge is-ok">확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">13</td>
                 <td class="lg-td-title"><a href="#item-13">복지급여 신청주의 개선 6법</a></td>
-                <td>신청 없이 조사·직권 확인으로 지급 길 확대</td>
-                <td class="lg-td-when">2027.1.21</td>
-                <td><span class="lg-badge is-ok">법 확정</span></td>
+                <td data-label="핵심 내용">신청 없이 조사·직권 확인으로 지급 길 확대</td>
+                <td class="lg-td-when" data-label="시행 시점">2027.1.21</td>
+                <td data-label="상태"><span class="lg-badge is-ok">법 확정</span></td>
               </tr>
               <tr>
                 <td class="lg-td-num">14</td>
                 <td class="lg-td-title"><a href="#item-14">가상자산 과세 유예 · 예금자보호</a></td>
-                <td>코인 과세 2029년으로 유예, 예금자보호 1억 원</td>
-                <td class="lg-td-when">확정 / 현행</td>
-                <td><span class="lg-badge is-ok">확정 · 시행 중</span></td>
+                <td data-label="핵심 내용">코인 과세 2029년으로 유예, 예금자보호 1억 원</td>
+                <td class="lg-td-when" data-label="시행 시점">확정 / 현행</td>
+                <td data-label="상태"><span class="lg-badge is-ok">확정 · 시행 중</span></td>
               </tr>
             </tbody>
           </table>

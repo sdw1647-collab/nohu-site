@@ -63,6 +63,10 @@ html[data-font-size="23"] {
 html {
   font-size: var(--base-font-size);
   scroll-behavior: smooth;
+  /* 보조 안전장치: 가로 넘침이 페이지 밖으로 새지 않게 (clip은 스크롤 용기를 만들지 않아 position: sticky 유지) */
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -73,7 +77,10 @@ body {
   color: var(--text);
   line-height: 1.75;
   letter-spacing: -0.01em;
+  /* 2026-12-24: iOS Safari는 overflow-x: hidden만 두면 넘침 내용에 맞춰 페이지 전체를 축소하므로 clip 사용 */
+  max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* 한글 단어 중간 끊김 방지(가상자/산 유예, 체크/기, 3가/지, 주의사/항 등) */
@@ -1903,6 +1910,9 @@ textarea.field-control {
  * 공식 표 (info.html / pension.html)
  * ------------------------------------------------------------ */
 .table-scroll {
+  /* position: relative → 안쪽 절대위치 요소가 스크롤 상자를 벗어나 페이지 폭을 넓히는 iOS Safari 문제 예방 */
+  position: relative;
+  max-width: 100%;
   overflow-x: auto;
   border-radius: 14px;
   border: 1px solid var(--border);
@@ -1943,6 +1953,65 @@ table.data-table tbody tr:nth-child(even) td {
 table.data-table tr:last-child td,
 table.data-table tr:last-child th {
   border-bottom: none;
+}
+
+/* 모바일(≤680px): 공식 표를 가로 스크롤 없이 화면 안에 들어오는 카드형으로 표시
+ * (좁은 화면에서 넓은 표가 페이지 전체를 밀어내 iOS Safari가 축소되는 문제 예방) */
+@media (max-width: 680px) {
+  table.data-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+  }
+  table.data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  table.data-table tbody {
+    display: block;
+  }
+  table.data-table tbody tr {
+    display: block;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.data-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  table.data-table tbody tr:nth-child(n) td {
+    display: block;
+    width: auto;
+    padding: 3px 0;
+    border-bottom: none;
+    background: transparent;
+  }
+  table.data-table tbody th {
+    display: block;
+    width: auto;
+    padding: 0 0 6px;
+    border-bottom: none;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  table.data-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
 }
 
 /* ------------------------------------------------------------
@@ -2225,12 +2294,19 @@ table.data-table tr:last-child th {
   display: flex;
   align-items: flex-start;
   gap: 18px;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 6px solid var(--green);
   border-radius: var(--radius);
   padding: 22px 24px;
   box-shadow: var(--shadow-sm);
+}
+
+/* 긴 안내 문장·전화번호가 큰 글씨(23px)에서도 카드 밖으로 넘치지 않도록 */
+.safety-step > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .safety-step-num {
@@ -2683,13 +2759,18 @@ table.data-table tr:last-child th {
   }
   .safety-hotline {
     display: grid;
-    grid-template-columns: minmax(4.8em, auto) 1fr;
+    grid-template-columns: minmax(4.8em, auto) minmax(0, 1fr);
     align-items: center;
     column-gap: 14px;
     text-align: left;
     padding: 12px 16px;
     border-bottom: none;
     border-left: 5px solid var(--gold);
+  }
+  .safety-hotline .who,
+  .safety-hotline .what {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .safety-hotline .num {
     grid-row: 1 / span 2;
