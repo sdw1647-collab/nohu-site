@@ -17,7 +17,50 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222-5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-corners" />
+  <style>
+    /* ============================================================
+     * 🧭 5070 생활 필수 코너 3종 (2026-12-23 신설 · index.html 전용)
+     * - 기존 hub-card·grid-3·btn 스타일을 그대로 이어 받아 한 사이트처럼 보이게 함
+     * ============================================================ */
+    .corners-section {
+      scroll-margin-top: 90px;
+    }
+    .corners-grid {
+      align-items: stretch;
+    }
+    .corner-card {
+      gap: 16px;
+    }
+    .corner-card .hub-icon {
+      font-size: 1.7rem;
+    }
+    .corner-card h3 {
+      font-size: 1.26rem;
+      font-weight: 900;
+      margin: 8px 0 8px;
+    }
+    .corner-card p {
+      color: var(--text);
+      line-height: 1.68;
+    }
+    .corner-card .corner-tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+    .corner-card .btn {
+      width: 100%;
+    }
+    @media (max-width: 680px) {
+      .corner-card .btn {
+        min-height: 54px;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -273,6 +316,50 @@
       </div>
     </section>
 
+    <!-- 🧭 5070 생활 필수 코너 3종 (2026-12-23 신설) -->
+    <section class="section corners-section" id="essential-corners" aria-labelledby="cornersTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">매달·매번 다시 찾는 생활 코너</span>
+            <h2 class="section-title" id="cornersTitle">🧭 5070 생활 필수 코너 3종</h2>
+            <p class="section-sub">이달에 꼭 챙길 일, 스마트폰 1분 따라하기, 초등학생도 아는 용어 사전 — 5070 세대의 생활을 돕기 위해 새로 만든 세 가지 코너입니다.</p>
+          </div>
+        </div>
+        <div class="grid-3 corners-grid">
+          <article class="hub-card corner-card is-gold">
+            <div>
+              <span class="hub-icon" aria-hidden="true">🗓️</span>
+              <span class="corner-tag">매달 재방문 1순위</span>
+              <h3>이달의 꼭 챙길 일</h3>
+              <p>1월부터 12월까지, 놓치면 손해 보는 달마다의 핵심 할 일 5가지를 체크리스트로 정리했어요. 체크하고 단톡방에 요약 복사까지.</p>
+            </div>
+            <a class="btn btn-gold" href="monthly-check.html">월간 체크리스트 열기 →</a>
+          </article>
+
+          <article class="hub-card corner-card">
+            <div>
+              <span class="hub-icon" aria-hidden="true">📱</span>
+              <span class="corner-tag">IT서포터즈 강사 시그니처</span>
+              <h3>스마트폰 1분 따라하기</h3>
+              <p>글씨 키우기·스미싱 차단·키오스크 주문·병원 예약·카톡 사진 정리·위급할 때 도움 요청까지. 갤럭시와 아이폰으로 나눠 큰 그림으로 따라 해요.</p>
+            </div>
+            <a class="btn btn-navy" href="smartphone-guide.html">스마트폰 가이드 보기 →</a>
+          </article>
+
+          <article class="hub-card corner-card is-green">
+            <div>
+              <span class="hub-icon" aria-hidden="true">📖</span>
+              <span class="corner-tag">어려운 말 한 번에</span>
+              <h3>초등학생도 아는 용어 한 줄 사전</h3>
+              <p>공시가격·임의계속가입·실손보험 4세대·당화혈색소처럼 헷갈리는 용어 30개를 초등학생 눈높이 한 줄 풀이와 쉬운 예시로 찾아보세요.</p>
+            </div>
+            <a class="btn btn-green" href="easy-terms.html">용어 사전 검색하기 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="featured-shorts">
       <div class="container">
         <div class="section-header">
@@ -336,6 +423,9 @@
             <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
             <li><a href="./2027-pension-guide.html">📊 2027년 변화 한눈에 보기</a></li>
             <li><a href="2027-life-guide.html">📋 2027 생활·정책 변화 14선</a></li>
+            <li><a href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 (월간 체크리스트)</a></li>
+            <li><a href="smartphone-guide.html">📱 스마트폰 1분 따라하기</a></li>
+            <li><a href="easy-terms.html">📖 초등학생도 아는 용어 한 줄 사전</a></li>
             <li><a href="health.html">건강 정보·체크리스트</a></li>
             <li><a href="shorts.html">쇼츠 전체 모아보기</a></li>
             <li><a href="blog.html">블로그 전체 글 보관함</a></li>
@@ -361,7 +451,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261223-4"></script>
-  <script src="assets/js/app.js?v=20261223-4"></script>
+  <script src="assets/js/data.js?v=20261223-corners"></script>
+  <script src="assets/js/app.js?v=20261223-corners"></script>
 </body>
 </html>

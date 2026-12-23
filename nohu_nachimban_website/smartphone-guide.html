@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📱 스마트폰 1분 따라하기 — 갤럭시·아이폰 쉬운 사용법 | 노후 나침반</title>
+  <meta name="description" content="5070 세대가 가장 많이 물어보는 스마트폰 사용법 6편을 큰 번호 단계와 큼직한 그림으로 안내합니다. 글씨·화면 키우기, 모르는 번호·스미싱 차단, 키오스크 주문, 병원 예약·건강보험 앱, 카카오톡 단톡방 알림 끄기·사진 정리, 위급할 때 도움 요청하기를 갤럭시와 아이폰으로 나눠 따라 해 보세요." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-corners" />
+  <style>
+    /* ============================================================
+     * 📱 스마트폰 1분 따라하기 (smartphone-guide.html 전용)
+     * - 기존 아이보리·네이비·골드 토큰 + 화이트보드풍 플랫 SVG 도해
+     * - 기기 선택(갤럭시/아이폰)과 분야 필터는 브라우저 안에서만 동작
+     * ============================================================ */
+    .sp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .sp-device-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+    }
+    .sp-device-btn {
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sp-device-btn:hover {
+      background: var(--navy-soft);
+    }
+    .sp-device-btn.is-active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(22, 42, 69, 0.24);
+    }
+    .sp-device-note {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .sp-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .sp-showing {
+      margin: -8px 0 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .sp-list {
+      display: grid;
+      gap: 22px;
+    }
+    .sp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--navy);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .sp-card[hidden] {
+      display: none;
+    }
+    .sp-card-top {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+      padding: 24px 26px 18px;
+    }
+    .sp-illus {
+      line-height: 0;
+    }
+    .sp-illus svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    .sp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sp-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 4px 10px rgba(22, 42, 69, 0.2);
+    }
+    .sp-title {
+      margin: 8px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.34rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+    }
+    .sp-summary {
+      margin: 0;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .sp-toggle {
+      min-height: 48px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sp-toggle:hover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+    .sp-body {
+      padding: 0 26px 24px;
+    }
+    .sp-body[hidden] {
+      display: none;
+    }
+    .sp-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .sp-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .sp-step-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #142033;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 3px 8px rgba(200, 138, 43, 0.28);
+    }
+    .sp-step-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .sp-step-title {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--navy);
+    }
+    .sp-step-desc {
+      margin: 3px 0 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .sp-tip {
+      margin: 14px 0 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border-left: 5px solid var(--green);
+      color: #173d2f;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+    .sp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .sp-empty {
+      padding: 30px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+    @media (max-width: 1020px) {
+      .sp-card-top {
+        grid-template-columns: 190px minmax(0, 1fr);
+      }
+      .sp-toggle {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+    @media (max-width: 680px) {
+      .sp-device-tabs {
+        width: 100%;
+      }
+      .sp-device-btn {
+        flex: 1 1 0;
+        padding: 0 10px;
+        font-size: 0.94rem;
+      }
+      .sp-card-top {
+        grid-template-columns: 1fr;
+        padding: 18px 16px 14px;
+        gap: 14px;
+      }
+      .sp-illus {
+        max-width: 340px;
+      }
+      .sp-title {
+        font-size: 1.18rem;
+      }
+      .sp-body {
+        padding: 0 16px 18px;
+      }
+      .sp-step {
+        gap: 12px;
+        padding: 14px 12px;
+      }
+      .sp-step-num {
+        width: 40px;
+        height: 40px;
+        font-size: 1.16rem;
+      }
+      .sp-actions .btn {
+        flex: 1 1 100%;
+      }
+      .sp-filters .filter-chip {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 · 선택값 자동 저장</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 크기</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 보기</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-emblem" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="54" height="54" />
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        메뉴 ☰
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link" href="pension.html">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="shorts.html">쇼츠</a>
+        <a class="nav-link" href="blog.html">블로그</a>
+        <a class="nav-link" href="oldpop.html">올드팝</a>
+        <a class="nav-link" href="safety.html">생활금융</a>
+        <a class="nav-link" href="contact.html">질문·제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill pill-gold">📱 5070 생활 필수 코너</span>
+        <h1>📱 스마트폰 1분 따라하기 — 갤럭시·아이폰 쉬운 사용법</h1>
+        <p>글씨 키우기부터 스미싱 차단, 키오스크 주문, 병원 예약, 카카오톡 사진 정리, 위급할 때 도움 요청까지 — 5070 세대가 가장 많이 물어보는 6가지를 큰 번호 순서대로 따라 하기 쉽게 정리했어요.</p>
+        <div class="hero-actions" style="margin-top: 18px;">
+          <a class="btn btn-gold" href="#guides">6가지 따라하기 보기 ↓</a>
+          <a class="btn btn-outline-light" href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 →</a>
+          <a class="btn btn-outline-light" href="easy-terms.html">📖 용어 한 줄 사전 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guides">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">내 폰에 맞춰 골라 보세요</span>
+            <h2 class="section-title">스마트폰 1분 따라하기</h2>
+            <p class="section-sub">갤럭시와 아이폰은 설정 이름이 조금씩 달라요. 위에서 <strong>내 폰</strong>을 고르고, 분야 버튼으로 찾고 싶은 가이드만 골라 볼 수 있어요.</p>
+          </div>
+        </div>
+
+        <div class="sp-toolbar">
+          <div class="sp-device-tabs" id="spDeviceTabs" role="group" aria-label="휴대폰 종류 선택">
+            <button type="button" class="sp-device-btn is-active" data-device="galaxy" aria-pressed="true">📱 안드로이드(갤럭시)</button>
+            <button type="button" class="sp-device-btn" data-device="iphone" aria-pressed="false">🍎 아이폰</button>
+          </div>
+          <p class="sp-device-note" id="spDeviceNote"></p>
+        </div>
+
+        <div class="sp-filters" id="spFilters" role="group" aria-label="분야 필터"></div>
+        <p class="sp-showing" id="spShowing" aria-live="polite"></p>
+
+        <div class="sp-list" id="spList"></div>
+        <noscript>
+          <p class="sp-empty">이 가이드를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p>
+        </noscript>
+
+        <div class="info-banner-navy">
+          <strong>안내:</strong> 휴대폰 기종·앱 버전에 따라 메뉴 이름과 위치가 조금씩 다를 수 있어요. 이 페이지는 기기 정보를 저장하거나 전송하지 않으며, 순서를 따라 하다가 화면이 다르면 가족·가까운 휴대폰 매장에 이 화면을 보여 주세요. 스미싱·사기 관련 상담은 <strong>118(한국인터넷진흥원)</strong>·<strong>1332(금융감독원)</strong>·<strong>1394</strong>로 확인할 수 있습니다.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="36" height="36" />노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 (월간 체크리스트)</a></li>
+            <li><a href="smartphone-guide.html">📱 스마트폰 1분 따라하기</a></li>
+            <li><a href="easy-terms.html">📖 초등학생도 아는 용어 한 줄 사전</a></li>
+            <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
+            <li><a href="2027-life-guide.html">📋 2027 생활·정책 변화 14선</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="safety.html">💰 생활금융·사기 예방</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+            <li><a href="https://sdw1647-collab.github.io/" target="_blank" rel="noopener noreferrer" data-meta="sixTabHub">6탭 모바일 요약집 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
+        <span data-meta="lastUpdatedDate">기준일: 2026-12-23</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=20261223-corners"></script>
+  <script src="assets/js/app.js?v=20261223-corners"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DEVICE_LABEL = { galaxy: '갤럭시 기준', iphone: '아이폰 기준' };
+      var currentDevice = 'galaxy';
+      var currentCat = 'all';
+      var openState = {};
+
+      var CATS = [
+        { id: 'all', label: '전체' },
+        { id: 'screen', label: '화면/설정' },
+        { id: 'safety', label: '안전/사기' },
+        { id: 'life', label: '생활/예약' },
+        { id: 'chat', label: '카톡/사진' }
+      ];
+
+      var GUIDES = [
+        {
+          id: 'guide-1',
+          num: '1',
+          cat: 'screen',
+          catLabel: '화면/설정',
+          title: '글씨·화면 큼직하게 키우기',
+          summary: '설정에서 글씨와 화면 배율을 키우면 작은 글씨 때문에 답답할 일이 줄어요.',
+          tipHeader: '이 홈페이지 위쪽의 <strong>글씨 크기</strong> 버튼도 함께 써 보세요.',
+          svg: '<svg viewBox="0 0 360 160" role="img" aria-label="작은 글씨 휴대폰에서 큰 글씨 휴대폰으로 키우는 그림" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif">' +
+            '<rect width="360" height="160" rx="18" fill="#fbf7ee"/>' +
+            '<rect x="26" y="20" width="82" height="110" rx="14" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="34" y="32" width="66" height="86" rx="8" fill="#eef3f9"/>' +
+            '<text x="67" y="84" text-anchor="middle" font-size="34" font-weight="900" fill="#162a45">가</text>' +
+            '<text x="67" y="108" text-anchor="middle" font-size="11" font-weight="800" fill="#4b5563">보통 글씨</text>' +
+            '<path d="M120 75 H156" stroke="#c88a2b" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M149 62 L164 75 L149 88" fill="none" stroke="#c88a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<rect x="180" y="8" width="152" height="124" rx="16" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="190" y="20" width="132" height="100" rx="8" fill="#fff7e6"/>' +
+            '<text x="256" y="80" text-anchor="middle" font-size="52" font-weight="900" fill="#162a45">가</text>' +
+            '<text x="256" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#a66e1b">더 크게!</text>' +
+            '<path d="M190 148 H300" stroke="#c88a2b" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="284" cy="148" r="6" fill="#c88a2b"/>' +
+            '<text x="316" y="152" text-anchor="middle" font-size="10" font-weight="800" fill="#a66e1b">조절</text>' +
+            '</svg>',
+          galaxy: {
+            steps: [
+              { t: '설정 앱 열기', d: '홈 화면이나 화면을 아래로 쓸어내린 앱 목록에서 톱니바퀴 모양 ‘설정’을 누릅니다.' },
+              { t: '디스플레이 누르기', d: '설정 목록을 아래로 내려 ‘디스플레이’를 누릅니다.' },
+              { t: '글꼴 크기·화면 배율 조절', d: '‘글꼴 크기’를 눌러 슬라이더를 오른쪽으로 옮기고, ‘화면 배율’도 ‘크게’로 바꿔 보세요.' },
+              { t: '편한 크기로 맞추기', d: '홈 화면으로 돌아가 글씨가 편한지 확인합니다. 너무 커서 불편하면 같은 곳에서 한 단계씩 되돌리면 돼요.' }
+            ],
+            tip: '홈 화면 빈 곳을 두 손가락으로 벌리듯이 해도 아이콘과 글자가 커져요. 눈이 침침하면 ‘설정 > 접근성 > 시인성 개선’도 켜 보세요.'
+          },
+          iphone: {
+            steps: [
+              { t: '설정 앱 열기', d: '홈 화면의 톱니바퀴 모양 ‘설정’ 아이콘을 누릅니다.' },
+              { t: '디스플레이 및 밝기 누르기', d: '설정 목록에서 ‘디스플레이 및 밝기’를 누릅니다.' },
+              { t: '텍스트 크기 키우기', d: '‘텍스트 크기’를 누르고 맨 아래 ‘더 큰 텍스트’를 켠 뒤 슬라이더를 오른쪽으로 옮깁니다.' },
+              { t: '화면 전체 크기 조절', d: '‘디스플레이 확대/축소’에서 ‘확대’를 고르면 화면 전체가 커집니다. 마음에 안 들면 ‘기본’으로 되돌리세요.' }
+            ],
+            tip: '‘접근성 > 디스플레이 및 텍스트 크기’에서 ‘굵게’를 켜면 글자가 더 또렷해져요. 앱마다 글씨 크기는 ‘제어 센터 > 텍스트 크기’에서도 조절할 수 있어요.'
+          }
+        },
+        {
+          id: 'guide-2',
+          num: '2',
+          cat: 'safety',
+          catLabel: '안전/사기',
+          title: '모르는 번호·스미싱 문자 차단 설정',
+          summary: '모르는 번호와 스미싱 문자를 미리 막아 두면, 실수로 링크를 누를 위험이 줄어요.',
+          tipHeader: '문자 링크를 누르지 않는 3원칙은 <a href="safety.html">생활금융·사기 예방</a>에서 함께 확인하세요.',
+          link: { href: 'safety.html', label: '생활금융·사기 예방 3원칙 →' },
+          svg: '<svg viewBox="0 0 360 160" role="img" aria-label="수상한 문자 링크를 차단하는 방패 그림" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif">' +
+            '<rect width="360" height="160" rx="18" fill="#fbf7ee"/>' +
+            '<rect x="24" y="14" width="92" height="132" rx="14" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="32" y="28" width="76" height="26" rx="8" fill="#fdf1f1" stroke="#9b2c2c" stroke-width="2"/>' +
+            '<text x="70" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#9b2c2c">택배 조회</text>' +
+            '<rect x="32" y="62" width="58" height="22" rx="8" fill="#eef3f9" stroke="#162a45" stroke-width="2"/>' +
+            '<text x="61" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#162a45">링크…</text>' +
+            '<circle cx="100" cy="44" r="10" fill="#9b2c2c"/>' +
+            '<path d="M96 40 L104 48 M104 40 L96 48" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<text x="70" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#4b5563">누르지 말고</text>' +
+            '<text x="70" y="131" text-anchor="middle" font-size="11" font-weight="800" fill="#4b5563">바로 삭제</text>' +
+            '<path d="M126 80 H156" stroke="#c88a2b" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M149 67 L164 80 L149 93" fill="none" stroke="#c88a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M258 20 L322 42 V86 C322 118 292 138 258 148 C224 138 194 118 194 86 V42 Z" fill="#e3f1ea" stroke="#1e6b52" stroke-width="3" stroke-linejoin="round"/>' +
+            '<path d="M234 84 L252 102 L284 66" fill="none" stroke="#1e6b52" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<text x="258" y="126" text-anchor="middle" font-size="13" font-weight="800" fill="#15503d">차단 성공</text>' +
+            '</svg>',
+          galaxy: {
+            steps: [
+              { t: '메시지 앱 열기', d: '문자 앱을 열고 오른쪽 위 ⋮(점 세 개)를 누릅니다.' },
+              { t: '스팸 차단 켜기', d: '‘설정’을 누른 뒤 ‘스팸 차단’을 찾아 켭니다. 메뉴 위치는 기기에 따라 조금 다를 수 있어요.' },
+              { t: '모르는 번호 차단', d: '의심되는 대화방을 열고 오른쪽 위 ⋮ > ‘차단’을 누르거나, 번호를 길게 눌러 ‘차단’을 고릅니다.' },
+              { t: '링크는 누르지 말고 삭제', d: '문자 속 인터넷 주소는 절대 누르지 말고 삭제하세요. 스미싱이 확실하면 118(한국인터넷진흥원)에 신고합니다.' }
+            ],
+            tip: '‘건강검진 결과’, ‘택배 조회’, ‘정부 지원금’ 링크가 온다면 100% 의심하세요. 가족에게도 “내 이름으로 온 링크를 누르지 말라”고 미리 알려 주세요.'
+          },
+          iphone: {
+            steps: [
+              { t: '메시지 앱 열기', d: '의심되는 문자가 온 대화방을 엽니다.' },
+              { t: '발신자 차단', d: '대화방 맨 위의 번호를 누르고 ‘차단’을 누릅니다.' },
+              { t: '모르는 발신자 분리', d: '‘설정 > 메시지 > 알 수 없는 발신자 필터링’을 켭니다.' },
+              { t: '링크는 누르지 말고 신고', d: '문자 속 인터넷 주소는 누르지 말고 삭제하세요. ‘스팸으로 신고’가 보이면 눌러 주고, 확실한 스미싱은 118에 신고합니다.' }
+            ],
+            tip: '모르는 번호로 온 ‘택배·검진·환급’ 링크는 누르지 말고 삭제하세요. 조금이라도 이상하면 가족에게 먼저 물어보는 것이 안전해요.'
+          }
+        },
+        {
+          id: 'guide-3',
+          num: '3',
+          cat: 'life',
+          catLabel: '생활/예약',
+          title: '키오스크(무인 주문기) 당황하지 않고 주문하기',
+          summary: '무인 주문기는 ‘주문하기 → 매장/포장 → 메뉴 → 결제’ 순서만 기억하면 어렵지 않아요.',
+          tipHeader: '',
+          svg: '<svg viewBox="0 0 360 160" role="img" aria-label="무인 주문기 화면과 카드 결제 그림" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif">' +
+            '<rect width="360" height="160" rx="18" fill="#fbf7ee"/>' +
+            '<text x="8" y="30" font-size="12" font-weight="800" fill="#a66e1b">① 누르기</text>' +
+            '<text x="8" y="52" font-size="12" font-weight="800" fill="#a66e1b">② 고르기</text>' +
+            '<text x="8" y="74" font-size="12" font-weight="800" fill="#a66e1b">③ 결제</text>' +
+            '<rect x="66" y="8" width="222" height="120" rx="14" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="78" y="20" width="198" height="66" rx="8" fill="#eef3f9"/>' +
+            '<rect x="88" y="30" width="52" height="46" rx="8" fill="#fff7e6" stroke="#c88a2b" stroke-width="2"/>' +
+            '<circle cx="114" cy="48" r="10" fill="#e9c27b"/><rect x="102" y="62" width="24" height="5" rx="2.5" fill="#a66e1b"/>' +
+            '<rect x="150" y="30" width="52" height="46" rx="8" fill="#e3f1ea" stroke="#1e6b52" stroke-width="2"/>' +
+            '<rect x="162" y="42" width="28" height="14" rx="5" fill="#1e6b52"/><rect x="162" y="60" width="28" height="5" rx="2.5" fill="#1e6b52"/>' +
+            '<rect x="212" y="30" width="52" height="46" rx="8" fill="#fff7e6" stroke="#c88a2b" stroke-width="2"/>' +
+            '<text x="238" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="#a66e1b">3,500</text>' +
+            '<rect x="80" y="96" width="60" height="24" rx="6" fill="#162a45"/><text x="110" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">매장</text>' +
+            '<rect x="146" y="96" width="60" height="24" rx="6" fill="#e6decd"/><text x="176" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#162a45">포장</text>' +
+            '<rect x="212" y="96" width="60" height="24" rx="6" fill="#c88a2b"/><text x="242" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#142033">결제</text>' +
+            '<rect x="296" y="92" width="54" height="34" rx="6" fill="#162a45"/>' +
+            '<rect x="303" y="101" width="14" height="10" rx="2" fill="#e9c27b"/>' +
+            '<text x="342" y="116" text-anchor="end" font-size="9" font-weight="800" fill="#ffffff">카드</text>' +
+            '<text x="176" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#4b5563">모르면 직원에게 물어봐도 괜찮아요</text>' +
+            '</svg>',
+          galaxy: {
+            steps: [
+              { t: '‘주문하기’부터 누르기', d: '화면 아래·옆에 있는 ‘주문하기(주문 시작)’ 버튼을 먼저 누릅니다.' },
+              { t: '매장·포장 고르기', d: '자리에서 먹으면 ‘매장(먹고 가기)’, 가져가면 ‘포장(테이크아웃)’을 누릅니다.' },
+              { t: '메뉴·옵션 고르기', d: '사진을 누르고 크기·얼음·맵기를 고른 뒤 ‘장바구니’ > ‘결제하기’를 누릅니다.' },
+              { t: '카드 결제·번호 챙기기', d: '카드를 꽂거나 화면에 대고, 영수증과 주문번호를 꼭 챙깁니다. 헷갈리면 직원에게 도움을 요청해도 괜찮아요.' }
+            ],
+            tip: '화면이 작아 안 보이면 ‘설정 > 접근성 > 돋보기(확대)’를 켜서 카메라로 비춰 보세요. 삼성월렛(삼성페이)을 쓰면 폰을 결제기에 대고 결제할 수 있어요.'
+          },
+          iphone: {
+            steps: [
+              { t: '‘주문하기’부터 누르기', d: '화면 아래·옆의 ‘주문하기(주문 시작)’ 버튼을 먼저 누릅니다.' },
+              { t: '매장·포장 고르기', d: '먹고 가면 ‘매장’, 가져가면 ‘포장(테이크아웃)’을 누릅니다.' },
+              { t: '메뉴·옵션 고르기', d: '메뉴 사진을 누르고 크기·얼음·맵기를 고른 뒤 ‘장바구니’ > ‘결제하기’를 누릅니다.' },
+              { t: '카드 결제·번호 챙기기', d: '카드를 꽂거나 화면에 대고, 영수증과 주문번호를 꼭 챙깁니다. 모르겠으면 직원에게 물어봐도 돼요.' }
+            ],
+            tip: '화면이 안 보이면 ‘설정 > 접근성 > 돋보기’를 켜고, 측면 버튼을 세 번 눌러 카메라 확대를 불러올 수 있어요.'
+          }
+        },
+        {
+          id: 'guide-4',
+          num: '4',
+          cat: 'life',
+          catLabel: '생활/예약',
+          title: '병원 예약·건강보험 모바일 앱 활용 핵심 팁',
+          summary: '공단 공식 앱으로 검진 대상과 가까운 병원을 찾고, 전화·앱으로 예약해요.',
+          tipHeader: '',
+          link: { href: 'health.html', label: '건강 정보·30초 자가체크 →' },
+          svg: '<svg viewBox="0 0 360 160" role="img" aria-label="달력과 병원 예약 알림 그림" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif">' +
+            '<rect width="360" height="160" rx="18" fill="#fbf7ee"/>' +
+            '<rect x="22" y="24" width="132" height="112" rx="12" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<path d="M22 38 Q22 24 36 24 H140 Q154 24 154 38 V54 H22 Z" fill="#162a45"/>' +
+            '<text x="88" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">병원 예약</text>' +
+            '<g fill="#d3c7b0"><circle cx="46" cy="74" r="4"/><circle cx="76" cy="74" r="4"/><circle cx="106" cy="74" r="4"/><circle cx="46" cy="98" r="4"/><circle cx="76" cy="98" r="4"/><circle cx="106" cy="98" r="4"/><circle cx="46" cy="122" r="4"/><circle cx="76" cy="122" r="4"/></g>' +
+            '<circle cx="130" cy="114" r="14" fill="#1e6b52"/>' +
+            '<path d="M123 114 L128 119 L137 109" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="M164 80 H192" stroke="#c88a2b" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M185 67 L200 80 L185 93" fill="none" stroke="#c88a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<rect x="204" y="14" width="86" height="132" rx="14" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="214" y="28" width="66" height="104" rx="8" fill="#e3f1ea"/>' +
+            '<rect x="241" y="46" width="12" height="40" rx="3" fill="#1e6b52"/>' +
+            '<rect x="227" y="60" width="40" height="12" rx="3" fill="#1e6b52"/>' +
+            '<text x="247" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#15503d">예약 완료</text>' +
+            '<rect x="298" y="48" width="56" height="34" rx="12" fill="#fff7e6" stroke="#c88a2b" stroke-width="2"/>' +
+            '<text x="326" y="69" text-anchor="middle" font-size="11" font-weight="800" fill="#a66e1b">알림 확인</text>' +
+            '<path d="M306 82 L300 94 L320 82 Z" fill="#fff7e6" stroke="#c88a2b" stroke-width="2" stroke-linejoin="round"/>' +
+            '</svg>',
+          galaxy: {
+            steps: [
+              { t: '공단 앱 설치', d: '플레이 스토어에서 ‘The건강보험’을 검색해 국민건강보험공단 공식 앱을 설치합니다.' },
+              { t: '본인 확인 로그인', d: '간편인증(카카오·PASS 등)이나 공동인증서로 로그인합니다.' },
+              { t: '검진 대상·병원 찾기', d: '‘건강검진’에서 올해 대상 여부와 가까운 검진 기관을 확인합니다.' },
+              { t: '예약하고 알림 받기', d: '병원 전화나 예약(네이버·카카오톡 채널 등)으로 날짜를 잡고, 전날 알림 문자를 확인합니다.' }
+            ],
+            tip: '‘정부24’에서도 검진 대상과 예방접종 기록을 볼 수 있어요. 병원마다 예약 방법이 다르니 먼저 전화로 물어보면 안전해요.'
+          },
+          iphone: {
+            steps: [
+              { t: '공단 앱 설치', d: 'App Store에서 ‘The건강보험’을 검색해 국민건강보험공단 공식 앱을 받습니다.' },
+              { t: '본인 확인 로그인', d: '간편인증이나 공동인증서로 로그인합니다.' },
+              { t: '검진 대상·병원 찾기', d: '‘건강검진 > 검진 대상 조회’와 ‘병원 찾기’로 가까운 기관을 확인합니다.' },
+              { t: '예약하고 알림 받기', d: '병원 전화·카카오톡 채널·네이버 예약으로 날짜를 정하고, 예약 확인 문자를 받아 둡니다.' }
+            ],
+            tip: '아이폰 ‘건강’ 앱에 진료 기록과 복약 정보를 모아 둘 수 있어요. 병원 예약은 카카오톡 채널 알림톡으로 확인하면 편해요.'
+          }
+        },
+        {
+          id: 'guide-5',
+          num: '5',
+          cat: 'chat',
+          catLabel: '카톡/사진',
+          title: '카카오톡 단톡방 알림 끄기 & 사진 한 번에 저장·정리',
+          summary: '시끄러운 단톡방 알림을 잠시 끄고, 사진을 한 번에 저장해 앨범으로 정리해요.',
+          tipHeader: '',
+          svg: '<svg viewBox="0 0 360 160" role="img" aria-label="카카오톡 알림 끄기와 사진 앨범 정리 그림" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif">' +
+            '<rect width="360" height="160" rx="18" fill="#fbf7ee"/>' +
+            '<rect x="18" y="14" width="134" height="38" rx="14" fill="#c88a2b"/>' +
+            '<text x="85" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#142033">단톡방 알림</text>' +
+            '<rect x="40" y="58" width="112" height="36" rx="14" fill="#ffffff" stroke="#162a45" stroke-width="2"/>' +
+            '<text x="96" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#162a45">알림 끄기</text>' +
+            '<path d="M68 128 C68 114 76 108 76 98 C76 89 84 84 94 84 C104 84 112 89 112 98 C112 108 120 114 120 128 Z" fill="#ffffff" stroke="#162a45" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<path d="M88 134 H100" stroke="#162a45" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M62 86 L126 136" stroke="#9b2c2c" stroke-width="4" stroke-linecap="round"/>' +
+            '<rect x="188" y="14" width="94" height="70" rx="10" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="198" y="24" width="74" height="50" rx="6" fill="#e3f1ea"/>' +
+            '<circle cx="216" cy="40" r="7" fill="#e9c27b"/>' +
+            '<path d="M202 72 L222 52 L236 64 L248 54 L268 72 Z" fill="#1e6b52"/>' +
+            '<rect x="204" y="92" width="96" height="50" rx="10" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="214" y="102" width="76" height="30" rx="6" fill="#fff7e6"/>' +
+            '<text x="252" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#a66e1b">앨범 정리</text>' +
+            '<circle cx="318" cy="62" r="14" fill="#1e6b52"/>' +
+            '<path d="M311 62 L317 68 L326 57" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>',
+          galaxy: {
+            steps: [
+              { t: '단톡방 열기', d: '알림을 잠시 끌 단톡방을 엽니다.' },
+              { t: '메뉴에서 알림 끄기', d: '오른쪽 위 ☰(메뉴) > ‘알림 끄기’에서 1시간·8시간·1일·항상 중 하나를 고릅니다.' },
+              { t: '사진 저장', d: '대화방의 사진을 눌러 왼쪽 아래 ↓(저장) 버튼을 누르면 갤러리에 저장됩니다.' },
+              { t: '앨범으로 정리', d: '갤러리 앱에서 앨범(+)을 만들어 ‘가족·올드팝’처럼 이름을 붙이고, 필요 없는 사진은 선택해 삭제합니다.' }
+            ],
+            tip: '사진을 길게 눌러 ‘저장’하거나, 여러 장은 ‘사진 여러 장 선택’으로 골라 한 번에 저장할 수 있어요. 삭제한 사진은 휴지통에서 30일 뒤 완전히 지워져요.'
+          },
+          iphone: {
+            steps: [
+              { t: '단톡방 열기', d: '알림을 끌 단톡방을 엽니다.' },
+              { t: '메뉴에서 알림 끄기', d: '오른쪽 위 ☰(메뉴) > ‘알림 끄기’에서 기간을 고릅니다.' },
+              { t: '사진 저장', d: '사진을 누르고 왼쪽 아래 ↓(저장) 버튼을 누르면 사진 앱에 저장됩니다.' },
+              { t: '앨범으로 정리', d: '사진 앱에서 앨범(+)을 만들어 옮기고, 필요 없는 사진은 ‘최근 삭제된 항목’에서 비웁니다.' }
+            ],
+            tip: '단톡방 이름을 길게 눌러 ‘알림 끄기’를 해도 돼요. 사진 저장이 안 되면 ‘설정 > 카카오톡 > 사진’에서 사진 접근 권한을 ‘모든 사진’으로 바꿔 주세요.'
+          }
+        },
+        {
+          id: 'guide-6',
+          num: '6',
+          cat: 'safety',
+          catLabel: '안전/사기',
+          title: '위급할 때 폰으로 빠르게 도움 요청하기',
+          summary: '잠금 화면에서도 119·112에 전화할 수 있고, 응급 정보와 돋보기를 미리 켜 둘 수 있어요.',
+          tipHeader: '긴급 연락처와 대처 순서는 <a href="safety.html#rules">생활금융·사기 예방 1분 긴급 대응</a>에서도 볼 수 있어요.',
+          link: { href: 'safety.html#rules', label: '1분 긴급 대응 순서 →' },
+          svg: '<svg viewBox="0 0 360 160" role="img" aria-label="휴대폰으로 119 긴급전화를 거는 그림" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif">' +
+            '<rect width="360" height="160" rx="18" fill="#fbf7ee"/>' +
+            '<path d="M96 50 C76 70 76 90 96 110" fill="none" stroke="#c88a2b" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M80 36 C52 68 52 92 80 124" fill="none" stroke="#c88a2b" stroke-width="3" stroke-linecap="round" opacity="0.7"/>' +
+            '<path d="M264 50 C284 70 284 90 264 110" fill="none" stroke="#c88a2b" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M280 36 C308 68 308 92 280 124" fill="none" stroke="#c88a2b" stroke-width="3" stroke-linecap="round" opacity="0.7"/>' +
+            '<rect x="110" y="8" width="140" height="144" rx="18" fill="#ffffff" stroke="#162a45" stroke-width="2.5"/>' +
+            '<rect x="122" y="24" width="116" height="112" rx="10" fill="#eef3f9"/>' +
+            '<circle cx="180" cy="64" r="30" fill="#9b2c2c"/>' +
+            '<text x="180" y="73" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">119</text>' +
+            '<text x="180" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#162a45">긴급전화</text>' +
+            '<text x="180" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#4b5563">잠금 화면에서도 OK</text>' +
+            '</svg>',
+          galaxy: {
+            steps: [
+              { t: '긴급전화 걸기', d: '잠금 화면의 ‘긴급전화’를 누르고 119를 누른 뒤 통화 버튼을 누릅니다.' },
+              { t: '비상 연락처 저장', d: '‘설정 > 안전 및 긴급 상황 > 비상 연락처’에 가족 번호를 저장해 둡니다.' },
+              { t: '응급 정보 적기', d: '같은 메뉴의 ‘응급 정보’에 혈액형·복용약·알레르기를 적어 둡니다.' },
+              { t: '밝기·돋보기 미리 켜기', d: '‘설정 > 디스플레이’에서 밝기를 조절하고, ‘접근성 > 돋보기’를 켜서 확대 기능을 미리 익혀 둡니다.' }
+            ],
+            tip: '119·112는 잠금 상태에서도 걸 수 있어요. 넘어지거나 다쳤을 때는 혼자 일어나지 말고 119부터 부르세요.'
+          },
+          iphone: {
+            steps: [
+              { t: '긴급 전화 걸기', d: '잠금 화면의 ‘긴급 전화’를 누르고 119를 누른 뒤 초록색 통화 버튼을 누릅니다.' },
+              { t: '응급 의료 정보 적기', d: '‘건강 앱 > 프로필 > 응급 구조대원 의료 정보’에 혈액형·복용약·알레르기·비상 연락처를 적어 둡니다.' },
+              { t: '비상 연락처 지정', d: '‘연락처’에서 가족을 즐겨찾기에 추가하고 ‘긴급 연락처’로 지정합니다.' },
+              { t: '밝기·돋보기 미리 켜기', d: '밝기는 ‘제어 센터’의 밝기 막대에서, 돋보기는 ‘설정 > 접근성 > 돋보기’에서 켜고 측면 버튼 세 번으로 불러옵니다.' }
+            ],
+            tip: '119·112는 잠금 상태에서도 걸 수 있어요. 넘어지거나 다쳤을 때는 혼자 일어나지 말고 119부터 부르세요.'
+          }
+        }
+      ];
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(message) {
+        var toast = document.getElementById('nohuToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'nohuToast';
+          toast.className = 'toast';
+          toast.setAttribute('role', 'status');
+          toast.setAttribute('aria-live', 'polite');
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      function fallbackCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function renderFilters() {
+        var wrap = document.getElementById('spFilters');
+        wrap.innerHTML = CATS.map(function (c) {
+          var active = c.id === currentCat;
+          return '<button type="button" class="filter-chip' + (active ? ' is-active' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+        }).join('');
+      }
+
+      function renderGuides() {
+        var list = document.getElementById('spList');
+        list.innerHTML = GUIDES.map(function (g) {
+          var deviceData = g[currentDevice];
+          var isOpen = openState[g.id] !== false;
+          var stepsHtml = deviceData.steps.map(function (st, i) {
+            return '<li class="sp-step">' +
+              '<span class="sp-step-num" aria-hidden="true">' + (i + 1) + '</span>' +
+              '<span class="sp-step-body">' +
+                '<span class="sp-step-title">' + esc(st.t) + '</span>' +
+                '<span class="sp-step-desc">' + esc(st.d) + '</span>' +
+              '</span>' +
+            '</li>';
+          }).join('');
+          var linkHtml = g.link
+            ? '<a class="btn btn-outline-navy" href="' + esc(g.link.href) + '">' + esc(g.link.label) + '</a>'
+            : '';
+          return '<article class="sp-card" id="' + esc(g.id) + '" data-cat="' + esc(g.cat) + '">' +
+            '<div class="sp-card-top">' +
+              '<div class="sp-illus" aria-hidden="true">' + g.svg + '</div>' +
+              '<div class="sp-head">' +
+                '<div class="sp-badges">' +
+                  '<span class="sp-num" aria-hidden="true">' + esc(g.num) + '</span>' +
+                  '<span class="pill pill-green">' + esc(g.catLabel) + '</span>' +
+                  '<span class="pill pill-navy sp-device-pill">' + esc(DEVICE_LABEL[currentDevice]) + '</span>' +
+                '</div>' +
+                '<h3 class="sp-title">' + esc(g.num) + '. ' + esc(g.title) + '</h3>' +
+                '<p class="sp-summary">' + esc(g.summary) + '</p>' +
+              '</div>' +
+              '<button type="button" class="sp-toggle" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="' + esc(g.id) + '-body" data-toggle="' + esc(g.id) + '">' + (isOpen ? '접기 ▲' : '펼치기 ▼') + '</button>' +
+            '</div>' +
+            '<div class="sp-body" id="' + esc(g.id) + '-body"' + (isOpen ? '' : ' hidden') + '>' +
+              '<ol class="sp-steps">' + stepsHtml + '</ol>' +
+              '<p class="sp-tip">💡 ' + esc(deviceData.tip) + (g.tipHeader ? '<br />' + g.tipHeader : '') + '</p>' +
+              '<div class="sp-actions">' +
+                '<button type="button" class="btn btn-gold" data-copy-guide="' + esc(g.id) + '">📋 친구에게 설명 복사</button>' +
+                linkHtml +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+        applyFilter();
+      }
+
+      function applyFilter() {
+        var cards = document.querySelectorAll('.sp-card');
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = currentCat === 'all' || card.getAttribute('data-cat') === currentCat;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        document.getElementById('spShowing').textContent = '6가지 가이드 중 ' + shown + '가지를 보여주고 있어요 · ' + DEVICE_LABEL[currentDevice];
+      }
+
+      function buildGuideText(guide) {
+        var d = guide[currentDevice];
+        var lines = [];
+        lines.push('📱 ' + guide.num + '. ' + guide.title + ' (' + DEVICE_LABEL[currentDevice] + ')');
+        lines.push('');
+        d.steps.forEach(function (st, i) {
+          lines.push((i + 1) + ') ' + st.t + ' — ' + st.d);
+        });
+        lines.push('');
+        lines.push('💡 ' + d.tip);
+        lines.push('');
+        lines.push('▶ 스마트폰 1분 따라하기: ' + window.location.href.split('#')[0] + '#' + guide.id);
+        return lines.join('\n');
+      }
+
+      function setDevice(device) {
+        if (!DEVICE_LABEL[device]) return;
+        currentDevice = device;
+        document.querySelectorAll('.sp-device-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-device') === device;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        document.getElementById('spDeviceNote').textContent = device === 'galaxy'
+          ? '지금은 갤럭시(안드로이드) 기준으로 보여드려요.'
+          : '지금은 아이폰 기준으로 보여드려요.';
+        renderGuides();
+      }
+
+      function setCategory(cat) {
+        currentCat = cat;
+        document.querySelectorAll('#spFilters .filter-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-cat') === cat;
+          chip.classList.toggle('is-active', active);
+          chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyFilter();
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderFilters();
+        renderGuides();
+        document.getElementById('spDeviceNote').textContent = '지금은 갤럭시(안드로이드) 기준으로 보여드려요.';
+
+        document.getElementById('spDeviceTabs').addEventListener('click', function (ev) {
+          var btn = ev.target.closest('.sp-device-btn');
+          if (!btn) return;
+          setDevice(btn.getAttribute('data-device'));
+        });
+
+        document.getElementById('spFilters').addEventListener('click', function (ev) {
+          var chip = ev.target.closest('.filter-chip');
+          if (!chip) return;
+          setCategory(chip.getAttribute('data-cat'));
+        });
+
+        document.getElementById('spList').addEventListener('click', function (ev) {
+          var toggleBtn = ev.target.closest('.sp-toggle');
+          if (toggleBtn) {
+            var id = toggleBtn.getAttribute('data-toggle');
+            var body = document.getElementById(id + '-body');
+            var willOpen = body.hasAttribute('hidden');
+            if (willOpen) body.removeAttribute('hidden');
+            else body.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            toggleBtn.textContent = willOpen ? '접기 ▲' : '펼치기 ▼';
+            openState[id] = willOpen;
+            return;
+          }
+          var copyBtn = ev.target.closest('[data-copy-guide]');
+          if (copyBtn) {
+            var gid = copyBtn.getAttribute('data-copy-guide');
+            var guide = GUIDES.filter(function (g) { return g.id === gid; })[0];
+            if (!guide) return;
+            copyText(buildGuideText(guide)).then(function (ok) {
+              if (ok) showToast('설명을 복사했어요. 가족·친구에게 붙여넣어 보내 보세요!');
+              else showToast('복사가 잘 안 됐어요. 화면의 내용을 길게 눌러 복사해 주세요.');
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

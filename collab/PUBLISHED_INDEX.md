@@ -3,7 +3,7 @@
 - **기준일**: 2026-12-23 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
 - **셀프 체크**: 데이터 `lastUpdated`: 2026-12-23
-- **한 줄 요약**: 쇼츠 **27편** · 네이버 블로그 **51편** · 아침 올드팝 **13곡** · 주요 가이드 페이지 **9개**
+- **한 줄 요약**: 쇼츠 **27편** · 네이버 블로그 **51편** · 아침 올드팝 **13곡** · 주요 가이드 페이지 **12개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
@@ -138,7 +138,7 @@
 
 ---
 
-## 4. 주요 가이드 페이지 (9개)
+## 4. 주요 가이드 페이지 (12개)
 
 - 기준 주소: https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/
 
@@ -153,6 +153,9 @@
 | `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 13곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
 | `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 27편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 51편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
+| `monthly-check.html` | 🗓️ 이달의 꼭 챙길 일 (월간 체크리스트) | 2026년 12월 기본 선택, 1~12월 월별 핵심 할 일 5가지(체크박스·확인 시기·관련 링크), 진행률(`N / 5 완료`), 단톡방 공유용 요약 복사, 체크는 localStorage(이 기기에서만) 저장 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/monthly-check.html |
+| `smartphone-guide.html` | 📱 스마트폰 1분 따라하기 | 갤럭시·아이폰 기기별 6편(글씨 키우기·스미싱 차단·키오스크·병원 예약·카톡 사진 정리·위급 도움 요청), 분야 필터(화면/설정·안전/사기·생활/예약·카톡/사진), 큰 번호 단계·화이트보드풍 SVG 도해, 접기/펼치기·설명 복사 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/smartphone-guide.html |
+| `easy-terms.html` | 📖 초등학생도 아는 용어 한 줄 사전 | 연금·건보료·세금·부동산·보험·금융/사기·건강 용어 30개, 실시간 검색·분야 필터, 초등학생 눈높이 한 줄 풀이·쉬운 예시·관련 링크 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-terms.html |
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 

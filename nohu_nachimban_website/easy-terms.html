@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📖 초등학생도 아는 용어 한 줄 사전 — 5070 필수 용어 30개 | 노후 나침반</title>
+  <meta name="description" content="공시가격, 국민연금·건강보험 임의계속가입, 분할연금, 피부양자, 종합부동산세, 실손보험 4세대, 의료자문, 독립손해사정사, 스미싱, 당화혈색소, 골밀도 등 5070 세대가 헷갈리기 쉬운 연금·건보료·세금·부동산·보험·금융/사기·건강 용어 30개를 초등학생 눈높이 한 줄 풀이와 쉬운 예시로 검색하는 사전입니다." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-corners" />
+  <style>
+    /* ============================================================
+     * 📖 초등학생도 아는 용어 한 줄 사전 (easy-terms.html 전용)
+     * - 기존 아이보리·네이비·골드 토큰 그대로 사용
+     * - 검색·분야 필터는 브라우저 안에서만 동작하며 입력값을 저장·전송하지 않음
+     * ============================================================ */
+    .tm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .tm-search {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .tm-search input {
+      width: 100%;
+      min-height: 56px;
+      padding: 0 18px;
+      font-size: 1.06rem;
+    }
+    .tm-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tm-popular {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .tm-pop-label {
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .tm-pop-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tm-pop-btn:hover {
+      border-color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+    .tm-showing {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .tm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tm-card {
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 110px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 22px 24px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tm-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .tm-card[data-cat="nhis"],
+    .tm-card[data-cat="health"] {
+      border-top-color: var(--green);
+    }
+    .tm-card[data-cat="tax"] {
+      border-top-color: var(--gold);
+    }
+    .tm-card[data-cat="fraud"] {
+      border-top-color: var(--danger);
+    }
+    .tm-card[hidden] {
+      display: none;
+    }
+    .tm-card.is-highlight {
+      box-shadow: 0 0 0 4px rgba(200, 138, 43, 0.45), var(--shadow);
+    }
+    .tm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .tm-pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .tm-num {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--border-strong);
+    }
+    .tm-name {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 1.26rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+    }
+    .tm-plain {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    .tm-example {
+      margin: 0 0 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #3a3428;
+    }
+    .tm-example-label {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #142033;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .tm-diff {
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      background: var(--green-soft);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #173d2f;
+    }
+    .tm-foot {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .tm-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 800;
+      font-size: 0.93rem;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--gold);
+      text-decoration-thickness: 2px;
+    }
+    .tm-link:hover {
+      color: var(--gold-dark);
+    }
+    .tm-empty {
+      padding: 34px 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+    .tm-disclaimer {
+      margin-top: 22px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .tm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      .tm-card {
+        padding: 18px 16px 16px;
+      }
+      .tm-name {
+        font-size: 1.15rem;
+      }
+      .tm-search {
+        max-width: none;
+      }
+      .tm-filters .filter-chip {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 · 선택값 자동 저장</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 크기</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 보기</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-emblem" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="54" height="54" />
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        메뉴 ☰
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link" href="pension.html">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="shorts.html">쇼츠</a>
+        <a class="nav-link" href="blog.html">블로그</a>
+        <a class="nav-link" href="oldpop.html">올드팝</a>
+        <a class="nav-link" href="safety.html">생활금융</a>
+        <a class="nav-link" href="contact.html">질문·제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill pill-gold">📖 5070 생활 필수 코너</span>
+        <h1>📖 초등학생도 아는 용어 한 줄 사전</h1>
+        <p>공시가격, 임의계속가입, 실손보험 4세대, 당화혈색소처럼 들을 때마다 헷갈리는 말 30개를 초등학생 눈높이로 딱 두 줄에 풀어 드려요. 궁금한 말을 검색창에 쳐 보세요.</p>
+        <div class="hero-actions" style="margin-top: 18px;">
+          <a class="btn btn-gold" href="#terms">용어 30개 찾아보기 ↓</a>
+          <a class="btn btn-outline-light" href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 →</a>
+          <a class="btn btn-outline-light" href="smartphone-guide.html">📱 스마트폰 1분 따라하기 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="terms">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">어려운 말, 쉬운 말로 한 번에</span>
+            <h2 class="section-title">용어 한 줄 사전</h2>
+            <p class="section-sub">검색창에 알고 싶은 말을 치거나 분야 버튼을 누르면 관련 용어만 바로 모아 보여 드려요.</p>
+          </div>
+        </div>
+
+        <div class="tm-toolbar">
+          <div class="tm-search search-box">
+            <label for="termSearchInput" class="skip-link">용어 검색</label>
+            <input id="termSearchInput" type="search" class="field-control" placeholder="용어 검색 (예: 임의계속가입, 공시가격, 혈압)" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="tm-filters" id="termFilters" role="group" aria-label="분야 필터"></div>
+
+        <div class="tm-popular" id="termPopular" aria-label="많이 찾는 용어">
+          <span class="tm-pop-label">많이 찾는 말:</span>
+        </div>
+
+        <p class="tm-showing" id="termShowing" aria-live="polite"></p>
+
+        <div class="tm-grid" id="termGrid"></div>
+        <noscript>
+          <p class="tm-empty">이 용어 사전을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</p>
+        </noscript>
+
+        <div class="info-banner-navy tm-disclaimer">
+          <strong>안내:</strong> 이 사전은 기초 이해를 돕기 위한 쉬운 요약이며, 법률·세무·의학적 판단을 대신하지 않아요. 개인별 적용과 진단·치료는 국민연금공단(1355)·국민건강보험공단(1577-1000)·국세청(126)·금융감독원(1332) 등 공식 기관과 전문가에게 확인해 주세요. 제도와 숫자는 해마다 바뀔 수 있어요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="36" height="36" />노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 (월간 체크리스트)</a></li>
+            <li><a href="smartphone-guide.html">📱 스마트폰 1분 따라하기</a></li>
+            <li><a href="easy-terms.html">📖 초등학생도 아는 용어 한 줄 사전</a></li>
+            <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
+            <li><a href="2027-life-guide.html">📋 2027 생활·정책 변화 14선</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="safety.html">💰 생활금융·사기 예방</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+            <li><a href="https://sdw1647-collab.github.io/" target="_blank" rel="noopener noreferrer" data-meta="sixTabHub">6탭 모바일 요약집 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
+        <span data-meta="lastUpdatedDate">기준일: 2026-12-23</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=20261223-corners"></script>
+  <script src="assets/js/app.js?v=20261223-corners"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var CATS = [
+        { id: 'all', label: '전체', pill: 'pill-navy' },
+        { id: 'pension', label: '연금', pill: 'pill-navy' },
+        { id: 'nhis', label: '건보료', pill: 'pill-green' },
+        { id: 'tax', label: '세금', pill: 'pill-gold' },
+        { id: 'realty', label: '부동산', pill: 'pill-navy' },
+        { id: 'insurance', label: '보험', pill: 'pill-green' },
+        { id: 'fraud', label: '금융/사기', pill: 'tm-pill-danger' },
+        { id: 'health', label: '건강', pill: 'pill-green' }
+      ];
+
+      var TERMS = [
+        {
+          id: 'term-nps-voluntary',
+          name: '국민연금 임의계속가입',
+          cat: 'pension',
+          plain: '나이가 차서 국민연금에 원래 더는 못 넣게 된 뒤에도, 본인이 원하면 65세 전까지 계속 보험료를 내고 연금을 키우는 제도예요.',
+          example: '60세에 의무가입이 끝났어도 더 내고 싶다면 신청해서 65세까지 계속 낼 수 있어요.',
+          diff: '국민연금 임의계속가입은 ‘연금을 더 모으는’ 제도, 건강보험 임의계속가입은 ‘건강보험료 부담을 줄이는’ 제도예요. 이름만 비슷하고 대상과 목적이 달라요.',
+          keywords: ['국민연금', '계속가입', '65세', '보험료'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-nhis-voluntary',
+          name: '건강보험 임의계속가입',
+          cat: 'nhis',
+          plain: '직장을 그만둬 지역가입자로 바뀌면 건강보험료가 갑자기 오를 수 있어요. 이때 신청하면 전에 내던 직장 보험료 수준으로 최대 36개월까지 계속 낼 수 있는 제도예요.',
+          example: '퇴직 후 건보료 고지서가 확 오르면, 지역가입자가 된 날부터 2개월 안에 공단에 ‘임의계속가입’을 신청해 보세요.',
+          diff: '국민연금 임의계속가입은 ‘연금을 더 모으는’ 제도, 건강보험 임의계속가입은 ‘건강보험료 부담을 줄이는’ 제도예요. 이름만 비슷하고 대상과 목적이 달라요.',
+          keywords: ['건강보험', '퇴직', '지역가입자', '36개월', '보험료'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-split-pension',
+          name: '분할연금',
+          cat: 'pension',
+          plain: '부부가 함께 산 기간(5년 이상)에 쌓은 국민연금을, 이혼한 뒤 두 사람이 모두 나이가 되면 반씩 나눠 받는 제도예요.',
+          example: '결혼 20년 뒤 이혼했고 전 배우자가 국민연금을 받는다면, 내가 60세가 된 뒤 ‘분할연금’을 신청해 그 연금의 일부를 받을 수 있어요.',
+          keywords: ['이혼', '국민연금', '나눠받기'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-basic-pension-income',
+          name: '기초연금 소득인정액',
+          cat: 'pension',
+          plain: '기초연금을 받을 수 있는지 따질 때, 내 소득에 재산(집·차·예금)을 ‘쓸 수 있는 돈’으로 바꿔 더한 금액이에요.',
+          example: '소득이 없어도 집이나 예금이 많으면 소득인정액이 높게 나와 기초연금 대상에서 빠질 수 있어요.',
+          keywords: ['기초연금', '소득', '재산', '65세'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-dependent',
+          name: '피부양자',
+          cat: 'nhis',
+          plain: '건강보험료를 따로 내지 않고, 직장에 다니는 가족(자녀 등)의 건강보험에 함께 들어가 있는 사람이에요.',
+          example: '아들이 직장 건강보험에 있고 부모님 소득·재산이 기준을 넘지 않으면, 부모님을 ‘피부양자’로 등록해 보험료를 아낄 수 있어요.',
+          keywords: ['건강보험', '가족', '자녀', '보험료'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-official-price',
+          name: '공시가격',
+          cat: 'realty',
+          plain: '정부가 세금이나 복지 기준을 매길 때 쓰는 집의 공식 기준표 가격이에요. 실제로 거래된 가격이 아니라 정부가 정해 발표하는 가격이에요.',
+          example: '같은 아파트라도 공시가격이 오르면 재산세·종부세·건강보험료 기준이 함께 오를 수 있어요.',
+          keywords: ['집값', '기준가격', '재산세', '종부세'],
+          link: { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+        },
+        {
+          id: 'term-comprehensive-property-tax',
+          name: '종합부동산세',
+          cat: 'realty',
+          plain: '집이나 땅을 많이 가진 사람이 그 가격이 일정 기준을 넘을 때 추가로 내는 세금이에요. ‘종부세’라고 줄여 불러요.',
+          example: '1주택자도 공시가격이 공제 기준(예: 2027년 실거주 14억 원)을 넘으면 종부세 대상이 될 수 있어요. 기준은 해마다 바뀌니 꼭 확인하세요.',
+          keywords: ['종부세', '부동산 세금', '1주택', '공시가격'],
+          link: { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+        },
+        {
+          id: 'term-capital-gains-tax',
+          name: '양도소득세',
+          cat: 'tax',
+          plain: '집·땅·주식 같은 것을 팔아서 번 이익(차익)에 내는 세금이에요. ‘양도세’라고 줄여 불러요.',
+          example: '10억 원에 산 집을 12억 원에 팔아 2억 원을 벌었다면, 1주택 비과세 조건이 맞는지에 따라 양도세가 달라져요.',
+          keywords: ['양도세', '집 팔기', '차익', '비과세'],
+          link: { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+        },
+        {
+          id: 'term-acquisition-tax',
+          name: '취득세',
+          cat: 'realty',
+          plain: '집·땅·차를 내 이름으로 새로 살 때 한 번 내는 지방세예요.',
+          example: '6억 원짜리 집을 사면 취득세율에 따라 수백만~수천만 원의 취득세를 내요.',
+          keywords: ['집 살 때', '부동산 세금', '지방세', '자동차'],
+          link: { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+        },
+        {
+          id: 'term-productive-isa',
+          name: '생산적금융 ISA',
+          cat: 'tax',
+          plain: 'ISA(개인종합자산관리계좌)에서 국내 주식·펀드에 투자해 얻은 이자와 배당에 세금을 떼지 않는 절세 계좌예요. 2026년 세법 개정으로 새로 생겼어요.',
+          example: '생산적금융 ISA에 가입해 국내 ETF를 샀는데 이자·배당이 나오면, 정해진 한도(연 2천만 원)까지는 세금을 떼지 않아요.',
+          keywords: ['ISA', '비과세', '주식', 'ETF', '배당'],
+          link: { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+        },
+        {
+          id: 'term-tax-exempt',
+          name: '비과세',
+          cat: 'tax',
+          plain: '원래 내야 할 세금을 받지 않는(세금을 떼지 않는) 것이에요. ‘과세’는 세금을 매기는 것, 앞에 ‘비(아닐 비)’를 붙이면 ‘세금 없음’이에요.',
+          example: '만 65세 이상이 가입할 수 있는 ‘비과세 종합저축’은 이자에 세금을 떼지 않아요.',
+          keywords: ['세금 없음', '비과세 종합저축', '절세', '이자'],
+          link: { href: 'safety.html', label: '생활금융 혜택 모아보기' }
+        },
+        {
+          id: 'term-deductible',
+          name: '자기부담금',
+          cat: 'insurance',
+          plain: '병원비나 사고 비용 가운데 내가 직접 내는 몫이에요. 보험은 보통 자기부담금을 뺀 나머지를 보험사가 내 줘요.',
+          example: '병원비가 10만 원이고 자기부담금이 2만 원이면, 내가 2만 원을 내고 보험사가 8만 원을 내는 식이에요.',
+          keywords: ['보험금', '병원비', '본인부담'],
+          link: { href: 'insurance-docs-check-8-2026.html', label: '보험금 청구 서류 점검 8선' }
+        },
+        {
+          id: 'term-indemnity-4th',
+          name: '실손보험 4세대',
+          cat: 'insurance',
+          plain: '2021년부터 판매된 실손의료비보험으로, 병원비 중 급여는 20%, 비급여는 30%를 내가 먼저 부담하고 나머지를 돌려받는 구조예요.',
+          example: '도수치료로 10만 원을 냈다면 4세대 실손은 보통 내가 3만 원, 보험에서 7만 원을 돌려받아요(계약 조건에 따라 다름). 5세대 등 새 상품도 있으니 내 보험이 몇 세대인지 확인해 보세요.',
+          keywords: ['실비', '실손', '도수치료', '비급여', '보험'],
+          link: { href: 'insurance-docs-check-8-2026.html', label: '보험금 청구 서류 점검 8선' }
+        },
+        {
+          id: 'term-medical-consult',
+          name: '의료자문',
+          cat: 'insurance',
+          plain: '보험사가 내 병원 의사와 다른 의사에게 진료 기록을 보여 주고 ‘이 병이 보험금을 줄 만한가’ 의견을 묻는 절차예요.',
+          example: '보험금을 청구했는데 보험사가 ‘의료자문을 하겠다’고 하면, 동의서에 서명하기 전에 무엇을 묻는지 꼭 확인하세요.',
+          keywords: ['보험사', '보험금', '진료기록', '동의서'],
+          link: { href: 'insurance-docs-check-8-2026.html', label: '보험금 청구 서류 점검 8선' }
+        },
+        {
+          id: 'term-independent-adjuster',
+          name: '독립손해사정사',
+          cat: 'insurance',
+          plain: '보험사 편이 아니라 내 편에서 보험금을 제대로 받을 수 있게 도와주는 민간 전문가예요. 보험사에서 고용한 손해사정사와는 달라요.',
+          example: '보험금을 적게 제안받았다고 느끼면, 내가 따로 ‘독립손해사정사’를 선임해 다시 따져 볼 수 있어요.',
+          keywords: ['손해사정사', '보험금', '선임권'],
+          link: { href: 'insurance-docs-slides-deep-2026.html', label: '보험사 조사 서류 5분 점검 심화판' }
+        },
+        {
+          id: 'term-delay-interest',
+          name: '지연이자',
+          cat: 'insurance',
+          plain: '보험금을 정해진 기한 안에 주지 않으면, 보험사가 원래 금액에 이자를 더해 주어야 하는 돈이에요.',
+          example: '보험금 청구 후 약속한 날짜가 지나도 안 들어오면, 늦어진 날수만큼 ‘지연이자’가 붙어요.',
+          keywords: ['보험금', '늦어짐', '이자', '가산이자'],
+          link: { href: 'insurance-docs-slides-deep-2026.html', label: '보험사 조사 서류 5분 점검 심화판' }
+        },
+        {
+          id: 'term-smishing',
+          name: '스미싱',
+          cat: 'fraud',
+          plain: '문자의 인터넷 주소(링크)를 누르게 해서 악성 앱을 설치하거나 돈·개인정보를 빼 가는 사기예요. ‘문자(SMS) + 피싱(Phishing)’을 합친 말이에요.',
+          example: '‘건강검진 결과 발송’, ‘택배 주소 확인’ 같은 문자가 와서 링크를 누르면 가짜 앱이 깔릴 수 있어요.',
+          keywords: ['문자', '링크', '사기', '악성앱', '택배'],
+          link: { href: 'safety.html', label: '생활금융·사기 예방 3원칙' }
+        },
+        {
+          id: 'term-pharming',
+          name: '파밍',
+          cat: 'fraud',
+          plain: '진짜 은행·기관 웹사이트처럼 똑같이 만든 가짜 사이트로 유도해서 비밀번호·계좌 정보를 입력하게 하는 사기예요.',
+          example: '검색해서 들어간 사이트 주소가 살짝 다른데 내 정보를 입력하게 하면 ‘파밍’을 의심하세요.',
+          keywords: ['가짜 사이트', '은행', '비밀번호', '사기'],
+          link: { href: 'safety.html', label: '생활금융·사기 예방 3원칙' }
+        },
+        {
+          id: 'term-voice-phishing',
+          name: '보이스피싱',
+          cat: 'fraud',
+          plain: '전화로 기관·은행·가족을 사칭해서 ‘안전 계좌로 돈을 옮겨라’, ‘원격제어 앱을 깔아라’라고 속이는 사기예요.',
+          example: '‘검찰입니다, 계좌가 범죄에 이용됐습니다’라는 전화는 100% 보이스피싱이에요. 바로 끊고 112·1394로 확인하세요.',
+          keywords: ['전화 사기', '기관사칭', '검찰', '1394', '112'],
+          link: { href: 'safety.html', label: '생활금융·사기 예방 3원칙' }
+        },
+        {
+          id: 'term-remote-app',
+          name: '원격제어 앱',
+          cat: 'fraud',
+          plain: '다른 사람이 내 휴대폰 화면을 보거나 손으로 조작할 수 있게 해 주는 앱이에요. 사기꾼은 이 앱을 깔게 해서 계좌의 돈을 빼 가요.',
+          example: '‘은행 직원이니까 이 앱을 깔아 달라’고 하면 절대 설치하지 마세요. 기관은 앱 설치를 요구하지 않아요.',
+          keywords: ['앱', '휴대폰', '사기', '조작'],
+          link: { href: 'safety.html', label: '생활금융·사기 예방 3원칙' }
+        },
+        {
+          id: 'term-annual-settlement',
+          name: '연말정산 간소화',
+          cat: 'tax',
+          plain: '국세청이 병원비·기부금·연금 납입액 같은 자료를 모아서 한곳에 보여 주는 서비스예요. 이 자료를 이용하면 연말정산이 훨씬 쉬워져요.',
+          example: '1월에 홈택스 ‘연말정산 간소화’를 열면 의료비·기부금·교육비 자료가 자동으로 정리되어 있어요.',
+          keywords: ['연말정산', '홈택스', '의료비', '기부금', '영수증'],
+          link: { href: 'monthly-check.html', label: '월간 체크리스트에서 챙기기' }
+        },
+        {
+          id: 'term-tax-credit',
+          name: '소득공제 vs 세액공제',
+          cat: 'tax',
+          plain: '소득공제는 ‘세금을 매기는 내 소득을 깎아 주는 것’, 세액공제는 ‘내야 할 세금에서 바로 빼 주는 것’이에요. 세액공제가 세금을 더 직접적으로 줄여 줘요.',
+          example: '연말정산 결과에서 ‘소득공제’는 세금을 계산할 때 소득을 줄이고, ‘세액공제’는 계산된 세금에서 1원씩 그대로 빼 줘요.',
+          keywords: ['연말정산', '공제', '세금', '절세'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-pension-savings-irp',
+          name: '연금저축 vs IRP',
+          cat: 'pension',
+          plain: '둘 다 노후를 위해 돈을 모으면서 세금을 아껴 주는 연금 계좌예요. 연금저축은 내가 자유롭게 넣을 수 있고, IRP는 퇴직금도 넣을 수 있는 대신 중간에 빼기가 더 엄격해요.',
+          example: '회사 퇴직금을 받으면 IRP 계좌로 옮겨 두고, 여유 돈은 연금저축에 넣어 세액공제를 채울 수 있어요.',
+          keywords: ['연금저축', 'IRP', '세액공제', '퇴직금'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-retirement-db-dc',
+          name: '퇴직연금 DB/DC',
+          cat: 'pension',
+          plain: '회사가 퇴직금을 준비하는 두 가지 방식이에요. DB는 회사가 퇴직금을 보장하고 굴려 주고, DC는 내가 직접 투자해서 굴려요.',
+          example: 'DB는 ‘회사가 알아서 굴려 주는 것’, DC는 ‘내가 직접 상품을 골라 굴리는 것’으로 기억하면 돼요.',
+          keywords: ['퇴직연금', 'DB', 'DC', '회사'],
+          link: { href: 'pension.html', label: '연금·건보료 안내' }
+        },
+        {
+          id: 'term-sarcopenia',
+          name: '근감소증',
+          cat: 'health',
+          plain: '나이가 들면서 근육의 양과 힘이 함께 줄어드는 증상이에요. 걷기·계단 오르기가 힘들어지고 넘어지기 쉬워져요.',
+          example: '70대가 되면 근육이 20대의 절반까지 줄 수 있어서, 단백질을 챙기고 근력운동으로 ‘근육 저축’을 해야 해요.',
+          keywords: ['근육', '노화', '단백질', '근력운동'],
+          link: { href: 'health.html', label: '건강 정보·30초 자가체크' }
+        },
+        {
+          id: 'term-hba1c',
+          name: '당화혈색소(HbA1c)',
+          cat: 'health',
+          plain: '최근 2~3개월 동안 혈당이 평균적으로 어땠는지 보여 주는 검사 수치예요. 그날 아침 혈당만 보는 것보다 전체 흐름을 알 수 있어요.',
+          example: '당화혈색소가 보통 6.5% 이상이면 당뇨병 기준으로 봐요. 정확한 판단은 병원에서 확인하세요.',
+          keywords: ['혈당', '당뇨', '검진', 'HbA1c'],
+          link: { href: 'health.html', label: '건강 정보·30초 자가체크' }
+        },
+        {
+          id: 'term-blood-pressure',
+          name: '혈압 수축기/이완기',
+          cat: 'health',
+          plain: '혈압을 잴 때 앞의 큰 숫자(수축기)는 심장이 피를 내보낼 때, 뒤의 작은 숫자(이완기)는 심장이 쉴 때의 압력이에요. 보통 ‘120/80’처럼 두 숫자로 말해요.',
+          example: '보통 140/90 이상이면 고혈압 기준으로 보지만, 집에서 잰 값과 병원 값은 다를 수 있어요.',
+          keywords: ['고혈압', '혈압', '수축기', '이완기'],
+          link: { href: 'health.html#selfcheck', label: '30초 건강 자가체크' }
+        },
+        {
+          id: 'term-dyslipidemia',
+          name: '고지혈증(LDL/HDL)',
+          cat: 'health',
+          plain: '피 속에 콜레스테롤 같은 지방이 너무 많아진 상태예요. LDL은 ‘나쁜 콜레스테롤’, HDL은 ‘좋은 콜레스테롤’이라고 불러요.',
+          example: '검진 결과표에서 LDL이 높다고 나오면 식습관과 운동을 조정하고, 필요하면 의사와 약을 상담해요.',
+          keywords: ['콜레스테롤', 'LDL', 'HDL', '혈관', '검진'],
+          link: { href: 'health.html', label: '건강 정보·30초 자가체크' }
+        },
+        {
+          id: 'term-bone-density',
+          name: '골밀도',
+          cat: 'health',
+          plain: '뼈가 얼마나 단단한지 재는 검사 수치예요. 이 수치가 낮으면 뼈가 약해져 골다공증과 골절 위험이 커져요.',
+          example: '뼈가 약해지면 작은 충격에도 손목·허리·고관절이 부러질 수 있어, 골밀도 검사와 칼슘·비타민D·운동이 중요해요.',
+          keywords: ['뼈', '골다공증', '칼슘', '골절'],
+          link: { href: 'health.html', label: '건강 정보·30초 자가체크' }
+        },
+        {
+          id: 'term-medication-adherence',
+          name: '복약 순응도',
+          cat: 'health',
+          plain: '처방받은 약을 정해진 시간과 용법대로 빠짐없이 꾸준히 먹는 정도를 말해요. ‘약을 잘 먹고 있나’라는 뜻이에요.',
+          example: '혈압약을 증상이 없다고 멈추면 복약 순응도가 떨어져 혈압이 다시 오를 수 있어요.',
+          keywords: ['약', '복용', '혈압약', '처방'],
+          link: { href: 'health.html', label: '건강 정보·30초 자가체크' }
+        }
+      ];
+
+      var POPULAR = ['임의계속가입', '공시가격', '실손', '분할연금', '혈압', '스미싱'];
+      var currentCat = 'all';
+      var currentQuery = '';
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function catInfo(id) {
+        return CATS.filter(function (c) { return c.id === id; })[0] || CATS[0];
+      }
+
+      function normalize(str) {
+        return String(str).toLowerCase().replace(/\s+/g, '');
+      }
+
+      function haystack(term) {
+        var parts = [term.name, term.plain, term.example, term.diff || '', catInfo(term.cat).label, (term.keywords || []).join(' ')];
+        return normalize(parts.join(' '));
+      }
+
+      function renderFilters() {
+        var wrap = document.getElementById('termFilters');
+        wrap.innerHTML = CATS.map(function (c) {
+          var active = c.id === currentCat;
+          return '<button type="button" class="filter-chip' + (active ? ' is-active' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+        }).join('');
+      }
+
+      function renderPopular() {
+        var wrap = document.getElementById('termPopular');
+        wrap.innerHTML = '<span class="tm-pop-label">많이 찾는 말:</span>' + POPULAR.map(function (word) {
+          return '<button type="button" class="tm-pop-btn" data-word="' + esc(word) + '">' + esc(word) + '</button>';
+        }).join('');
+      }
+
+      function renderGrid() {
+        var tokens = currentQuery.trim().split(/\s+/).map(normalize).filter(Boolean);
+        var grid = document.getElementById('termGrid');
+        var html = [];
+        var shown = 0;
+
+        TERMS.forEach(function (term, idx) {
+          var matchCat = currentCat === 'all' || term.cat === currentCat;
+          var matchQuery = true;
+          if (tokens.length) {
+            var hay = haystack(term);
+            matchQuery = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+          }
+          if (!matchCat || !matchQuery) return;
+          shown += 1;
+          var c = catInfo(term.cat);
+          var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          var linkHtml = term.link
+            ? '<a class="tm-link" href="' + esc(term.link.href) + '">관련 안내: ' + esc(term.link.label) + ' →</a>'
+            : '';
+          var diffHtml = term.diff ? '<p class="tm-diff">💡 차이 한 줄: ' + esc(term.diff) + '</p>' : '';
+          html.push('<article class="tm-card" id="' + esc(term.id) + '" data-cat="' + esc(term.cat) + '">' +
+            '<div class="tm-head"><span class="pill ' + c.pill + '">' + esc(c.label) + '</span><span class="tm-num">' + num + '</span></div>' +
+            '<h3 class="tm-name">' + esc(term.name) + '</h3>' +
+            '<p class="tm-plain">' + esc(term.plain) + '</p>' +
+            '<p class="tm-example"><span class="tm-example-label">예</span>' + esc(term.example) + '</p>' +
+            diffHtml +
+            '<div class="tm-foot">' + linkHtml + '</div>' +
+          '</article>');
+        });
+
+        if (!html.length) {
+          grid.innerHTML = '<p class="tm-empty">검색 결과가 없어요.<br />다른 말로 검색해 보세요. (예: 임의계속가입, 공시가격, 혈압)</p>';
+        } else {
+          grid.innerHTML = html.join('');
+        }
+        document.getElementById('termShowing').textContent = '용어 30개 중 ' + shown + '개를 보여주고 있어요' + (currentQuery.trim() ? ' · 검색어: ' + currentQuery.trim() : '');
+      }
+
+      function setCategory(cat) {
+        currentCat = cat;
+        document.querySelectorAll('#termFilters .filter-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-cat') === cat;
+          chip.classList.toggle('is-active', active);
+          chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderGrid();
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderFilters();
+        renderPopular();
+        renderGrid();
+
+        document.getElementById('termFilters').addEventListener('click', function (ev) {
+          var chip = ev.target.closest('.filter-chip');
+          if (!chip) return;
+          setCategory(chip.getAttribute('data-cat'));
+        });
+
+        document.getElementById('termPopular').addEventListener('click', function (ev) {
+          var btn = ev.target.closest('.tm-pop-btn');
+          if (!btn) return;
+          var word = btn.getAttribute('data-word');
+          var input = document.getElementById('termSearchInput');
+          input.value = word;
+          currentQuery = word;
+          currentCat = 'all';
+          document.querySelectorAll('#termFilters .filter-chip').forEach(function (chip) {
+            var active = chip.getAttribute('data-cat') === 'all';
+            chip.classList.toggle('is-active', active);
+            chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          renderGrid();
+        });
+
+        document.getElementById('termSearchInput').addEventListener('input', function (ev) {
+          currentQuery = ev.target.value;
+          renderGrid();
+        });
+
+        // 월간 체크리스트 등에서 #term-... 링크로 들어오면 해당 카드로 이동해 반짝 표시
+        var hash = (window.location.hash || '').replace('#', '');
+        if (hash && hash.indexOf('term-') === 0) {
+          var target = document.getElementById(hash);
+          if (target) {
+            target.classList.add('is-highlight');
+            window.setTimeout(function () {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+            window.setTimeout(function () {
+              target.classList.remove('is-highlight');
+            }, 3600);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
