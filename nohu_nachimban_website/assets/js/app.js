@@ -1127,6 +1127,34 @@
       return !gate.hidden && gate.classList.contains('is-open');
     }
 
+    // 2026-12-23: 상단 메뉴 '생활 코너'(index.html#essential-corners)처럼 #앵커로 홈에 들어오면
+    // 웰컴 인트로를 건너뛰고 해당 섹션으로 바로 이동합니다. (앵커 없는 보통 방문은 기존처럼 매번 인트로 표시)
+    function getHashTarget() {
+      if (!location.hash || location.hash.length < 2) return null;
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var el = document.getElementById(id);
+      return el && el !== gate ? el : null;
+    }
+
+    function scrollToHashTarget(target, smooth) {
+      if (!target) return false;
+      var header = document.querySelector('.site-header');
+      var offset = 0;
+      if (header) {
+        var cs = window.getComputedStyle(header);
+        if (cs.position === 'sticky' || cs.position === 'fixed') offset = header.getBoundingClientRect().height + 8;
+      }
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - offset;
+      top = Math.max(0, top);
+      try {
+        window.scrollTo({ top: top, left: 0, behavior: smooth ? 'smooth' : 'instant' });
+      } catch (e) {
+        window.scrollTo(0, top);
+      }
+      return true;
+    }
+
     function stopCountdown() {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
@@ -1245,7 +1273,7 @@
         leaveTimer = null;
         gate.hidden = true;
         gate.classList.remove('is-leaving', 'is-paused');
-        window.scrollTo(0, 0);
+        if (!scrollToHashTarget(getHashTarget(), true)) window.scrollTo(0, 0);
         if (main) {
           if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
           try {
@@ -1319,7 +1347,18 @@
     // 2026-12-22 매번 인트로 표시로 변경: 뒤로 가기(bfcache 복원)로 돌아온 경우에도
     // 인트로를 건너뛰지 않습니다(열려 있으면 남은 카운트다운을 그대로 이어서 보여 줍니다).
 
-    if (isOpen()) {
+    var initialHashTarget = getHashTarget();
+    if (initialHashTarget) {
+      // #앵커 진입: 인트로를 건너뛰고 해당 섹션으로 바로 이동 (이미지 로딩으로 위치가 밀리면 load 때 한 번 더 맞춥니다)
+      gate.classList.remove('is-open');
+      gate.hidden = true;
+      document.body.classList.remove('welcome-open');
+      setBackgroundInert(false);
+      scrollToHashTarget(initialHashTarget, false);
+      window.addEventListener('load', function () {
+        scrollToHashTarget(initialHashTarget, false);
+      });
+    } else if (isOpen()) {
       document.body.classList.add('welcome-open');
       setBackgroundInert(true);
       startCountdown();

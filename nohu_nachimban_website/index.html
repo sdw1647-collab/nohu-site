@@ -163,8 +163,17 @@
       var gate = document.getElementById('welcomeGate');
       if (!gate) return;
       // 2026-12-22 건강맨님 요청: 홈(index.html)에 들어올 때마다 웰컴 인트로가 매번 보이도록 변경.
-      // 같은 날 재방문 건너뛰기(nohu_welcome_seen_date)와 #해시 건너뛰기를 사용하지 않습니다.
+      // 2026-12-23: 상단 메뉴 '생활 코너'(index.html#essential-corners)처럼 #앵커로 들어오면
+      // 인트로를 잠깐도 보여 주지 않고 건너뛰어 해당 섹션으로 바로 이동합니다. (앵커 없는 보통 방문은 기존처럼 매번 인트로 표시)
       // (하위 페이지에는 이 게이트가 없어 인트로 없이 바로 열립니다. 6초 카운트다운·터치 멈춤·들어가기 버튼·다시 보기는 그대로입니다.)
+      var hashId = '';
+      try { hashId = location.hash && location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : ''; } catch (e) { hashId = ''; }
+      var anchor = hashId ? document.getElementById(hashId) : null;
+      if (anchor) {
+        gate.classList.remove('is-open');
+        gate.hidden = true;
+        return;
+      }
       document.body.classList.add('welcome-open');
     })();
   </script>
@@ -462,6 +471,6 @@
   </footer>
 
   <script src="assets/js/data.js?v=20261223-boost1"></script>
-  <script src="assets/js/app.js?v=20261223-boost1"></script>
+  <script src="assets/js/app.js?v=20261223-nav1"></script>
 </body>
 </html>
