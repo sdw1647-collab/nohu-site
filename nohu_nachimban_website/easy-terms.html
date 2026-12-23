@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-comic1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-comic2" />
   <style>
     /* ============================================================
      * 📖 초등학생도 아는 용어 한 줄 사전 (easy-terms.html 전용)
@@ -545,6 +545,54 @@
     .tm-comic-link:hover {
       background: var(--gold);
     }
+    /* ✒️ 신문 풍자 펜화 스타일 (2026-12-24 시범 교체 · '기관사칭 전화 끊는 법' 1편만 적용) */
+    .ec-style-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+      padding: 3px 11px 4px;
+      border-radius: 6px;
+      border: 1.5px solid #222;
+      background: #F4EFE2;
+      color: #222;
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .ec-comic--satire .ec-frame {
+      border: 2px solid #222;
+      border-radius: 4px;
+      background: #F4EFE2;
+      box-shadow: 4px 4px 0 rgba(34, 34, 34, 0.14);
+    }
+    .ec-comic--satire .ec-frame img {
+      background: #F4EFE2;
+    }
+    .ec-comic--satire .ec-num {
+      border-radius: 3px;
+      border: 1.5px solid #222;
+      background: #F4EFE2;
+      color: #222;
+      box-shadow: none;
+      font-family: var(--font-serif);
+    }
+    .ec-comic--satire .ec-bubble {
+      background: #fffdf7;
+      border: 2px solid #222;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 rgba(34, 34, 34, 0.25);
+      color: #1f1c16;
+    }
+    .ec-comic--satire .ec-bubble::before {
+      border-bottom-color: #222;
+    }
+    .ec-comic--satire .ec-bubble::after {
+      border-bottom-color: #fffdf7;
+    }
     @media (max-width: 760px) {
       .ec-showcase {
         padding: 18px 14px 16px;
@@ -793,17 +841,18 @@
           </article>
 
           <!-- ③ 기관사칭 전화 끊는 법 -->
-          <article class="ec-comic" id="comic-voice-phishing" role="tabpanel" aria-labelledby="ecTab-voice-phishing" hidden>
+          <article class="ec-comic ec-comic--satire" id="comic-voice-phishing" role="tabpanel" aria-labelledby="ecTab-voice-phishing" hidden>
             <div class="ec-comic-head">
               <span class="pill tm-pill-danger">금융/사기</span>
               <h3 class="ec-comic-title">기관사칭 전화 끊는 법</h3>
+              <span class="ec-style-badge">✒️ 신문 풍자 펜화</span>
             </div>
             <p class="ec-comic-lead">‘검찰입니다’ 전화를 받았다면? 오늘은 끊는 법을 그림으로 익혀 봐요.</p>
 
             <div class="ec-panels">
               <figure class="ec-panel">
                 <div class="ec-frame">
-                  <img src="assets/images/comics/comic-voice-phishing-1.webp" alt="거실에서 전화를 받고 가슴에 손을 얹은 채 놀라는 60대 남편" width="960" height="720" loading="lazy" decoding="async" />
+                  <img src="assets/images/comics/comic-voice-phishing-1.webp?v=20261224-comic2" alt="옛 신문 풍자 펜화 — 전화기 수화기에서 번개가 뻗어 나오자 눈이 동그래져 깜짝 놀라는 안경 쓴 60대 아저씨" width="960" height="720" loading="lazy" decoding="async" />
                   <span class="ec-num" aria-hidden="true">1컷</span>
                   <figcaption class="ec-bubble">
                     <span class="ec-who">남편</span>“검찰입니다, 계좌 확인이 필요합니다”라고 하는데…?
@@ -814,7 +863,7 @@
 
               <figure class="ec-panel">
                 <div class="ec-frame">
-                  <img src="assets/images/comics/comic-voice-phishing-2.webp" alt="스마트폰을 멀리 들고 의심스러운 표정으로 쳐다보는 남편, 옆에 경고 표시" width="960" height="720" loading="lazy" decoding="async" />
+                  <img src="assets/images/comics/comic-voice-phishing-2.webp?v=20261224-comic2" alt="옛 신문 풍자 펜화 — 전화기를 멀리 들고 턱을 괴며 고개를 갸웃해 의심스러운 표정을 짓는 60대 아저씨, 옆에 물음표와 돋보기 아이콘" width="960" height="720" loading="lazy" decoding="async" />
                   <span class="ec-num" aria-hidden="true">2컷</span>
                   <figcaption class="ec-bubble ec-bubble--right">
                     <span class="ec-who ec-who--note">해설</span>수사기관·금감원은 전화·문자로 송금, 앱 설치, 신분증 사진을 절대 요구하지 않아요!
@@ -825,7 +874,7 @@
 
               <figure class="ec-panel">
                 <div class="ec-frame">
-                  <img src="assets/images/comics/comic-voice-phishing-3.webp" alt="단호한 표정으로 스마트폰의 빨간 통화 종료 버튼을 누르는 남편" width="960" height="720" loading="lazy" decoding="async" />
+                  <img src="assets/images/comics/comic-voice-phishing-3.webp?v=20261224-comic2" alt="옛 신문 풍자 펜화 — 단호하게 검지를 들고 전화를 딸깍 끊어 버리는 시원하고 유쾌한 60대 아저씨" width="960" height="720" loading="lazy" decoding="async" />
                   <span class="ec-num" aria-hidden="true">3컷</span>
                   <figcaption class="ec-bubble">
                     <span class="ec-who">남편</span>“알겠습니다, 끊고 공식 번호로 다시 확인하겠습니다.” 한마디 후 바로 통화 종료!
@@ -836,7 +885,7 @@
 
               <figure class="ec-panel">
                 <div class="ec-frame">
-                  <img src="assets/images/comics/comic-voice-phishing-4.webp" alt="식탁에서 차를 마시며 안도하는 부부, 식탁 위에 놓인 스마트폰" width="960" height="720" loading="lazy" decoding="async" />
+                  <img src="assets/images/comics/comic-voice-phishing-4.webp?v=20261224-comic2" alt="옛 신문 풍자 펜화 — 팔짱을 끼고 따뜻한 찻잔을 들며 안도하는 여유로운 60대 아저씨, 식탁 위에 조용히 놓인 전화기" width="960" height="720" loading="lazy" decoding="async" />
                   <span class="ec-num" aria-hidden="true">4컷</span>
                   <figcaption class="ec-bubble ec-bubble--right">
                     <span class="ec-who">부부</span>의심될 땐 112·1332(금융감독원), 그리고 가족에게 바로 확인!
@@ -906,8 +955,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261224-comic1"></script>
-  <script src="assets/js/app.js?v=20261224-comic1"></script>
+  <script src="assets/js/data.js?v=20261224-comic2"></script>
+  <script src="assets/js/app.js?v=20261224-comic2"></script>
   <script>
     (function () {
       'use strict';
