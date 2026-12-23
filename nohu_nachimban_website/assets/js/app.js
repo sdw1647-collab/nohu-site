@@ -1098,7 +1098,7 @@
     var noteEl = document.getElementById('welcomeNote');
     var barEl = document.getElementById('welcomeProgressBar');
     var newsPill = document.getElementById('welcomeNewsPill');
-    var pillLinks = Array.prototype.slice.call(gate.querySelectorAll('.welcome-pill-link'));
+    var pillLinks = Array.prototype.slice.call(gate.querySelectorAll('.welcome-pill-link, .welcome-quick-link'));
     var LEAVE_MS = 580;
     var COUNTDOWN_MS = 6000;
     var COUNTDOWN_TEXT = '초 후 자동으로 홈 화면으로 이동합니다 (버튼을 누르면 바로 열려요)';
@@ -1187,7 +1187,7 @@
 
     function isInteractiveTarget(target) {
       if (!target || !target.closest) return false;
-      return !!target.closest('#welcomeEnterBtn, .welcome-pill-link, .welcome-news-pill');
+      return !!target.closest('#welcomeEnterBtn, .welcome-pill-link, .welcome-quick-link, .welcome-news-pill');
     }
 
     function stripForceWelcomeParam() {
@@ -1204,7 +1204,7 @@
     // (0.45초 첫 글자 대기 + 0.14초 간격 낙하 0.85초 + 나침반 회전 1.0초 → 전체 약 2.6초, 자동 이동 6초 안에 여유롭게 끝남)
     function restartIntroAnimations() {
       var els = gate.querySelectorAll(
-        '.welcome-emblem-wrap, .welcome-emblem, .welcome-eyebrow, .welcome-drop-char, .welcome-title-rest, .welcome-title-line-2, .welcome-desc, .welcome-pills li, .welcome-enter-btn, .welcome-timer, .welcome-news-pill'
+        '.welcome-emblem-wrap, .welcome-emblem, .welcome-eyebrow, .welcome-drop-char, .welcome-title-rest, .welcome-title-line-2, .welcome-desc, .welcome-pills li, .welcome-quick, .welcome-quick-link, .welcome-enter-btn, .welcome-timer, .welcome-news-pill'
       );
       if (!els.length) return;
       Array.prototype.forEach.call(els, function (el) { el.style.animation = 'none'; });

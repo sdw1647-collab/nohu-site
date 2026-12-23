@@ -2753,7 +2753,7 @@ body.welcome-open {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 28px 20px;
+  padding: 18px 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -2808,16 +2808,16 @@ body.welcome-open {
   width: 100%;
   max-width: 880px;
   margin: auto;
-  padding: 10px 0;
+  padding: 4px 0;
   text-align: center;
 }
 
 /* 순차 등장: 엠블럼 → 문구 → 제목 1·2줄(낙하 0.45~1.86초) → 설명 → 카드 4장 → 버튼 → 타이머 (총 약 2.6초, 아이폰 인앱 브라우저에서도 또렷하게 보이도록 여유 있게) */
 .welcome-emblem-wrap {
   position: relative;
-  width: 176px;
-  height: 176px;
-  margin: 0 auto 24px;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 12px;
   /* 등장 직후부터 위아래로 둥실둥실 떠다님 (iPhone에서도 보이는 부드러운 움직임) */
   animation: welcomeRise 0.5s ease both, welcomeFloat 3.6s ease-in-out 0.5s infinite;
 }
@@ -2835,8 +2835,8 @@ body.welcome-open {
 .welcome-emblem {
   position: relative;
   display: block;
-  width: 176px;
-  height: 176px;
+  width: 148px;
+  height: 148px;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid #e9c27b;
@@ -2853,7 +2853,7 @@ body.welcome-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 22px;
+  padding: 5px 20px;
   border-radius: 999px;
   border: 1px solid rgba(233, 194, 123, 0.55);
   background: rgba(233, 194, 123, 0.14);
@@ -2866,7 +2866,7 @@ body.welcome-open {
 }
 
 .welcome-title {
-  margin: 18px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-serif);
   font-weight: 900;
   font-size: clamp(1.9rem, 4.6vw + 0.55rem, 3.15rem);
@@ -2918,7 +2918,7 @@ body.welcome-open {
 
 .welcome-desc {
   max-width: 720px;
-  margin: 18px auto 0;
+  margin: 10px auto 0;
   font-size: clamp(1.02rem, 1.4vw + 0.55rem, 1.22rem);
   line-height: 1.8;
   color: #efe4d1;
@@ -2929,9 +2929,9 @@ body.welcome-open {
 .welcome-pills {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   max-width: 860px;
-  margin: 30px auto 34px;
+  margin: 14px auto 14px;
   padding: 0;
   list-style: none;
 }
@@ -2947,10 +2947,10 @@ body.welcome-open {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  min-height: 132px;
-  padding: 16px 10px 13px;
+  min-height: 112px;
+  padding: 12px 10px 10px;
   border-radius: 18px;
   border: 1px solid rgba(233, 194, 123, 0.34);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
@@ -3001,8 +3001,8 @@ body.welcome-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(233, 194, 123, 0.4);
   background: radial-gradient(circle at 50% 35%, rgba(246, 220, 171, 0.16), rgba(246, 220, 171, 0.04));
@@ -3038,6 +3038,80 @@ body.welcome-open {
   line-height: 1;
 }
 
+/* 웰컴 인트로 신규 5070 생활 필수 코너 3종 바로가기 탭 (2026-12-23 신설 · 4개 카드 바로 아래) */
+.welcome-quick {
+  max-width: 860px;
+  margin: 0 auto 14px;
+  animation: welcomeRise 0.45s ease 1.96s both;
+}
+
+.welcome-quick-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #f6dcab;
+  opacity: 0.94;
+}
+
+.welcome-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.welcome-quick-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(233, 194, 123, 0.62);
+  background: linear-gradient(180deg, rgba(233, 194, 123, 0.2), rgba(233, 194, 123, 0.07));
+  box-shadow: inset 0 1px 0 rgba(255, 249, 238, 0.16), 0 6px 16px rgba(4, 12, 28, 0.28);
+  color: #fff9ee;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  word-break: keep-all;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(246, 220, 171, 0.28);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.welcome-quick-emoji {
+  flex: none;
+  font-size: 1.08em;
+  line-height: 1;
+}
+
+.welcome-quick-link:hover,
+.welcome-quick-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: #f6dcab;
+  background: linear-gradient(180deg, rgba(246, 220, 171, 0.34), rgba(233, 194, 123, 0.14));
+  box-shadow: 0 10px 22px rgba(4, 12, 28, 0.36), inset 0 1px 0 rgba(255, 249, 238, 0.22);
+}
+
+.welcome-quick-link:active {
+  transform: translateY(0);
+}
+
+.welcome-quick-link:focus-visible {
+  outline: 4px solid #fff9ee;
+  outline-offset: 4px;
+}
+
 .welcome-enter-btn {
   position: relative;
   overflow: hidden;
@@ -3045,9 +3119,9 @@ body.welcome-open {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 76px;
+  min-height: 68px;
   max-width: 100%;
-  padding: 18px 48px;
+  padding: 14px 44px;
   border-radius: 999px;
   border: 2px solid #f6dcab;
   background: linear-gradient(180deg, #efcc8b 0%, #c88a2b 100%);
@@ -3061,7 +3135,7 @@ body.welcome-open {
   cursor: pointer;
   box-shadow: 0 14px 34px rgba(200, 138, 43, 0.42), 0 3px 0 rgba(120, 76, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-  animation: welcomeRise 0.5s ease 1.95s both;
+  animation: welcomeRise 0.5s ease 2.04s both;
 }
 
 .welcome-enter-btn:hover {
@@ -3094,7 +3168,7 @@ body.welcome-open {
 }
 
 .welcome-note {
-  margin: 16px 0 0;
+  margin: 10px 0 0;
   font-size: 0.95rem;
   line-height: 1.6;
   color: rgba(255, 249, 238, 0.8);
@@ -3103,13 +3177,13 @@ body.welcome-open {
 
 .welcome-timer {
   margin-top: 2px;
-  animation: welcomeRise 0.45s ease 2.05s both;
+  animation: welcomeRise 0.45s ease 2.12s both;
 }
 
 .welcome-progress {
   width: min(320px, 78%);
   height: 6px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   border-radius: 999px;
   background: rgba(255, 249, 238, 0.18);
   overflow: hidden;
@@ -3131,7 +3205,7 @@ body.welcome-open {
   gap: 8px;
   max-width: min(680px, 100%);
   min-height: 44px;
-  margin: 20px auto 2px;
+  margin: 12px auto 2px;
   padding: 8px 20px;
   border-radius: 999px;
   border: 1px solid rgba(233, 194, 123, 0.42);
@@ -3145,7 +3219,7 @@ body.welcome-open {
   -webkit-tap-highlight-color: rgba(246, 220, 171, 0.28);
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   /* backwards: 입장 뒤에는 일반 스타일로 돌아가 hover의 translateY(-2px)가 그대로 먹도록 */
-  animation: welcomeRise 0.45s ease 2.15s backwards;
+  animation: welcomeRise 0.45s ease 2.2s backwards;
 }
 
 .welcome-news-pill[hidden] {
@@ -3403,15 +3477,65 @@ body.welcome-open {
     max-width: 560px;
   }
   .welcome-pill-link {
-    min-height: 118px;
-    padding: 12px 8px 10px;
+    min-height: 104px;
+    padding: 10px 8px 8px;
     font-size: 0.94rem;
+  }
+}
+
+/* 세로가 짧은 노트북 화면(예: 1366×768·1280×800)에서도 3개 바로가기 탭까지 한 화면에 들어오도록 여백만 조금 더 압축 */
+@media (min-width: 781px) and (max-height: 860px) {
+  .welcome-emblem-wrap,
+  .welcome-emblem {
+    width: 120px;
+    height: 120px;
+  }
+  .welcome-emblem-wrap {
+    margin-bottom: 8px;
+  }
+  .welcome-title {
+    margin-top: 6px;
+  }
+  .welcome-desc {
+    margin-top: 6px;
+  }
+  .welcome-pills {
+    margin: 10px auto 10px;
+  }
+  .welcome-pill-link {
+    min-height: 96px;
+    padding: 8px 10px 8px;
+    gap: 4px;
+  }
+  .welcome-pill-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .welcome-pill-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .welcome-quick {
+    margin-bottom: 10px;
+  }
+  .welcome-enter-btn {
+    min-height: 60px;
+    padding: 12px 40px;
+  }
+  .welcome-note {
+    margin-top: 6px;
+  }
+  .welcome-progress {
+    margin-top: 6px;
+  }
+  .welcome-news-pill {
+    margin-top: 8px;
   }
 }
 
 @media (max-width: 480px) {
   .welcome-gate {
-    padding: 22px 14px;
+    padding: 8px 14px;
     /* 2026-12-22: 모바일은 카드 뒤로 인물 얼굴이 크게 비치므로 네이비 덮개를 조금 더 두껍게 */
     background:
       radial-gradient(820px 460px at 50% -8%, rgba(233, 194, 123, 0.22), transparent 68%),
@@ -3423,62 +3547,87 @@ body.welcome-open {
   }
   .welcome-emblem-wrap,
   .welcome-emblem {
-    width: 128px;
-    height: 128px;
+    width: 100px;
+    height: 100px;
   }
   .welcome-emblem-wrap {
-    margin-bottom: 18px;
+    margin-bottom: 8px;
   }
   .welcome-emblem-wrap::before {
-    inset: -12px;
+    inset: -10px;
   }
   .welcome-eyebrow {
-    font-size: 0.82rem;
-    padding: 5px 16px;
+    font-size: 0.78rem;
+    padding: 4px 14px;
   }
   .welcome-title {
-    margin-top: 14px;
+    margin-top: 6px;
   }
   .welcome-title-line {
-    line-height: 1.36;
+    line-height: 1.24;
   }
   .welcome-desc {
-    margin-top: 12px;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
   .welcome-pills {
-    margin: 22px auto 26px;
-    gap: 9px;
+    margin: 10px auto 8px;
+    gap: 8px;
   }
   .welcome-pill-link {
-    min-height: 108px;
-    gap: 5px;
-    padding: 10px 6px 9px;
-    font-size: 0.86rem;
+    min-height: 82px;
+    gap: 3px;
+    padding: 7px 4px 6px;
+    font-size: 0.84rem;
     border-radius: 14px;
   }
   .welcome-pill-icon {
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
   }
   .welcome-pill-icon svg {
-    width: 23px;
-    height: 23px;
+    width: 20px;
+    height: 20px;
   }
   .welcome-pill-go {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
   }
+  .welcome-quick {
+    margin-bottom: 10px;
+  }
+  .welcome-quick-label {
+    margin-bottom: 5px;
+    font-size: 0.74rem;
+  }
+  .welcome-quick-row {
+    gap: 7px 6px;
+  }
+  .welcome-quick-link {
+    min-height: 46px;
+    gap: 5px;
+    padding: 8px 13px;
+    font-size: 0.84rem;
+  }
+  /* 모바일에서는 짧은 두 알약(이달의 꼭 챙길 일·용어 한 줄 사전)을 첫 줄에, 긴 알약(스마트폰 1분 따라하기)을 둘째 줄 가운데에 놓아 깔끔한 2줄로 감쌉니다 */
+  .welcome-quick-link:nth-child(1) { order: 1; }
+  .welcome-quick-link:nth-child(2) { order: 3; }
+  .welcome-quick-link:nth-child(3) { order: 2; }
   .welcome-enter-btn {
     width: 100%;
-    min-height: 68px;
-    padding: 15px 18px;
+    min-height: 58px;
+    padding: 11px 18px;
   }
   .welcome-note {
-    font-size: 0.86rem;
-    margin-top: 12px;
+    font-size: 0.82rem;
+    margin-top: 4px;
+  }
+  .welcome-progress {
+    margin-top: 6px;
   }
   .welcome-news-pill {
     max-width: 100%;
-    margin-top: 16px;
+    margin-top: 8px;
     padding: 8px 14px;
     font-size: 0.82rem;
   }
@@ -3494,6 +3643,8 @@ body.welcome-open {
   .welcome-title-rest,
   .welcome-desc,
   .welcome-pills li,
+  .welcome-quick,
+  .welcome-quick-link,
   .welcome-enter-btn,
   .welcome-enter-btn::after,
   .welcome-timer,
