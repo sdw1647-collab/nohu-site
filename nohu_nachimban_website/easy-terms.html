@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-mob1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-comic1" />
   <style>
     /* ============================================================
      * 📖 초등학생도 아는 용어 한 줄 사전 (easy-terms.html 전용)
@@ -182,6 +182,10 @@
       color: #173d2f;
     }
     .tm-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 0;
       margin-top: auto;
       padding-top: 4px;
     }
@@ -232,6 +236,343 @@
       }
       .tm-filters .filter-chip {
         flex: 1 1 auto;
+      }
+    }
+    /* ============================================================
+     * 🎨 쉽게 보는 4컷 만화 (easy-terms.html 전용 · 2026-12-24 시범 3편)
+     * - 기존 용어 사전 기능·스타일은 그대로 두고 이 페이지 안에서만 적용
+     * ============================================================ */
+    .ec-showcase {
+      scroll-margin-top: 110px;
+      margin: 4px 0 28px;
+      padding: 24px 24px 22px;
+      background: #fbf7ee;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .ec-showcase[hidden] {
+      display: none;
+    }
+    .ec-head {
+      margin-bottom: 14px;
+    }
+    .ec-title {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.35;
+      font-family: var(--font-serif);
+    }
+    .ec-title span {
+      display: inline-block;
+      margin-left: 4px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+    .ec-sub {
+      margin: 8px 0 0;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .ec-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .ec-tab {
+      flex: 1 1 220px;
+      min-width: 0;
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      cursor: pointer;
+      text-align: center;
+      word-break: keep-all;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ec-tab:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .ec-tab.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .ec-tab small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .ec-comic {
+      scroll-margin-top: 110px;
+      min-width: 0;
+    }
+    .ec-comic[hidden] {
+      display: none;
+    }
+    .ec-comic-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      margin-bottom: 6px;
+    }
+    .ec-comic-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.34rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .ec-comic-lead {
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .ec-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .ec-panel {
+      margin: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .ec-frame {
+      position: relative;
+      border-radius: 16px;
+      border: 2px solid #e3d7bd;
+      background: #fbf7ee;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .ec-frame img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #fbf7ee;
+    }
+    .ec-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #142033;
+      font-weight: 900;
+      font-size: 0.86rem;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(22, 42, 69, 0.25);
+    }
+    .ec-bubble {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      margin: 0;
+      padding: 10px 14px 11px;
+      background: rgba(255, 251, 242, 0.96);
+      border: 2.5px solid var(--navy);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(22, 42, 69, 0.18);
+      color: var(--navy-dark);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.52;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ec-bubble::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 26px;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-bottom: 13px solid var(--navy);
+    }
+    .ec-bubble::after {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 29px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 10px solid rgb(255, 251, 242);
+    }
+    .ec-bubble--right::before {
+      left: auto;
+      right: 26px;
+    }
+    .ec-bubble--right::after {
+      left: auto;
+      right: 29px;
+    }
+    .ec-who {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 9px 2px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.5;
+      vertical-align: 2px;
+      letter-spacing: 0.02em;
+    }
+    .ec-who--note {
+      background: var(--gold);
+      color: #142033;
+    }
+    .ec-takeaway {
+      margin: 9px 2px 0;
+      padding: 9px 12px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #3a3428;
+      word-break: keep-all;
+    }
+    .ec-takeaway b {
+      margin-right: 5px;
+      color: var(--gold-dark);
+      font-weight: 800;
+    }
+    .ec-summary {
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      background: var(--navy);
+      color: #f4ead6;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .ec-summary strong {
+      margin-right: 8px;
+      color: var(--gold-light);
+    }
+    .ec-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 14px;
+      margin-top: 10px;
+    }
+    .ec-source {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .ec-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 800;
+      font-size: 0.93rem;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--gold);
+      text-decoration-thickness: 2px;
+      white-space: nowrap;
+    }
+    .ec-more:hover {
+      color: var(--gold-dark);
+    }
+    .tm-comic-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      margin-right: 12px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      color: #142033;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .tm-comic-link:hover {
+      background: var(--gold);
+    }
+    @media (max-width: 760px) {
+      .ec-showcase {
+        padding: 18px 14px 16px;
+      }
+      .ec-title {
+        font-size: 1.24rem;
+      }
+      .ec-panels {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .ec-frame {
+        display: flex;
+        flex-direction: column;
+      }
+      .ec-bubble {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin: 12px 10px 12px;
+        font-size: 1.02rem;
+      }
+      .ec-tab {
+        flex: 1 1 100%;
+      }
+      .ec-summary {
+        font-size: 0.96rem;
       }
     }
   </style>
@@ -288,6 +629,7 @@
           <a class="btn btn-gold" href="#terms">용어 50개 찾아보기 ↓</a>
           <a class="btn btn-outline-light" href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 →</a>
           <a class="btn btn-outline-light" href="smartphone-guide.html">📱 스마트폰 1분 따라하기 →</a>
+          <a class="btn btn-outline-light" href="#comicShowcase">🎨 4컷 만화 보기 ↓</a>
         </div>
       </div>
     </section>
@@ -313,6 +655,203 @@
 
         <div class="tm-popular" id="termPopular" aria-label="많이 찾는 용어">
           <span class="tm-pop-label">많이 찾는 말:</span>
+        </div>
+
+        <!-- 🎨 쉽게 보는 4컷 만화 (시범 3편 · 2026-12-24 신설) -->
+        <div class="ec-showcase" id="comicShowcase">
+          <div class="ec-head">
+            <h2 class="ec-title">🎨 쉽게 보는 4컷 만화 <span>(시범 3편)</span></h2>
+            <p class="ec-sub">말로만 들으면 어려운 제도를 그림으로 한 번에 풀어 드려요. 아래 탭에서 보고 싶은 만화를 골라 보세요.</p>
+          </div>
+
+          <div class="ec-tabs" role="tablist" aria-label="4컷 만화 3편 선택">
+            <button type="button" class="ec-tab is-active" id="ecTab-nhis" role="tab" aria-selected="true" aria-controls="comic-nhis-continue">🏥 퇴직 후 건보료?<small>건강보험 임의계속가입</small></button>
+            <button type="button" class="ec-tab" id="ecTab-telemedicine" role="tab" aria-selected="false" aria-controls="comic-telemedicine" tabindex="-1">📱 비대면진료 몇 번까지?<small>건강보험 월 2회 기준</small></button>
+            <button type="button" class="ec-tab" id="ecTab-voice-phishing" role="tab" aria-selected="false" aria-controls="comic-voice-phishing" tabindex="-1">☎️ 기관사칭 전화 끊는 법<small>보이스피싱 예방</small></button>
+          </div>
+
+          <!-- ① 건강보험 임의계속가입 -->
+          <article class="ec-comic" id="comic-nhis-continue" role="tabpanel" aria-labelledby="ecTab-nhis">
+            <div class="ec-comic-head">
+              <span class="pill pill-green">건보료</span>
+              <h3 class="ec-comic-title">건강보험 임의계속가입</h3>
+            </div>
+            <p class="ec-comic-lead">퇴직하고 첫 지역 건보료 고지서를 받았다면? 예전 직장 수준으로 낼 수 있는 제도가 있어요.</p>
+
+            <div class="ec-panels">
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-nhis-continue-1.webp" alt="부엌 식탁에서 첫 지역 건강보험료 고지서 봉투를 들고 깜짝 놀라는 60대 남편, 옆에서 걱정스럽게 바라보는 아내" width="960" height="720" loading="eager" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">1컷</span>
+                  <figcaption class="ec-bubble">
+                    <span class="ec-who">남편</span>으악! 퇴직하고 첫 건보료 고지서가 이렇게 많이 나왔다고?!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>직장을 그만두면 지역가입자로 바뀌어 건보료가 확 오를 수 있어요.</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-nhis-continue-2.webp" alt="한 손가락을 들어 신나게 팁을 알려 주는 아내와, 기대에 찬 표정으로 아내를 바라보는 남편" width="960" height="720" loading="eager" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">2컷</span>
+                  <figcaption class="ec-bubble ec-bubble--right">
+                    <span class="ec-who">아내</span>잠깐만요! 예전 직장 수준으로 낼 수 있는 제도가 있대요!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>그 제도가 바로 ‘건강보험 임의계속가입’이에요.</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-nhis-continue-3.webp" alt="확대경으로 서류를 살피며 조건을 꼼꼼히 확인하는 부부" width="960" height="720" loading="eager" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">3컷</span>
+                  <figcaption class="ec-bubble">
+                    <span class="ec-who">아내</span>퇴직 전 18개월 중 직장가입 통산 1년 이상! 첫 지역보험료 납부기한에서 2개월 안에 신청하면 최장 36개월 유지돼요.
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>조건은 ‘18개월 중 통산 1년’과 ‘납부기한에서 2개월 안 신청’, 유지 기간은 최장 36개월!</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-nhis-continue-4.webp" alt="소파에 나란히 앉아 안심하며 웃는 부부, 남편은 통화를 마치고 아내는 엄지척을 한다" width="960" height="720" loading="eager" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">4컷</span>
+                  <figcaption class="ec-bubble ec-bubble--right">
+                    <span class="ec-who">부부</span>1577-1000에서 확인 완료! 놓치면 끝이니 기한부터 챙기자!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>국민건강보험공단 1577-1000이나 The건강보험 앱에서 확인·신청하세요.</p>
+              </figure>
+            </div>
+
+            <p class="ec-summary"><strong>핵심 한 줄</strong>퇴직 후 첫 지역 건보료 고지서를 받았다면 ‘납부기한에서 2개월’ 안에 임의계속가입을 신청하세요. 최장 36개월 동안 예전 직장 수준으로 낼 수 있어요.</p>
+            <div class="ec-foot">
+              <p class="ec-source">출처: 국민건강보험공단 「임의계속가입자 가입안내」·국민건강보험법 제110조</p>
+              <a class="ec-more" href="pension.html">연금·건보료 안내 →</a>
+            </div>
+          </article>
+
+          <!-- ② 비대면진료 월 2회 기준 -->
+          <article class="ec-comic" id="comic-telemedicine" role="tabpanel" aria-labelledby="ecTab-telemedicine" hidden>
+            <div class="ec-comic-head">
+              <span class="pill pill-green">건강</span>
+              <h3 class="ec-comic-title">비대면진료 월 2회 기준</h3>
+            </div>
+            <p class="ec-comic-lead">2026년 12월 24일부터 비대면진료가 정식 시행됩니다. 집에서 편하게, 몇 번까지 건강보험이 될까요?</p>
+
+            <div class="ec-panels">
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-telemedicine-1.webp" alt="소파에 앉아 스마트폰을 들고 생각에 잠긴 60대 여성" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">1컷</span>
+                  <figcaption class="ec-bubble">
+                    <span class="ec-who">아내</span>집에서 편하게 진료받는 거, 몇 번이나 되나?
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>2026년 12월 24일부터 비대면진료가 정식 시행돼요.</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-telemedicine-2.webp" alt="스마트폰 화면 속 의사와 통화하며 고개를 갸웃하는 60대 여성" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">2컷</span>
+                  <figcaption class="ec-bubble ec-bubble--right">
+                    <span class="ec-who">아내</span>초진은 같은 시·도 의원에서 7일 처방까지, 재진은 최근 6개월 같은 의원·같은 증상으로 대면진료를 받았으면 제한이 없대요.
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>초진과 재진의 기준이 달라서 헷갈리기 쉬워요.</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-telemedicine-3.webp" alt="식탁 위 스마트폰을 세워 두고 화상진료를 받으며 고개를 끄덕이는 60대 여성" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">3컷</span>
+                  <figcaption class="ec-bubble">
+                    <span class="ec-who">아내</span>핵심은 건강보험! 같은 의원에서 월 2회까지 되고, 3번째부터는 전액 본인부담이에요.
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>‘월 2회’는 같은 의원 기준, 3번째부터는 전액 본인부담!</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-telemedicine-4.webp" alt="약국 카운터에서 약사에게서 약 봉투를 받으며 엄지척하는 60대 여성" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">4컷</span>
+                  <figcaption class="ec-bubble ec-bubble--right">
+                    <span class="ec-who">아내</span>약은 원칙적으로 약국에 가서 받고, 일부 대상만 집에서 받을 수 있대요!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>약 수령 방법까지 확인하면 비대면진료 준비 끝! 엄지척!</p>
+              </figure>
+            </div>
+
+            <p class="ec-summary"><strong>핵심 한 줄</strong>비대면진료는 같은 의원 월 2회까지 건강보험이 적용되고, 3번째부터는 전액 본인부담이에요. 약은 원칙적으로 약국에 가서 받아요.</p>
+            <div class="ec-foot">
+              <p class="ec-source">출처: 보건복지부 비대면진료 제도 안내(2026-12-24 시행)</p>
+              <a class="ec-more" href="health.html">건강 정보·비대면진료 안내 →</a>
+            </div>
+          </article>
+
+          <!-- ③ 기관사칭 전화 끊는 법 -->
+          <article class="ec-comic" id="comic-voice-phishing" role="tabpanel" aria-labelledby="ecTab-voice-phishing" hidden>
+            <div class="ec-comic-head">
+              <span class="pill tm-pill-danger">금융/사기</span>
+              <h3 class="ec-comic-title">기관사칭 전화 끊는 법</h3>
+            </div>
+            <p class="ec-comic-lead">‘검찰입니다’ 전화를 받았다면? 오늘은 끊는 법을 그림으로 익혀 봐요.</p>
+
+            <div class="ec-panels">
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-voice-phishing-1.webp" alt="거실에서 전화를 받고 가슴에 손을 얹은 채 놀라는 60대 남편" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">1컷</span>
+                  <figcaption class="ec-bubble">
+                    <span class="ec-who">남편</span>“검찰입니다, 계좌 확인이 필요합니다”라고 하는데…?
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>기관을 사칭하는 전화는 ‘돈이 걸렸다’며 겁을 줘요.</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-voice-phishing-2.webp" alt="스마트폰을 멀리 들고 의심스러운 표정으로 쳐다보는 남편, 옆에 경고 표시" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">2컷</span>
+                  <figcaption class="ec-bubble ec-bubble--right">
+                    <span class="ec-who ec-who--note">해설</span>수사기관·금감원은 전화·문자로 송금, 앱 설치, 신분증 사진을 절대 요구하지 않아요!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>‘송금·앱 설치·신분증 사진’을 요구하면 100% 사기예요.</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-voice-phishing-3.webp" alt="단호한 표정으로 스마트폰의 빨간 통화 종료 버튼을 누르는 남편" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">3컷</span>
+                  <figcaption class="ec-bubble">
+                    <span class="ec-who">남편</span>“알겠습니다, 끊고 공식 번호로 다시 확인하겠습니다.” 한마디 후 바로 통화 종료!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>끊는 것이 가장 좋은 대처예요. 끊어도 아무 문제 없어요!</p>
+              </figure>
+
+              <figure class="ec-panel">
+                <div class="ec-frame">
+                  <img src="assets/images/comics/comic-voice-phishing-4.webp" alt="식탁에서 차를 마시며 안도하는 부부, 식탁 위에 놓인 스마트폰" width="960" height="720" loading="lazy" decoding="async" />
+                  <span class="ec-num" aria-hidden="true">4컷</span>
+                  <figcaption class="ec-bubble ec-bubble--right">
+                    <span class="ec-who">부부</span>의심될 땐 112·1332(금융감독원), 그리고 가족에게 바로 확인!
+                  </figcaption>
+                </div>
+                <p class="ec-takeaway"><b>한 줄 정리</b>확인 후 차 한 잔 — 오늘도 안전하게!</p>
+              </figure>
+            </div>
+
+            <p class="ec-summary"><strong>핵심 한 줄</strong>전화·문자로 송금, 앱 설치, 신분증 사진을 요구하면 바로 끊고 112·1332·가족에게 확인하세요!</p>
+            <div class="ec-foot">
+              <p class="ec-source">출처: 경찰청·금융감독원 보이스피싱 예방 수칙 · 그림은 이해를 돕기 위한 삽화입니다.</p>
+              <a class="ec-more" href="safety.html">생활금융·사기 예방 3원칙 →</a>
+            </div>
+          </article>
         </div>
 
         <p class="tm-showing" id="termShowing" aria-live="polite"></p>
@@ -367,8 +906,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261224-2"></script>
-  <script src="assets/js/app.js?v=20261224-2"></script>
+  <script src="assets/js/data.js?v=20261224-comic1"></script>
+  <script src="assets/js/app.js?v=20261224-comic1"></script>
   <script>
     (function () {
       'use strict';
@@ -399,6 +938,7 @@
           id: 'term-nhis-voluntary',
           name: '건강보험 임의계속가입',
           cat: 'nhis',
+          comic: 'comic-nhis-continue',
           plain: '직장을 그만둬 지역가입자로 바뀌면 건강보험료가 갑자기 오를 수 있어요. 이때 신청하면 전에 내던 직장 보험료 수준으로 최대 36개월까지 계속 낼 수 있는 제도예요.',
           example: '퇴직 후 건보료 고지서가 확 오르면, 지역가입자가 된 날부터 2개월 안에 공단에 ‘임의계속가입’을 신청해 보세요.',
           diff: '국민연금 임의계속가입은 ‘연금을 더 모으는’ 제도, 건강보험 임의계속가입은 ‘건강보험료 부담을 줄이는’ 제도예요. 이름만 비슷하고 대상과 목적이 달라요.',
@@ -553,6 +1093,7 @@
           id: 'term-voice-phishing',
           name: '보이스피싱',
           cat: 'fraud',
+          comic: 'comic-voice-phishing',
           plain: '전화로 기관·은행·가족을 사칭해서 ‘안전 계좌로 돈을 옮겨라’, ‘원격제어 앱을 깔아라’라고 속이는 사기예요.',
           example: '‘검찰입니다, 계좌가 범죄에 이용됐습니다’라는 전화는 100% 보이스피싱이에요. 바로 끊고 112·1394로 확인하세요.',
           keywords: ['전화 사기', '기관사칭', '검찰', '1394', '112'],
@@ -886,6 +1427,9 @@
 
       function renderGrid() {
         var tokens = currentQuery.trim().split(/\s+/).map(normalize).filter(Boolean);
+        // 검색어를 치거나 분야를 고르면 4컷 만화는 잠시 접어 결과가 바로 보이게
+        var showcase = document.getElementById('comicShowcase');
+        if (showcase) showcase.hidden = (tokens.length > 0 || currentCat !== 'all');
         var grid = document.getElementById('termGrid');
         var html = [];
         var shown = 0;
@@ -904,6 +1448,9 @@
           var linkHtml = term.link
             ? '<a class="tm-link" href="' + esc(term.link.href) + '">관련 안내: ' + esc(term.link.label) + ' →</a>'
             : '';
+          var comicHtml = term.comic
+            ? '<a class="tm-comic-link" href="#' + esc(term.comic) + '" data-comic-link="' + esc(term.comic) + '">🎨 4컷 만화로 보기</a>'
+            : '';
           var diffHtml = term.diff ? '<p class="tm-diff">💡 차이 한 줄: ' + esc(term.diff) + '</p>' : '';
           html.push('<article class="tm-card" id="' + esc(term.id) + '" data-cat="' + esc(term.cat) + '">' +
             '<div class="tm-head"><span class="pill ' + c.pill + '">' + esc(c.label) + '</span><span class="tm-num">' + num + '</span></div>' +
@@ -911,7 +1458,7 @@
             '<p class="tm-plain">' + esc(term.plain) + '</p>' +
             '<p class="tm-example"><span class="tm-example-label">예</span>' + esc(term.example) + '</p>' +
             diffHtml +
-            '<div class="tm-foot">' + linkHtml + '</div>' +
+            '<div class="tm-foot">' + comicHtml + linkHtml + '</div>' +
           '</article>');
         });
 
@@ -921,6 +1468,20 @@
           grid.innerHTML = html.join('');
         }
         document.getElementById('termShowing').textContent = '용어 ' + TERMS.length + '개 중 ' + shown + '개를 보여주고 있어요' + (currentQuery.trim() ? ' · 검색어: ' + currentQuery.trim() : '');
+      }
+
+      function showComic(id) {
+        var target = document.getElementById(id);
+        if (!target || !target.classList.contains('ec-comic')) return;
+        document.querySelectorAll('.ec-comic').forEach(function (panel) {
+          panel.hidden = panel.id !== id;
+        });
+        document.querySelectorAll('.ec-tab').forEach(function (tab) {
+          var on = tab.getAttribute('aria-controls') === id;
+          tab.classList.toggle('is-active', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.setAttribute('tabindex', on ? '0' : '-1');
+        });
       }
 
       function setCategory(cat) {
@@ -965,6 +1526,33 @@
           renderGrid();
         });
 
+        // 4컷 만화 탭 전환 · 용어 카드의 '🎨 4컷 만화로 보기' 바로가기
+        document.addEventListener('click', function (ev) {
+          var tab = ev.target.closest('.ec-tab');
+          if (tab) {
+            showComic(tab.getAttribute('aria-controls'));
+            return;
+          }
+          var clink = ev.target.closest('[data-comic-link]');
+          if (!clink) return;
+          ev.preventDefault();
+          var cid = clink.getAttribute('data-comic-link');
+          var input = document.getElementById('termSearchInput');
+          if (input) input.value = '';
+          currentQuery = '';
+          currentCat = 'all';
+          renderFilters();
+          renderGrid();
+          showComic(cid);
+          var cel = document.getElementById(cid);
+          if (cel) {
+            if (window.history && history.replaceState) history.replaceState(null, '', '#' + cid);
+            window.setTimeout(function () {
+              cel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        });
+
         // 월간 체크리스트 등에서 #term-... 링크로 들어오면 해당 카드로 이동해 반짝 표시
         var hash = (window.location.hash || '').replace('#', '');
         if (hash && hash.indexOf('term-') === 0) {
@@ -977,6 +1565,17 @@
             window.setTimeout(function () {
               target.classList.remove('is-highlight');
             }, 3600);
+          }
+        }
+
+        // #comic-... 링크로 들어오면 해당 4컷 만화 탭을 열고 이동
+        if (hash && hash.indexOf('comic-') === 0) {
+          showComic(hash);
+          var comicEl = document.getElementById(hash);
+          if (comicEl) {
+            window.setTimeout(function () {
+              comicEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 160);
           }
         }
       });
