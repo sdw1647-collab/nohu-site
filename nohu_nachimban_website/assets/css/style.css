@@ -2772,6 +2772,47 @@ body.welcome-open {
   transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 
+/* 2026-12-23 건강맨님 요청: PC(가로 1280px 이상 — 콘텐츠 880px 양옆으로 좌측 여백이 생기는 노트북·데스크톱)에서
+ * 중년 부부 배경 사진을 좌측 여백으로 옮겨 글씨·4개 카드에 얼굴이 가리지 않고 은은하게 잘 보이도록 보정.
+ * - 사진만 ::after 레이어로 분리해 왼쪽으로 이동(calc(50% - 26vw), 세로 44%) → 얼굴이 콘텐츠 바깥 왼쪽 모서리에 자리
+ * - 사진 레이어에는 은은한 네이비 덮개(0.58)를 넘기고 얼굴 자리는 약 40% 노출, 얼굴 주변만 타원형으로 밝게(0.60 → 0.66)
+ * - 사진 레이어 오른쪽은 마스크로 부드럽게 투명해지며 뒤의 기본 네이비 배경(기존과 동일한 165deg 덮개+골드 광채)이 드러나
+ *   중앙·우측 콘텐츠 영역은 기존처럼 진한 네이비(약 87%) 그대로 → 글씨·카드 가독성 저하 없음
+ * - 1280px 미만(태블릿·모바일 ≤480px 포함)은 기존 중앙 은은한 표현 그대로 유지 */
+@media (min-width: 1280px) {
+  .welcome-gate {
+    background:
+      radial-gradient(820px 460px at 50% -8%, rgba(233, 194, 123, 0.24), transparent 68%),
+      radial-gradient(620px 460px at 92% 108%, rgba(200, 138, 43, 0.2), transparent 62%),
+      radial-gradient(520px 420px at 4% 100%, rgba(61, 105, 170, 0.26), transparent 65%),
+      linear-gradient(165deg, rgba(10, 23, 48, 0.85) 0%, rgba(16, 32, 66, 0.86) 46%, rgba(22, 42, 82, 0.88) 100%),
+      linear-gradient(165deg, #0a1730 0%, #122347 48%, #1b315e 100%);
+  }
+  .welcome-gate::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(300px 310px at 9% 53%, rgba(10, 23, 48, 0) 0%, rgba(10, 23, 48, 0) 34%, rgba(10, 23, 48, 0.5) 78%, rgba(10, 23, 48, 0.66) 100%),
+      linear-gradient(165deg, rgba(10, 23, 48, 0.58) 0%, rgba(16, 32, 66, 0.58) 46%, rgba(22, 42, 82, 0.6) 100%),
+      url("../images/couple-bg-intro.jpg") calc(50% - 26vw) 44% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 16%, rgba(0, 0, 0, 0.72) 21%, rgba(0, 0, 0, 0.28) 26%, transparent 31%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 16%, rgba(0, 0, 0, 0.72) 21%, rgba(0, 0, 0, 0.28) 26%, transparent 31%);
+  }
+}
+
+/* 1440px 이상(노트북·모니터): 좌측 여백이 더 넓어지므로 사진을 조금 덜 당기고(24vw) 얼굴 밝은 창을 11% 지점에 맞춤 */
+@media (min-width: 1440px) {
+  .welcome-gate::after {
+    background:
+      radial-gradient(300px 310px at 11% 53%, rgba(10, 23, 48, 0) 0%, rgba(10, 23, 48, 0) 34%, rgba(10, 23, 48, 0.5) 78%, rgba(10, 23, 48, 0.66) 100%),
+      linear-gradient(165deg, rgba(10, 23, 48, 0.58) 0%, rgba(16, 32, 66, 0.58) 46%, rgba(22, 42, 82, 0.6) 100%),
+      url("../images/couple-bg-intro.jpg") calc(50% - 24vw) 44% / cover no-repeat;
+  }
+}
+
 .welcome-gate[hidden] {
   display: none;
 }
