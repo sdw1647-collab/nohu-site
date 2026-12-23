@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223-intro3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-boost1" />
   <style>
     /* ============================================================
      * 🗓️ 이달의 꼭 챙길 일 (monthly-check.html 전용)
@@ -230,6 +230,18 @@
       line-height: 1.55;
       color: #7a5416;
     }
+    .mc-item-prep {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border-left: 4px solid var(--green);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #173d2f;
+    }
     .mc-item-foot {
       display: flex;
       flex-wrap: wrap;
@@ -379,7 +391,7 @@
       <div class="container">
         <span class="pill pill-gold">🗓️ 5070 생활 필수 코너</span>
         <h1>🗓️ 이달의 꼭 챙길 일 — 5070 월간 체크리스트</h1>
-        <p>매달 놓치면 손해 보는 일만 딱 5가지로 추렸어요. 달을 눌러 이번 달 할 일을 확인하고, 끝낸 일은 체크해 두고, 단톡방에 요약을 복사해 친구들과 함께 챙겨 보세요.</p>
+        <p>매달 놓치면 손해 보는 일만 딱 5가지로 추렸어요. 달을 눌러 이번 달 할 일을 확인하고, 끝낸 일은 체크해 두고, 단톡방에 요약을 복사해 친구들과 함께 챙겨 보세요. <strong>2026년 12월·2027년 1월</strong>은 <strong>🧰 준비물 / 바로 확인</strong> 팁과 공식·관련 안내 링크까지 더 알차게 담았어요.</p>
         <div class="hero-actions" style="margin-top: 18px;">
           <a class="btn btn-gold" href="#monthly">이번 달 체크리스트 보기 ↓</a>
           <a class="btn btn-outline-light" href="smartphone-guide.html">📱 스마트폰 1분 따라하기 →</a>
@@ -472,8 +484,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261223-intro3"></script>
-  <script src="assets/js/app.js?v=20261223-intro3"></script>
+  <script src="assets/js/data.js?v=20261223-boost1"></script>
+  <script src="assets/js/app.js?v=20261223-boost1"></script>
   <script>
     (function () {
       'use strict';
@@ -493,40 +505,59 @@
               title: '국가건강검진 마감 확인',
               desc: '올해 대상이라면 국가건강검진은 12월 31일이 마감이에요. 아직 안 받았다면 남은 검진 기관과 예약 가능한 날짜를 먼저 확인하세요.',
               tip: '확인 시기: 12월 중순 전 · The건강보험 앱·공단 1577-1000',
-              href: 'health.html',
-              linkLabel: '건강 정보·30초 자가체크'
+              prep: '신분증(모바일 신분증도 가능)·검진 안내문 챙기기 · ‘The건강보험’ 앱이나 1577-1000에서 검진 대상·남은 기관 확인',
+              links: [
+                { href: 'health.html', label: '건강 정보·30초 자가체크' },
+                { href: 'smartphone-guide.html#guide-4', label: '스마트폰: 병원 예약·건강보험 앱 활용' },
+                { href: 'smartphone-guide.html#guide-8', label: '스마트폰: 모바일 신분증' }
+              ]
             },
             {
               id: 'y2026-m12-2',
               title: '연말정산 영수증·기부금·의료비 챙기기',
               desc: '내년 1월 연말정산에 쓸 기부금 영수증과 의료비·교육비·연금 납입 내역을 미리 모아 두면 놓치는 공제가 줄어요.',
               tip: '확인 시기: 12월 말까지 · 기부금은 12월 31일 전에 기부해야 공제 대상',
-              href: 'easy-terms.html#term-annual-settlement',
-              linkLabel: '용어 사전: 연말정산 간소화'
+              prep: '기부금 영수증은 12월 31일 전에 기부한 것만 · 홈택스 ‘연말정산 간소화’에서 의료비·교육비·연금 납입 자료 미리 확인',
+              links: [
+                { href: 'easy-terms.html#term-annual-settlement', label: '용어 사전: 연말정산 간소화' },
+                { href: 'easy-terms.html#term-basic-deduction', label: '용어 사전: 기본공제' },
+                { href: 'easy-terms.html#term-tax-credit', label: '용어 사전: 소득공제 vs 세액공제' }
+              ]
             },
             {
               id: 'y2026-m12-3',
               title: '독감 예방접종 확인',
               desc: '만 65세 이상 어르신은 독감 예방접종을 무료로 맞을 수 있어요. 아직 안 맞았다면 남은 접종 기간을 보건소·병원에 확인하세요.',
               tip: '확인 시기: 12월 중 · 지자체·보건소마다 마감일이 달라요',
-              href: 'health.html',
-              linkLabel: '건강 정보'
+              prep: '신분증(모바일 신분증 가능)·예방접종 기록 챙기기 · 지자체·보건소마다 마감일이 달라요(대개 12월 중)',
+              links: [
+                { href: 'health.html', label: '건강 정보' },
+                { href: 'smartphone-guide.html#guide-8', label: '스마트폰: 모바일 신분증' },
+                { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+              ]
             },
             {
               id: 'y2026-m12-4',
               title: '겨울철 혈압·한파 건강관리',
               desc: '기온이 뚝 떨어지면 혈압이 오르고 심뇌혈관 위험이 커져요. 이불에서 천천히 일어나고, 외출할 때 목·머리·손발을 따뜻하게 하세요.',
               tip: '아침 약 먹는 시간 지키기 · 한파특보 때는 외출 줄이기',
-              href: 'health.html#selfcheck',
-              linkLabel: '30초 건강 자가체크'
+              prep: '아침 혈압 수치 적어 두기 · 한파특보는 기상청·지자체 안내 확인, 혈압약은 거르지 않기',
+              links: [
+                { href: 'health.html#selfcheck', label: '30초 건강 자가체크' },
+                { href: 'easy-terms.html#term-blood-pressure', label: '용어 사전: 혈압 수축기/이완기' }
+              ]
             },
             {
               id: 'y2026-m12-5',
               title: '2027년 바뀌는 정책 미리보기',
               desc: '2027년부터 달라지는 세금·연금·건보료·생활 제도를 미리 알아 두면 연초에 서두르지 않아도 돼요.',
               tip: '확인 시기: 12월 말~1월 초 · 공식 발표 기준으로 확인',
-              href: '2027-life-guide.html',
-              linkLabel: '2027 생활·정책 변화 14선'
+              prep: '세금·연금·건보료·생활 혜택 중 내게 해당하는 항목 표시해 두기 · 숫자는 공식 발표·기관 안내로 확인',
+              links: [
+                { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' },
+                { href: '2027-pension-guide.html', label: '2027 연금·건보료 가이드' },
+                { href: 'pension.html', label: '연금·건보료 계산기 2종' }
+              ]
             }
           ]
         },
@@ -540,40 +571,58 @@
               title: '자동차세 연납 할인 신청',
               desc: '1월에 1년 치 자동차세를 미리 내면 지자체마다 정한 비율만큼 할인받을 수 있어요. 신청 기간과 할인율은 해마다 달라요.',
               tip: '확인 시기: 1월 중순~말 · 위택스·지자체 공고에서 확인',
-              href: 'safety.html',
-              linkLabel: '생활금융 혜택 모아보기'
+              prep: '차량 번호·자동차세 고지 금액 확인 · 위택스나 지자체 공고에서 신청 기간·할인율 확인(해마다 달라요)',
+              links: [
+                { href: 'safety.html', label: '생활금융 혜택 모아보기' },
+                { href: '2027-life-guide.html', label: '2027 생활·정책 변화 14선' }
+              ]
             },
             {
               id: 'y2027-m1-2',
               title: '연말정산 간소화 자료 확인',
               desc: '국세청 홈택스 ‘연말정산 간소화’에서 의료비·기부금·교육비·연금 납입 자료를 확인하세요. 1월 중순부터 열려요.',
               tip: '회사에 제출하기 전에 빠진 자료가 없는지 꼭 대조해 보세요',
-              href: 'easy-terms.html#term-annual-settlement',
-              linkLabel: '용어 사전: 연말정산 간소화'
+              prep: '홈택스 > 연말정산 간소화(1월 중순부터 열림) · 의료비·기부금·교육비·연금 납입 자료 빠진 것 대조',
+              links: [
+                { href: 'easy-terms.html#term-annual-settlement', label: '용어 사전: 연말정산 간소화' },
+                { href: 'easy-terms.html#term-basic-deduction', label: '용어 사전: 기본공제' },
+                { href: 'easy-terms.html#term-tax-credit', label: '용어 사전: 소득공제 vs 세액공제' }
+              ]
             },
             {
               id: 'y2027-m1-3',
               title: '설 명절 스미싱·택배 사기 주의',
               desc: '명절이 다가오면 ‘택배 조회’, ‘설 선물 배송’, ‘정부 지원금’을 사칭하는 문자 링크가 늘어요. 모르는 링크는 누르지 말고 삭제하세요.',
               tip: '확인 시기: 설 전 2~3주 · 가족에게도 링크를 누르지 말라고 알려 주기',
-              href: 'safety.html',
-              linkLabel: '생활금융·사기 예방 3원칙'
+              prep: '모르는 문자의 링크는 누르지 말고 삭제 · 가족에게 “링크 누르지 말라”고 미리 알리기 · 의심되면 118·1332',
+              links: [
+                { href: 'safety.html', label: '생활금융·사기 예방 3원칙' },
+                { href: 'smartphone-guide.html#guide-2', label: '스마트폰: 스미싱 문자 차단' },
+                { href: 'smartphone-guide.html#guide-12', label: '스마트폰: 스팸 전화·문자 자동 차단' }
+              ]
             },
             {
               id: 'y2027-m1-4',
               title: '겨울철 낙상·혈압 주의',
               desc: '빙판길에 넘어지면 고관절 골절 위험이 커요. 미끄럼 방지 신발과 장갑을 챙기고, 아침에는 이불에서 1~2분 앉아 있다가 일어나세요.',
               tip: '확인 시기: 1~2월 한파 기간 내내 · 혈압약은 거르지 마세요',
-              href: 'health.html#selfcheck',
-              linkLabel: '30초 건강 자가체크'
+              prep: '미끄럼 방지 신발·장갑 챙기기 · 아침에 이불에서 1~2분 앉았다 일어나기 · 혈압약은 거르지 않기',
+              links: [
+                { href: 'health.html#selfcheck', label: '30초 건강 자가체크' },
+                { href: 'easy-terms.html#term-blood-pressure', label: '용어 사전: 혈압 수축기/이완기' }
+              ]
             },
             {
               id: 'y2027-m1-5',
               title: '새해 국가건강검진 대상 확인',
               desc: '출생연도와 검진 주기에 따라 올해 일반검진·암검진 대상이 달라요. The건강보험 앱이나 공단(1577-1000)에서 내가 대상인지 먼저 확인하세요.',
               tip: '확인 시기: 1월 초 · 연초에 미리 예약해 두면 원하는 날짜를 잡기 쉬워요',
-              href: 'health.html',
-              linkLabel: '건강 정보·검진 안내'
+              prep: '출생연도·검진 주기 확인 · The건강보험 앱 또는 1577-1000에서 ‘검진 대상 조회’ 후 바로 예약',
+              links: [
+                { href: 'health.html', label: '건강 정보·검진 안내' },
+                { href: 'smartphone-guide.html#guide-4', label: '스마트폰: 병원 예약·건강보험 앱 활용' },
+                { href: '2027-pension-guide.html', label: '2027 연금·건보료 가이드' }
+              ]
             }
           ]
         },
@@ -1144,9 +1193,17 @@
         list.innerHTML = info.items.map(function (item, idx) {
           var done = isDone(item.id);
           var inputId = 'mcCheck-' + item.id;
-          var linkHtml = item.href
-            ? '<a class="mc-item-link" href="' + esc(item.href) + '">관련 안내: ' + esc(item.linkLabel || '자세히 보기') + ' →</a>'
+          var linkDefs = (item.links && item.links.length)
+            ? item.links
+            : (item.href ? [{ href: item.href, label: item.linkLabel || '자세히 보기' }] : []);
+          var linkHtml = linkDefs.length
+            ? linkDefs.map(function (l) {
+                return '<a class="mc-item-link" href="' + esc(l.href) + '">관련 안내: ' + esc(l.label || '자세히 보기') + ' →</a>';
+              }).join('')
             : '<span></span>';
+          var prepHtml = item.prep
+            ? '<span class="mc-item-prep">🧰 준비물 / 바로 확인: ' + esc(item.prep) + '</span>'
+            : '';
           return '<li class="mc-item' + (done ? ' is-done' : '') + '" data-item-id="' + esc(item.id) + '">' +
             '<label class="mc-item-label" for="' + inputId + '">' +
               '<input type="checkbox" class="mc-check" id="' + inputId + '" data-mc-check="' + esc(item.id) + '"' + (done ? ' checked' : '') + ' />' +
@@ -1154,6 +1211,7 @@
                 '<span class="mc-item-title">' + (idx + 1) + '. ' + esc(item.title) + '</span>' +
                 '<span class="mc-item-desc">' + esc(item.desc) + '</span>' +
                 '<span class="mc-item-tip">⏰ ' + esc(item.tip) + '</span>' +
+                prepHtml +
               '</span>' +
             '</label>' +
             '<div class="mc-item-foot">' + linkHtml +
@@ -1190,6 +1248,7 @@
           lines.push(mark + ' ' + (idx + 1) + '. ' + item.title);
           lines.push('   ' + item.desc);
           lines.push('   ⏰ ' + item.tip);
+          if (item.prep) lines.push('   🧰 ' + item.prep);
         });
         lines.push('');
         lines.push('▶ 체크리스트 열기: ' + window.location.href.split('#')[0]);

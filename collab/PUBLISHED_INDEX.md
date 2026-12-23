@@ -153,9 +153,9 @@
 | `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 13곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
 | `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 27편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 51편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
-| `monthly-check.html` | 🗓️ 이달의 꼭 챙길 일 (월간 체크리스트) | 2026년 12월 기본 선택, 1~12월 월별 핵심 할 일 5가지(체크박스·확인 시기·관련 링크), 진행률(`N / 5 완료`), 단톡방 공유용 요약 복사, 체크는 localStorage(이 기기에서만) 저장 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/monthly-check.html |
-| `smartphone-guide.html` | 📱 스마트폰 1분 따라하기 | 갤럭시·아이폰 기기별 6편(글씨 키우기·스미싱 차단·키오스크·병원 예약·카톡 사진 정리·위급 도움 요청), 분야 필터(화면/설정·안전/사기·생활/예약·카톡/사진), 큰 번호 단계·화이트보드풍 SVG 도해, 접기/펼치기·설명 복사 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/smartphone-guide.html |
-| `easy-terms.html` | 📖 초등학생도 아는 용어 한 줄 사전 | 연금·건보료·세금·부동산·보험·금융/사기·건강 용어 30개, 실시간 검색·분야 필터, 초등학생 눈높이 한 줄 풀이·쉬운 예시·관련 링크 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-terms.html |
+| `monthly-check.html` | 🗓️ 이달의 꼭 챙길 일 (월간 체크리스트) | 2026년 12월 기본 선택, 1~12월 월별 핵심 할 일 5가지(체크박스·확인 시기·관련 링크), 2026년 12월·2027년 1월은 🧰 준비물 / 바로 확인 팁과 공식·관련 안내 다중 링크 보강(스마트폰 가이드·용어 사전·2027 가이드·생활금융 연계), 진행률(`N / 5 완료`), 단톡방 공유용 요약 복사(준비물 포함), 체크는 localStorage(이 기기에서만) 저장 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/monthly-check.html |
+| `smartphone-guide.html` | 📱 스마트폰 1분 따라하기 | 갤럭시·아이폰 기기별 12편(글씨 키우기·스미싱 차단·키오스크·병원 예약·카톡 사진 정리·위급 도움 요청 + 정부24 주민등록등본·모바일 신분증·카카오페이 모바일 송금·유튜브 자막·소리·가족 단톡방 사진·동영상·스팸 전화·문자 자동 차단), 분야 필터(화면/설정 2·안전/사기 4·생활/예약 4·카톡/사진 2, 개수 표시), 큰 번호 단계·화이트보드풍 SVG 도해, 접기/펼치기·설명 복사 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/smartphone-guide.html |
+| `easy-terms.html` | 📖 초등학생도 아는 용어 한 줄 사전 | 연금·건보료·세금·부동산·보험·금융/사기·건강 용어 50개(기존 30개 + 주택연금·즉시연금·유족연금·조기노령연금·연기연금·재산세·증여세·상속세·연금소득세·기본공제·해약환급금·납입면제·갱신형 vs 비갱신형·예금자보호(예금보험공사 안내 2025.9.1~ 1인당 1억 원)·휴면예금·대사증후군·수면무호흡증·백내장·황반변성·대상포진·인지기능·경도인지장애 20개), 실시간 검색·분야 필터, 초등학생 눈높이 한 줄 풀이·쉬운 예시·관련 링크 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-terms.html |
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 
