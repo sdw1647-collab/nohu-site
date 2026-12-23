@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보험사 조사 서류 서명 전 점검 8선 · 6탭 요약 | 노후 나침반</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 12px 48px;
+      background: #f1f5f9;
+      font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 41, 66, 0.1);
+    }
+    header {
+      background: linear-gradient(135deg, #0F2942 0%, #1D4ED8 100%);
+      color: #fff;
+      padding: 26px 22px;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    header p { margin: 0; font-size: 15px; color: #dbeafe; }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    nav.tabs button {
+      flex: 1 1 auto;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      padding: 10px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    nav.tabs button.active {
+      background: #0F2942;
+      color: #fff;
+      border-color: #0F2942;
+    }
+    .panel { display: none; padding: 22px; }
+    .panel.active { display: block; }
+    h2 { margin: 0 0 12px; font-size: 20px; color: #0F2942; }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card.warn { background: #fff7ed; border-color: #fed7aa; }
+    .card.info { background: #eff6ff; border-color: #bfdbfe; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0F2942; color: #fff; }
+    .red { color: #c62828; font-weight: 700; }
+    .blue { color: #1D4ED8; font-weight: 700; }
+    .orange { color: #e65100; font-weight: 700; }
+    label.chk {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .calc-box input[type="date"] {
+      padding: 8px 10px;
+      font-size: 15px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      margin-right: 8px;
+    }
+    .calc-btn {
+      background: #1D4ED8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #fff9c4;
+      border-radius: 8px;
+      color: #0F2942;
+      font-weight: 700;
+    }
+    footer {
+      padding: 18px 22px 24px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+    .btn-blog { background: #0F2942; color: #fff; }
+    .btn-buddy { background: #1D4ED8; color: #fff; }
+    .btn-home { background: #e2e8f0; color: #0F2942; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">기준 확인일 2026-12-23 · 노후 나침반 6탭 요약</div>
+      <h1>보험사 조사 서류 서명 전 점검 기준 8선</h1>
+      <p>서명 전 범위 확인 후 판단하세요. 과장 없이 공식 규정과 실전 대응 문구만 담았습니다.</p>
+    </header>
+
+    <nav class="tabs" id="tabNav">
+      <button type="button" class="active" data-tab="t1">핵심요약</button>
+      <button type="button" data-tab="t2">비교분석</button>
+      <button type="button" data-tab="t3">실전전략</button>
+      <button type="button" data-tab="t4">간단 계산기</button>
+      <button type="button" data-tab="t5">주의사항</button>
+      <button type="button" data-tab="t6">실천체크</button>
+    </nav>
+
+    <section class="panel active" id="t1">
+      <h2>핵심 요약 4줄</h2>
+      <div class="card info">
+        <strong>1. 개인정보 동의서</strong>는 기본 청구·심사용인지 먼저 확인하고, 의료자문 동의 문구가 섞여 있지 않은지 항목 분리를 살핍니다.
+      </div>
+      <div class="card">
+        <strong>2. 의료기록 열람·심평원 인증</strong>은 공란·전체 기간이나 <span class="red">5년 치 포괄 노출</span> 대신, 관련 병원·기간·진료과를 특정하거나 직접 제출을 권장합니다.
+      </div>
+      <div class="card info">
+        <strong>3. 의료자문·독립손해사정사</strong>는 사전 설명 요구(보험업감독규정 제4-35조의2 제11항), <span class="blue">제3의료기관 추가 자문(보험사 전액 부담, 시행세칙 제2-34조의2 제5항)</span>, 착수 전 통보·동의 또는 <span class="red">7일</span> 미착수 시 선임권(제9-16조)을 활용하세요.
+      </div>
+      <div class="card warn">
+        <strong>4. 합의서·민원 창구:</strong> 부제소 합의(&lsquo;향후 소송·이의 제기 불가&rsquo;)는 섣부른 서명을 주의하고, 부당한 압박·감액 통보 시 <span class="blue">금융감독원 1332</span>로 상담하세요.
+      </div>
+    </section>
+
+    <section class="panel" id="t2">
+      <h2>8선 한눈에 비교하기</h2>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>확인 기준</th><th>주요 주의·권리</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 개인정보 동의서</td><td>기본 청구·심사용 여부</td><td>의료자문 문구 분리 확인</td></tr>
+          <tr><td>② 의료기록 열람 동의서</td><td>병원명·기간·진료과·종류 특정</td><td>정당한 사유 없는 거부 시 지연이자·<span class="red">30영업일</span> 예외 가능</td></tr>
+          <tr><td>③ 심평원 진료기록</td><td>의무 동의 대상 아님</td><td><span class="red">5년 치</span> 포괄 인증 대신 필요 기록 별도 제출</td></tr>
+          <tr><td>④ 의료자문 동의서</td><td>사유·내용·제공 자료 사전 설명</td><td><span class="blue">제3의료기관(종합병원 전문의) 보험사 전액 부담</span> (2026-09-10 시행)</td></tr>
+          <tr><td>⑤ 합의서(부제소)</td><td>이의 제기 불가 문구 확인</td><td><span class="orange">섣부른 서명 주의</span></td></tr>
+          <tr><td>⑥ 백지 위임장·사본</td><td>공란 서명 금지·사진 보관</td><td>감액·부지급 시 <span class="blue">손해사정서 교부</span> 요구</td></tr>
+          <tr><td>⑦ 독립손해사정사</td><td>착수 전 통보·동의 / <span class="red">7일</span> 미착수</td><td>보수 <span class="blue">보험사 부담</span> (제9-16조, 2024-08-07 시행)</td></tr>
+          <tr><td>⑧ 민원·분쟁조정</td><td>부당 압박·감액 통보 시</td><td><span class="blue">금융감독원 1332</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="t3">
+      <h2>상황별 거절 · 조정 한마디 4가지</h2>
+      <div class="card"><strong>① 열람 범위가 넓거나 공란일 때:</strong><br />&ldquo;이번 청구와 관련된 병원명·기간·진료과를 먼저 적어 주시면 확인 후 서명하겠습니다.&rdquo;</div>
+      <div class="card"><strong>② 심평원 본인인증을 요구할 때:</strong><br />&ldquo;5년 치 전체 내역 인증은 어렵고, 심사에 꼭 필요한 병원 기록만 알려 주시면 직접 떼어 드리겠습니다.&rdquo;</div>
+      <div class="card"><strong>③ 의료자문 동의를 요청받을 때:</strong><br />&ldquo;자문 의뢰 사유와 보내는 자료 목록을 서면이나 문자로 먼저 설명해 주세요. 가족과 읽어 보고 답하겠습니다.&rdquo;</div>
+      <div class="card"><strong>④ 당일 합의서 서명을 재촉할 때:</strong><br />&ldquo;오늘 바로 결정하기 어렵습니다. 손해사정서를 먼저 받아 보고 충분히 검토한 뒤 연락드리겠습니다.&rdquo;</div>
+    </section>
+
+    <section class="panel calc-box" id="t4">
+      <h2>간단 일정 계산기 (7일 · 30영업일 기준)</h2>
+      <p style="font-size:14px; color:#475569;">보험사고 통보(접수 완료)일을 입력하면 독립손해사정사 선임권 참고일(7일 경과)과 일반적인 지급예정일(30영업일, 공휴일 제외 근사치)을 계산해 드립니다.</p>
+      <div style="margin:12px 0;">
+        <input type="date" id="claimDate" />
+        <button type="button" class="calc-btn" onclick="calcDates()">날짜 계산하기</button>
+      </div>
+      <div class="result" id="calcResult">접수 완료일을 선택하고 [날짜 계산하기]를 눌러 주세요.</div>
+    </section>
+
+    <section class="panel" id="t5">
+      <h2>주의사항 및 공식 출처 (확인일 2026-12-23)</h2>
+      <div class="card warn">
+        • &lsquo;절대 서명 금지&rsquo;처럼 단정적으로 접근하기보다 <strong>범위 확인 후 판단</strong>하세요.<br />
+        • 개별 약관, 특약, 질병 이력에 따라 적용이 달라질 수 있으므로 실제 분쟁 시 전문가 또는 금융감독원 1332 확인이 필요합니다.
+      </div>
+      <div class="card">
+        • 금융위원회 보험업감독규정 제4-35조의2 제11항 (의료자문 사전 설명 의무)<br />
+        • 금융감독원 보험업감독업무시행세칙 제2-34조의2 제5항 (제3의료기관 추가 자문, 2026-09-10 시행)<br />
+        • 금융위원회 보험업감독규정 제9-16조 (독립손해사정사 선임권, 2024-08-07 시행)<br />
+        • 금융감독원 민원·분쟁조정 상담(국번 없이 1332)
+      </div>
+    </section>
+
+    <section class="panel" id="t6">
+      <h2>서명 전 실천 체크리스트 (<span id="chkCount">0</span>/8)</h2>
+      <div id="chkList">
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 개인정보 동의서에 의료자문 문구가 섞여 있지 않은지 확인했다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 의료기록 열람 동의서에 병원명·기간·진료과·기록 종류가 특정돼 있다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 심평원 휴대폰 본인인증 대신 필요 기록 별도 제출을 요청할 수 있다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 의료자문 동의 전 사유·내용·제공 자료 사전 설명을 받았다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 합의서에 &lsquo;향후 소송·이의 제기 불가&rsquo; 문구가 있는지 읽어 보았다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 공란이 없는지 확인하고 최종 서명본 사진·사본을 저장했다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 필요 시 독립손해사정사 선임권(착수 전 통보 / 7일 미착수)을 확인했다.</label>
+        <label class="chk"><input type="checkbox" onchange="updateCount()" /> 감액·부지급 시 손해사정서 교부 요구와 금융감독원 1332를 메모했다.</label>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a class="btn-blog" href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener">노후 나침반 블로그 보기</a>
+        <a class="btn-buddy" href="https://blog.naver.com/BuddyAddForm.nhn?blogId=nohu_nachimban" target="_blank" rel="noopener">이웃 추가하기</a>
+      </div>
+      <a class="btn-home" href="https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/" target="_blank" rel="noopener">공식 홈페이지</a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('#tabNav button').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#tabNav button').forEach(function(b){ b.classList.remove('active'); });
+        document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+      });
+    });
+
+    function updateCount() {
+      var checked = document.querySelectorAll('#chkList input:checked').length;
+      document.getElementById('chkCount').textContent = checked;
+    }
+
+    function fmtDate(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function calcDates() {
+      var val = document.getElementById('claimDate').value;
+      if (!val) {
+        document.getElementById('calcResult').textContent = '먼저 날짜를 선택해 주세요.';
+        return;
+      }
+      var base = new Date(val + 'T00:00:00');
+      var sevenDays = new Date(base);
+      sevenDays.setDate(sevenDays.getDate() + 7);
+
+      var biz = new Date(base);
+      var added = 0;
+      while (added < 30) {
+        biz.setDate(biz.getDate() + 1);
+        var day = biz.getDay();
+        if (day !== 0 && day !== 6) added++;
+      }
+      document.getElementById('calcResult').innerHTML =
+        '• 7일 경과 참고일(미착수 시 선임권): ' + fmtDate(sevenDays) +
+        '<br>• 30영업일 참고일(공휴일 제외 근사치): ' + fmtDate(biz);
+    }
+  </script>
+</body>
+</html>

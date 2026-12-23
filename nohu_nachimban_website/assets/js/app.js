@@ -844,6 +844,9 @@
     const typeBadge = item.type
       ? `<span class="pill pill-type">${esc(item.type)}</span>`
       : '';
+    const guideLink = item.guideUrl
+      ? `<a class="btn btn-gold" style="align-self: flex-start;" href="${esc(item.guideUrl)}">${esc(item.guideLabel || '자세히 보기')}</a>`
+      : '';
 
     return `
       <article class="list-card safety-case-card${isFinance ? ' is-finance' : ''}">
@@ -855,6 +858,7 @@
         <p class="safety-case-desc">${esc(item.method)}</p>
         <p class="safety-case-tip"><strong>${tipLabel}</strong> ${esc(item.tip)}</p>
         <p class="safety-case-source">출처: ${esc(item.source)}</p>
+        ${guideLink}
       </article>
     `;
   }

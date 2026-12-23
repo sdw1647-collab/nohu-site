@@ -3,19 +3,20 @@
 - **기준일**: 2026-12-23 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
 - **셀프 체크**: 데이터 `lastUpdated`: 2026-12-23
-- **한 줄 요약**: 쇼츠 **26편** · 네이버 블로그 **51편** · 아침 올드팝 **13곡** · 주요 가이드 페이지 **7개**
+- **한 줄 요약**: 쇼츠 **27편** · 네이버 블로그 **51편** · 아침 올드팝 **13곡** · 주요 가이드 페이지 **8개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
 
-## 1. 유튜브 쇼츠 전체 (26편)
+## 1. 유튜브 쇼츠 전체 (27편)
 
 - 순서: `data.js`의 `SHORTS_LIST` 최신 배치 순서 그대로
-- 게시일: 유튜브 공개 시각을 한국 시간(Asia/Seoul) 날짜로 환산 (최신 4편 `s25`·`s26`·`s23`·`s24`는 2026-12-22 공개 확인분)
+- 게시일: 유튜브 공개 시각을 한국 시간(Asia/Seoul) 날짜로 환산 (`s27`은 2026-12-23, 최신 4편 `s25`·`s26`·`s23`·`s24`는 2026-12-22 공개 확인분)
 - 링크: `https://www.youtube.com/shorts/{영상ID}`
 
 | ID | 제목 | 카테고리 | 게시일 | YouTube 링크 |
 | --- | --- | --- | --- | --- |
+| s27 | 보험금 청구 후 조사 서류 5장, 그냥 서명하면 지연이자·권리 손해 (확인 5가지) | 생활금융·사기예방 | 2026-12-23 | https://www.youtube.com/shorts/jotShs_PPck |
 | s25 | 기관사칭 전화 대처 순서 5가지, 저장해 두세요 | 생활금융·사기예방 | 2026-12-22 | https://www.youtube.com/shorts/esAF90c9uuU |
 | s26 | 1건당 7,438만 원 사라집니다, 60대 기관사칭 전화 끊는 법 3가지 | 생활금융·사기예방 | 2026-12-22 | https://www.youtube.com/shorts/Tg5w7VvriHo |
 | s23 | 건강검진 진단서 발송완료 문자가 왔다면? 링크 누르면 악성 앱, 1초 구별법 | 생활금융·사기예방 | 2026-12-22 | https://www.youtube.com/shorts/qJWRtyfbD2A |
@@ -43,7 +44,7 @@
 | s21 | 2026년 건강보험료 또 올랐다? 10가구 중 3가구, 평균 9만 5,860원 | 연금·세금·혜택 | 2026-12-13 | https://www.youtube.com/shorts/nTRgN_JXOYc |
 | s22 | 국민연금 10년 내면 기초연금보다 적다? 2026년 숫자로 확인 | 연금·세금·혜택 | 2026-12-13 | https://www.youtube.com/shorts/ryQ83hIMAI4 |
 
-**쇼츠 카테고리별 편수**: 연금·세금·혜택 10편 · 생활금융·사기예방 3편 · 식단·약 3편 · 기타 건강 3편 · 혈압·혈관 2편 · 관절·근력 2편 · 뇌·기억력 1편 · 치아·검진 1편 · 혈당·식습관 1편
+**쇼츠 카테고리별 편수**: 연금·세금·혜택 10편 · 생활금융·사기예방 4편 · 식단·약 3편 · 기타 건강 3편 · 혈압·혈관 2편 · 관절·근력 2편 · 뇌·기억력 1편 · 치아·검진 1편 · 혈당·식습관 1편
 
 ---
 
@@ -137,7 +138,7 @@
 
 ---
 
-## 4. 주요 가이드 페이지 (7개)
+## 4. 주요 가이드 페이지 (8개)
 
 - 기준 주소: https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/
 
@@ -145,15 +146,16 @@
 | --- | --- | --- | --- |
 | `2027-pension-guide.html` | 2027년 꼭 챙길 연금·건보료 핵심 변화 4가지 | 2027년 연금·건보료·세제 핵심 변화 4가지를 한눈에 보는 가이드 (2,896줄 원본 그대로 게시, `pension.html`·첫 화면·푸터에서 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/2027-pension-guide.html |
 | `2027-life-guide.html` | 2027 생활·정책 변화 14선 — 은행·교통·건강·복지 한눈에 | 2026-12-22 공식 자료 기준으로 검증한 2027년 생활·정책 변화 14선 (타임라인·요약표·분류/상태 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/2027-life-guide.html |
+| `insurance-docs-check-8-2026.html` | 보험사 조사 서류 서명 전 점검 8선 · 6탭 요약 | 보험금 청구 후 보험사 조사 서류 5장(개인정보 동의서·의료기록 열람 동의서·심평원 진료기록·의료자문 동의서·합의서)과 백지 서명 금지·독립손해사정사 선임권·금융감독원 1332까지 8가지를 6탭(핵심요약·비교분석·실전전략·간단 계산기·주의사항·실천체크)으로 정리 (제미나이·태스크 제작 원본 무수정 게시) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/insurance-docs-check-8-2026.html |
 | `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 8편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
-| `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 14건, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
+| `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 15건, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
 | `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 13곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
-| `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 26편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
+| `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 27편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 51편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 
-**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 8편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 14건 · `OLDPOP_LIST` 13곡 · `SHORTS_LIST` 26편 · `BLOG_POSTS` 51편
+**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 8편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 15건 · `OLDPOP_LIST` 13곡 · `SHORTS_LIST` 27편 · `BLOG_POSTS` 51편
 
 ---
 
