@@ -3,7 +3,7 @@
 - **기준일**: 2026-12-24 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
 - **셀프 체크**: 데이터 `lastUpdated`: 2026-12-24
-- **한 줄 요약**: 쇼츠 **29편** · 네이버 블로그 **54편** · 아침 올드팝 **14곡** · 주요 가이드 페이지 **13개**
+- **한 줄 요약**: 쇼츠 **29편** · 네이버 블로그 **54편** · 아침 올드팝 **14곡** · 주요 가이드 페이지 **14개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
@@ -144,7 +144,7 @@
 
 ---
 
-## 4. 주요 가이드 페이지 (13개)
+## 4. 주요 가이드 페이지 (14개)
 
 - 기준 주소: https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/
 
@@ -155,6 +155,7 @@
 | `insurance-docs-check-8-2026.html` | 보험사 조사 서류 서명 전 점검 8선 · 6탭 요약 | 보험금 청구 후 보험사 조사 서류 5장(개인정보 동의서·의료기록 열람 동의서·심평원 진료기록·의료자문 동의서·합의서)과 백지 서명 금지·독립손해사정사 선임권·금융감독원 1332까지 8가지를 6탭(핵심요약·비교분석·실전전략·간단 계산기·주의사항·실천체크)으로 정리 (제미나이·태스크 제작 원본 무수정 게시) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/insurance-docs-check-8-2026.html |
 | `insurance-docs-slides-deep-2026.html` | 보험사 조사 서류, 서명 전 5분 점검 (심화 보강판 · 2026-12-23 기준) | 점검 기준 8선에 지연이자·가산금리 구간, 확인서·문답서와 고지의무 제척기간, 백지 위임장 금지·사진·손해사정서, 독립손해사정사 선임권, 핵심 기한·소멸시효를 더한 14장 16:9 인터랙티브 슬라이드 (원본 무수정 게시, `safety.html` 배너에서 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/insurance-docs-slides-deep-2026.html |
 | `telemedicine-slides.html` (외부 저장소 `sdw1647-collab.github.io`) | 🏥 비대면진료, 12월 24일부터 정식 시행 (HTML 슬라이드) | 2026-12-24 시행 비대면진료 핵심 9장 슬라이드 — 6개월·7일·월 2회 숫자 3개, 다니던 의원(재진) 제한 없음, 처음 가는 의원(초진)은 같은 시·도·7일 이내 원칙과 예외(연 1회 30일, 희귀질환·제1형 당뇨병·장애인 등), 건강보험은 같은 의원 월 2회까지, 처방 제한 약(마약·향정신성·오남용 우려 의약품, 비만치료제, 사후피임약), 약국 수령 원칙, 진료 전 확인 체크리스트 (보건복지부 보도자료 2026-12-20·카드뉴스 2026-12-23 기준, 별도 저장소 게시 원본 무수정·링크만 연결, `health.html` 배너에서 연결) | https://sdw1647-collab.github.io/telemedicine-slides.html |
+| `long-term-care-guide-2026.html` | 🧾 2026~2027 노인장기요양보험 5분 총정리 (HTML 슬라이드 13장) | 등급 신청부터 재가급여 월 한도액·보험료율·본인부담률·복지용구·가족요양비·핵심 요약까지 13장 슬라이드 — 2026년 확정 숫자와 2027년 의결·예고 수치를 나눠 비교(확인일 2026-12-24), `health.html` 배너에서 새 창으로 연결 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/long-term-care-guide-2026.html |
 | `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 10편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
 | `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 15건, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
 | `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 13곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
