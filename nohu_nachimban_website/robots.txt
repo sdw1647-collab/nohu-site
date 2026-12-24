@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/sitemap.xml
