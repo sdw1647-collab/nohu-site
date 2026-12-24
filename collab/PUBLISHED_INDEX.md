@@ -3,7 +3,7 @@
 - **기준일**: 2026-12-25 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
 - **셀프 체크**: 데이터 `lastUpdated`: 2026-12-25
-- **한 줄 요약**: 쇼츠 **30편** · 네이버 블로그 **55편** · 아침 올드팝 **14곡** · 주요 가이드 페이지 **16개**
+- **한 줄 요약**: 쇼츠 **30편** · 네이버 블로그 **55편** · 아침 올드팝 **15곡** · 주요 가이드 페이지 **16개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
@@ -121,14 +121,15 @@
 
 ---
 
-## 3. 아침 올드팝 (14곡, #01~#14)
+## 3. 아침 올드팝 (15곡, #01~#15)
 
 - 순서: `data.js`의 `OLDPOP_LIST` 최신 회차 순
-- 곡명·아티스트·발매연도·요일은 `data.js` 값 그대로, 공유일은 회차 기록(2026-12-10~12-24, 일요일 휴무)과 요일을 맞춘 날짜입니다.
+- 곡명·아티스트·발매연도·요일은 `data.js` 값 그대로, 공유일은 회차 기록(2026-12-10~12-25, 일요일 휴무)과 요일을 맞춘 날짜입니다.
 - 매일 아침 친구 단톡방에 공유하는 1960~1980년대 올드팝 1곡입니다. 새 회차는 이전 곡과 겹치지 않게 골라 주세요.
 
 | 회차 | 곡명 | 아티스트 | 발매연도 | 요일 (공유일) | YouTube 링크 |
 | --- | --- | --- | --- | --- | --- |
+| #15 (p15) | Mary's Boy Child / Oh My Lord | Boney M. | 1978 | 금요일 (2026-12-25) | https://www.youtube.com/watch?v=cmm1gt_2SkQ |
 | #14 (p14) | Happy Xmas (War Is Over) | John Lennon & Yoko Ono | 1971 | 목요일 (2026-12-24) | https://www.youtube.com/watch?v=g_kj60DIq2M |
 | #13 (p13) | If | Bread | 1971 | 수요일 (2026-12-23) | https://www.youtube.com/watch?v=sp4efed38ik |
 | #12 (p12) | A Whiter Shade of Pale | Procol Harum | 1967 | 화요일 (2026-12-22) | https://www.youtube.com/watch?v=z0vCwGUZe1I |
@@ -160,7 +161,7 @@
 | `long-term-care-guide-2026.html` | 🧾 2026~2027 노인장기요양보험 5분 총정리 (HTML 슬라이드 13장) | 등급 신청부터 재가급여 월 한도액·보험료율·본인부담률·복지용구·가족요양비·핵심 요약까지 13장 슬라이드 — 2026년 확정 숫자와 2027년 의결·예고 수치를 나눠 비교(확인일 2026-12-24), `health.html` 배너에서 새 창으로 연결 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/long-term-care-guide-2026.html |
 | `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 10편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
 | `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 16건, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
-| `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 14곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
+| `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 15곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
 | `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 30편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 55편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
 | `monthly-check.html` | 🗓️ 이달의 꼭 챙길 일 (월간 체크리스트) | 2026년 12월 기본 선택, 1~12월 월별 핵심 할 일 5가지(체크박스·확인 시기·관련 링크), 2026년 12월·2027년 1월은 🧰 준비물 / 바로 확인 팁과 공식·관련 안내 다중 링크 보강(스마트폰 가이드·용어 사전·2027 가이드·생활금융 연계), 진행률(`N / 5 완료`), 단톡방 공유용 요약 복사(준비물 포함), 체크는 localStorage(이 기기에서만) 저장 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/monthly-check.html |
@@ -171,7 +172,7 @@
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 
-**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 10편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 16건 · `OLDPOP_LIST` 14곡 · `SHORTS_LIST` 30편 · `BLOG_POSTS` 55편
+**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 10편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 16건 · `OLDPOP_LIST` 15곡 · `SHORTS_LIST` 30편 · `BLOG_POSTS` 55편
 
 ---
 
