@@ -727,5 +727,371 @@
   <script src="assets/js/app.js?v=20261224-ai1"></script>
   <script src="assets/js/site-search.js?v=20261224-diary1"></script>
   <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <!-- 🎄 메리 크리스마스 한정 눈송이·인사 카드 (2026-12-24 00:00 ~ 2026-12-25 23:59:59 KST 한정 · 2026-12-26 00:00 KST 자동 종료) -->
+  <style id="xmasStyle">
+    #xmasSnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10000;
+      opacity: 1;
+      transition: opacity 2.4s ease;
+    }
+    #xmasGreeting {
+      position: fixed;
+      top: 162px; /* 상단 유틸리티 바(65px) + 고정 헤더(85px) 아래에 자리해 헤더 메뉴를 가리지 않음 */
+      left: 0;
+      right: 0;
+      z-index: 10001;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+      box-sizing: border-box;
+      max-width: 100vw;
+    }
+    .xmas-card {
+      position: relative;
+      width: min(500px, 100%);
+      max-width: 100%;
+      box-sizing: border-box;
+      pointer-events: auto;
+      margin: 0;
+      padding: 20px 24px 16px;
+      text-align: center;
+      color: #fdf3df;
+      background:
+        radial-gradient(340px 150px at 50% -20%, rgba(233, 194, 123, 0.24), transparent 70%),
+        linear-gradient(145deg, #132b45 0%, #1b3a5c 100%);
+      border: 2px solid #c8963e;
+      border-radius: 20px;
+      box-shadow:
+        0 18px 42px rgba(8, 18, 32, 0.42),
+        inset 0 0 0 1px rgba(246, 220, 171, 0.16),
+        0 0 26px rgba(200, 150, 62, 0.26);
+      overflow: hidden;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-family: Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      animation: xmasCardDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .xmas-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c8963e 18%, #f6dcab 50%, #c8963e 82%, transparent);
+      opacity: 0.95;
+    }
+    .xmas-sparkle {
+      position: absolute;
+      color: #f0d38f;
+      pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(240, 211, 143, 0.7));
+      animation: xmasTwinkle 2.4s ease-in-out infinite;
+    }
+    .xmas-sparkle-1 { top: 13px; left: 14px; width: 18px; height: 18px; animation-delay: 0s; }
+    .xmas-sparkle-2 { top: 16px; right: 16px; width: 14px; height: 14px; animation-delay: 0.8s; }
+    .xmas-sparkle-3 { bottom: 16px; left: 22px; width: 12px; height: 12px; animation-delay: 1.5s; }
+    .xmas-tree {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      width: 46px;
+      height: 50px;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+    .xmas-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(233, 194, 123, 0.65);
+      background: rgba(200, 150, 62, 0.18);
+      color: #f6dcab;
+      font-size: clamp(12px, 3.4vw, 13.5px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .xmas-title {
+      margin: 10px 0 6px;
+      font-family: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      font-weight: 900;
+      font-size: clamp(24px, 6.4vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: #f8dfa9;
+      text-shadow: 0 2px 12px rgba(200, 150, 62, 0.35);
+    }
+    .xmas-sub {
+      margin: 0 auto;
+      max-width: 430px;
+      font-size: clamp(14.5px, 4.1vw, 16.5px);
+      font-weight: 600;
+      line-height: 1.65;
+      color: #f3ead6;
+    }
+    .xmas-close {
+      margin-top: 12px;
+      min-height: 40px;
+      min-width: 92px;
+      padding: 6px 24px;
+      border: 1.5px solid #c8963e;
+      border-radius: 999px;
+      background: rgba(200, 150, 62, 0.14);
+      color: #f6dcab;
+      font-family: inherit;
+      font-size: clamp(14px, 3.8vw, 16px);
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .xmas-close:hover { background: rgba(200, 150, 62, 0.32); border-color: #e9c27b; }
+    .xmas-close:focus-visible { outline: 3px solid #e9c27b; outline-offset: 2px; }
+    #xmasGreeting.is-leaving .xmas-card {
+      animation: xmasCardLeave 0.55s ease forwards;
+    }
+    @keyframes xmasCardDrop {
+      0% { opacity: 0; transform: translateY(-26px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes xmasCardLeave {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-22px) scale(0.97); }
+    }
+    @keyframes xmasTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+    }
+    .xmas-sub-keep { white-space: nowrap; }
+    @media (max-width: 560px) {
+      #xmasGreeting { top: 164px; padding: 0 10px; } /* 모바일 유틸리티 바(81px) + 고정 헤더(73px) 아래 */
+      .xmas-card { padding: 18px 16px 14px; border-radius: 18px; }
+      .xmas-tree { width: 36px; height: 40px; right: 8px; bottom: 8px; opacity: 0.18; }
+      .xmas-close { min-height: 44px; padding: 8px 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-card { animation: none !important; }
+      .xmas-sparkle { animation: none !important; opacity: 0.8; }
+      #xmasGreeting.is-leaving .xmas-card { animation: none !important; opacity: 0; }
+    }
+  </style>
+  <script id="xmasScript">
+    (function () {
+      'use strict';
+      // 노출 기간: 2026-12-24 00:00:00 ~ 2026-12-25 23:59:59 (KST 고정 · 브라우저 시간대 무관)
+      var START = Date.parse('2026-12-24T00:00:00+09:00');
+      var END = Date.parse('2026-12-25T23:59:59+09:00');
+      var now = Date.now();
+      var mode = '';
+      try { mode = new URLSearchParams(location.search).get('xmas') || ''; } catch (e) { mode = ''; }
+      if (mode === 'off') return;                              // ?xmas=off → 강제 끔
+      if (mode !== 'preview' && (now < START || now > END)) return; // 기간 밖: DOM·스크립트 미실행 (12-26 00:00 KST 이후 100% 평소 상태)
+
+      var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      /* ── 부드러운 눈송이 배경 (canvas, 100% 순수 JS · 외부 요청 0) ── */
+      var canvas = null, ctx = null, flakes = [], rafId = null, running = false;
+      var W = 0, H = 0, lastTs = 0, snowFadeTimer = null, snowFading = false;
+
+      function flakeCount() { return (window.innerWidth || 1280) <= 720 ? 24 : 45; }
+
+      function makeFlakes() {
+        flakes = [];
+        var n = flakeCount();
+        for (var i = 0; i < n; i++) {
+          var gold = Math.random() < 0.36;
+          flakes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 1 + Math.random() * 1.75,
+            vy: 16 + Math.random() * 30,
+            swayAmp: 10 + Math.random() * 26,
+            swayFreq: 0.00045 + Math.random() * 0.00065,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.45 + Math.random() * 0.4,
+            color: gold ? '240, 207, 148' : '255, 255, 255',
+            star: gold && Math.random() < 0.5
+          });
+        }
+      }
+
+      function resizeSnow() {
+        if (!canvas) return;
+        var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 844;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = vw; H = vh;
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!flakes.length) makeFlakes();
+      }
+
+      function onResize() {
+        resizeSnow();
+        if (flakes.length !== flakeCount()) makeFlakes();
+      }
+
+      function drawSnow(dt) {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.vy * dt / 1000;
+          f.phase += f.swayFreq * dt;
+          if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+          var x = f.x + Math.sin(f.phase) * f.swayAmp;
+          ctx.fillStyle = 'rgb(' + f.color + ')';
+          ctx.globalAlpha = f.alpha * 0.28;
+          ctx.beginPath();
+          ctx.arc(x, f.y, f.r * 2.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = f.alpha;
+          ctx.beginPath();
+          ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (f.star) {
+            var s = f.r * 2.6;
+            ctx.globalAlpha = f.alpha * 0.75;
+            ctx.strokeStyle = 'rgb(' + f.color + ')';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(x - s, f.y); ctx.lineTo(x + s, f.y);
+            ctx.moveTo(x, f.y - s); ctx.lineTo(x, f.y + s);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function frame(ts) {
+        if (!running) return;
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(ts - lastTs, 64);
+        lastTs = ts;
+        drawSnow(dt);
+        rafId = window.requestAnimationFrame(frame);
+      }
+
+      function startSnow() {
+        if (reduceMotion) return; // 동작 줄이기: 눈송이 없이 정적인 인사 배너만
+        canvas = document.createElement('canvas');
+        canvas.id = 'xmasSnowCanvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        ctx = canvas.getContext('2d');
+        if (!ctx) { canvas.parentNode.removeChild(canvas); canvas = null; return; }
+        resizeSnow();
+        window.addEventListener('resize', onResize, { passive: true });
+        running = true;
+        rafId = window.requestAnimationFrame(frame);
+      }
+
+      function stopSnow() {
+        running = false;
+        if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
+        window.removeEventListener('resize', onResize);
+        if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+        canvas = null; ctx = null; flakes = [];
+      }
+
+      function fadeSnowOut(delay) {
+        if (!canvas || snowFading) return;
+        if (snowFadeTimer) window.clearTimeout(snowFadeTimer);
+        snowFadeTimer = window.setTimeout(function () {
+          snowFadeTimer = null;
+          if (!canvas) return;
+          snowFading = true;
+          canvas.style.opacity = '0';
+          window.setTimeout(stopSnow, 2500);
+        }, delay);
+      }
+
+      /* ── 네이비·골드 메리 크리스마스 인사 카드 ── */
+      var wrap = null, hideTimer = null, cardShown = false;
+      var SPARKLE = '<svg class="xmas-sparkle xmas-sparkle-NUM" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.8 4.3 10.2 12 12-7.7 1.8-11.1 5.2-12 12-.9-6.8-4.3-10.2-12-12C7.7 10.2 11.1 6.8 12 0z" fill="currentColor"/></svg>';
+
+      function buildCard() {
+        var el = document.createElement('div');
+        el.id = 'xmasGreeting';
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', '메리 크리스마스 인사');
+        el.innerHTML =
+          '<div class="xmas-card" id="xmasCard">' +
+            SPARKLE.replace('NUM', '1') + SPARKLE.replace('NUM', '2') + SPARKLE.replace('NUM', '3') +
+            '<svg class="xmas-tree" viewBox="0 0 48 52" fill="none" stroke="#e9c27b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M24 2.6l1.7 3.3 3.7.5-2.7 2.6.6 3.7-3.3-1.7-3.3 1.7.6-3.7-2.7-2.6 3.7-.5z" fill="#e9c27b" stroke="none"/>' +
+              '<path d="M24 14l7.5 10.5h-4.2L33 34h-5.2L36 45.5H12L20.2 34H15l5.7-9.5h-4.2z"/>' +
+              '<path d="M24 45.5V50"/>' +
+            '</svg>' +
+            '<span class="xmas-badge">✨ 12월 24일 · 25일 한정</span>' +
+            '<h2 class="xmas-title" id="xmasGreetingTitle">🎄 Merry Christmas!</h2>' +
+            '<p class="xmas-sub">따뜻하고 평안한 성탄절 보내세요 · <span class="xmas-sub-keep">노후 나침반 드림</span></p>' +
+            '<button type="button" class="xmas-close" id="xmasCloseBtn">닫기</button>' +
+          '</div>';
+        return el;
+      }
+
+      function showCard() {
+        if (cardShown || !document.body) return;
+        cardShown = true;
+        wrap = buildCard();
+        document.body.appendChild(wrap);
+        var btn = wrap.querySelector('#xmasCloseBtn');
+        if (btn) btn.addEventListener('click', function () {
+          dismissCard();
+          fadeSnowOut(5000); // 닫기 → 눈송이는 5초 뒤 천천히 페이드아웃
+        });
+        fadeSnowOut(15000); // 안 닫아도 카드가 사라진 뒤 눈송이는 15초쯤 자연스럽게 잦아듦
+        hideTimer = window.setTimeout(dismissCard, 9000); // 9초 뒤 카드만 우아하게 위로 사라짐
+      }
+
+      function dismissCard() {
+        if (hideTimer) { window.clearTimeout(hideTimer); hideTimer = null; }
+        if (!wrap || wrap.classList.contains('is-leaving')) return;
+        var target = wrap;
+        wrap = null;
+        target.classList.add('is-leaving');
+        window.setTimeout(function () {
+          if (target && target.parentNode) target.parentNode.removeChild(target);
+        }, reduceMotion ? 40 : 600);
+      }
+
+      /* ── 등장 시점: 웰컴 인트로가 닫혀 홈 본문이 보일 때 (인트로 없는 진입은 즉시) ── */
+      function init() {
+        startSnow();
+        var gate = document.getElementById('welcomeGate');
+        if (!gate) { showCard(); return; }
+        function isOpen() { return !gate.hidden && gate.classList.contains('is-open'); }
+        function introDone() {
+          if (isOpen()) return false;
+          return gate.hidden || !gate.classList.contains('is-leaving');
+        }
+        if (introDone()) { showCard(); return; }
+        if (typeof MutationObserver !== 'undefined') {
+          var mo = new MutationObserver(function () {
+            if (introDone()) { mo.disconnect(); showCard(); }
+          });
+          mo.observe(gate, { attributes: true, attributeFilter: ['hidden', 'class'] });
+        } else {
+          var iv = window.setInterval(function () {
+            if (introDone()) { window.clearInterval(iv); showCard(); }
+          }, 250);
+        }
+      }
+
+      init();
+    })();
+  </script>
 </body>
 </html>
