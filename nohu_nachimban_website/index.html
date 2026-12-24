@@ -728,7 +728,7 @@
   <script src="assets/js/site-search.js?v=20261224-diary1"></script>
   <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-  <!-- 🎄 메리 크리스마스 한정 눈송이·인사 카드 (2026-12-24 00:00 ~ 2026-12-25 23:59:59 KST 한정 · 2026-12-26 00:00 KST 자동 종료) -->
+  <!-- 🎄 겨울 눈송이(2026-12-24 00:00 ~ 2027-03-31 23:59:59 KST) · 메리 크리스마스 인사 카드(2026-12-24 00:00 ~ 2026-12-25 23:59:59 KST 한정 · 2026-12-26 00:00 KST 자동 종료) -->
   <style id="xmasStyle">
     #xmasSnowCanvas {
       position: fixed;
@@ -889,14 +889,25 @@
   <script id="xmasScript">
     (function () {
       'use strict';
-      // 노출 기간: 2026-12-24 00:00:00 ~ 2026-12-25 23:59:59 (KST 고정 · 브라우저 시간대 무관)
-      var START = Date.parse('2026-12-24T00:00:00+09:00');
-      var END = Date.parse('2026-12-25T23:59:59+09:00');
+      // 노출 기간 (KST 고정 · 브라우저 시간대 무관)
+      // · 눈송이: 2026-12-24 00:00:00 ~ 2027-03-31 23:59:59 (2027-04-01 00:00 KST 자동 종료)
+      // · 메리 크리스마스 카드: 2026-12-24 00:00:00 ~ 2026-12-25 23:59:59 (2026-12-26 00:00 KST 자동 종료)
+      var SNOW_START = Date.parse('2026-12-24T00:00:00+09:00');
+      var SNOW_END   = Date.parse('2027-03-31T23:59:59+09:00');
+      var CARD_START = Date.parse('2026-12-24T00:00:00+09:00');
+      var CARD_END   = Date.parse('2026-12-25T23:59:59+09:00');
       var now = Date.now();
-      var mode = '';
-      try { mode = new URLSearchParams(location.search).get('xmas') || ''; } catch (e) { mode = ''; }
-      if (mode === 'off') return;                              // ?xmas=off → 강제 끔
-      if (mode !== 'preview' && (now < START || now > END)) return; // 기간 밖: DOM·스크립트 미실행 (12-26 00:00 KST 이후 100% 평소 상태)
+      var params = null, mode = '', snowParam = '';
+      try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+      if (params) {
+        mode = params.get('xmas') || '';
+        snowParam = params.get('snow') || '';
+      }
+      if (mode === 'off') return;                              // ?xmas=off → 둘 다 강제 끔
+      var preview = mode === 'preview';                        // ?xmas=preview → 둘 다 미리보기
+      var showSnow = snowParam !== 'off' && (preview || (now >= SNOW_START && now <= SNOW_END)); // ?snow=off → 눈송이만 끔
+      var showCard = preview || (now >= CARD_START && now <= CARD_END);
+      if (!showSnow && !showCard) return;                      // 둘 다 기간 밖: DOM·스크립트 미실행 (2027-04-01 00:00 KST 이후 100% 평소 상태)
 
       var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -1069,7 +1080,12 @@
 
       /* ── 등장 시점: 웰컴 인트로가 닫혀 홈 본문이 보일 때 (인트로 없는 진입은 즉시) ── */
       function init() {
-        startSnow();
+        if (showSnow) startSnow();
+        if (!showCard) {
+          // 카드 기간(12/24~25)이 지난 뒤에는 눈송이만 15초쯤 흩날리다 자연스럽게 잦아듦
+          fadeSnowOut(15000);
+          return;
+        }
         var gate = document.getElementById('welcomeGate');
         if (!gate) { showCard(); return; }
         function isOpen() { return !gate.hidden && gate.classList.contains('is-open'); }
