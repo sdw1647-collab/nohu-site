@@ -905,9 +905,9 @@
       }
       if (mode === 'off') return;                              // ?xmas=off → 둘 다 강제 끔
       var preview = mode === 'preview';                        // ?xmas=preview → 둘 다 미리보기
-      var showSnow = snowParam !== 'off' && (preview || (now >= SNOW_START && now <= SNOW_END)); // ?snow=off → 눈송이만 끔
-      var showCard = preview || (now >= CARD_START && now <= CARD_END);
-      if (!showSnow && !showCard) return;                      // 둘 다 기간 밖: DOM·스크립트 미실행 (2027-04-01 00:00 KST 이후 100% 평소 상태)
+      var snowEnabled = snowParam !== 'off' && (preview || (now >= SNOW_START && now <= SNOW_END)); // ?snow=off → 눈송이만 끔
+      var cardEnabled = preview || (now >= CARD_START && now <= CARD_END);
+      if (!snowEnabled && !cardEnabled) return;                      // 둘 다 기간 밖: DOM·스크립트 미실행 (2027-04-01 00:00 KST 이후 100% 평소 상태)
 
       var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -1080,8 +1080,8 @@
 
       /* ── 등장 시점: 웰컴 인트로가 닫혀 홈 본문이 보일 때 (인트로 없는 진입은 즉시) ── */
       function init() {
-        if (showSnow) startSnow();
-        if (!showCard) {
+        if (snowEnabled) startSnow();
+        if (!cardEnabled) {
           // 카드 기간(12/24~25)이 지난 뒤에는 눈송이만 15초쯤 흩날리다 자연스럽게 잦아듦
           fadeSnowOut(15000);
           return;
