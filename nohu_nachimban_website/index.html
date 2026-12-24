@@ -179,6 +179,92 @@
         min-height: 54px;
       }
     }
+    /* 🎁 첫 화면 슬림 선물 띠 배너 (2026-12-24 신설 · 슬림 검색창 바로 아래) */
+    .home-search-strip {
+      margin-bottom: 10px;
+    }
+    .home-gift-strip {
+      position: relative;
+      z-index: 6;
+      margin: 0 0 46px;
+    }
+    .home-gift-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 10px;
+      max-width: 720px;
+      min-height: 44px;
+      margin: 0 auto;
+      padding: 6px 18px;
+      border: 2px solid #c8963e;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #132b45 0%, #1b3a5c 100%);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(13, 27, 46, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .home-gift-link:hover {
+      border-color: #e9c27b;
+      box-shadow: 0 10px 22px rgba(13, 27, 46, 0.22);
+      transform: translateY(-1px);
+    }
+    .home-gift-link:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-color: #e9c27b;
+    }
+    .home-gift-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: #c8963e;
+      color: #142033;
+      font-size: 0.84rem;
+      font-weight: 900;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .home-gift-sep {
+      color: #e9c27b;
+    }
+    .home-gift-text {
+      color: #ffffff;
+    }
+    .home-gift-arrow {
+      color: #f0cf94;
+      font-weight: 900;
+    }
+    @media (max-width: 680px) {
+      .home-search-strip {
+        margin-bottom: 8px;
+      }
+      .home-gift-strip {
+        margin: 0 0 40px;
+      }
+      .home-gift-link {
+        gap: 2px 6px;
+        padding: 6px 12px;
+        border-radius: 18px;
+        font-size: 0.86rem;
+        line-height: 1.3;
+      }
+      .home-gift-badge {
+        padding: 1px 9px;
+        font-size: 0.76rem;
+      }
+      .home-gift-sep {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -366,6 +452,18 @@
           <input class="home-search-input" id="homeSearchInput" name="q" type="search" placeholder="건강·연금·가이드 검색" autocomplete="off" />
           <button type="submit" class="home-search-submit">검색</button>
         </form>
+      </div>
+    </section>
+
+    <!-- 🎁 첫 화면 슬림 선물 띠 배너 (2026-12-24 신설 · 슬림 검색창 바로 아래, 스크롤 없이 보이는 위치) -->
+    <section class="home-gift-strip" aria-label="2027 무료 선물 다이어리 안내">
+      <div class="container">
+        <a class="home-gift-link" href="2027-compass-diary.html" target="_blank" rel="noopener">
+          <span class="home-gift-badge">🎁 2027 무료 선물</span>
+          <span class="home-gift-sep" aria-hidden="true">·</span>
+          <span class="home-gift-text">광고 없는 나의 나침반 다이어리 받기</span>
+          <span class="home-gift-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
