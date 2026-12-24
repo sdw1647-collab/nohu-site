@@ -597,7 +597,7 @@
         '<form class="site-search-form" role="search" autocomplete="off">' +
           '<span class="site-search-icon" aria-hidden="true">🔍</span>' +
           '<label class="skip-link" for="siteSearchInput">검색어 입력</label>' +
-          '<input class="site-search-input" id="siteSearchInput" type="search" placeholder="찾고 싶은 건강·연금·가이드 단어 입력" autocomplete="off" />' +
+          '<input class="site-search-input" id="siteSearchInput" type="search" placeholder="건강·연금·가이드 검색" autocomplete="off" />' +
           '<button type="submit" class="site-search-submit">검색</button>' +
         '</form>' +
         '<div class="site-search-tabs" role="tablist" aria-label="검색 결과 유형" hidden></div>' +

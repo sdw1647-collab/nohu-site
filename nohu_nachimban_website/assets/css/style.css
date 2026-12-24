@@ -3794,18 +3794,35 @@ body.welcome-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  gap: 4px;
+  width: auto;
   height: 44px;
   min-width: 44px;
-  padding: 0;
+  padding: 0 11px;
   border-radius: 12px;
   border: 2px solid var(--navy);
   background: var(--surface);
   color: var(--navy);
-  font-size: 1.05rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.header-search-btn .search-btn-icon,
+.header-search-btn .search-btn-label {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.header-search-btn .search-btn-icon {
+  font-size: 1em;
 }
 
 .header-search-btn:hover {
@@ -4324,17 +4341,48 @@ body.site-search-open {
   background: #f6e4c2;
 }
 
+/* PC 아주 크게 보기(23px): 10개 메뉴 + '🔍 검색' 버튼이 1280px에서도 한 줄에 유지되도록 여백·글자를 살짝 조정 */
+@media (min-width: 1200px) {
+  html[data-font-size="23"] .header-inner {
+    gap: 10px;
+  }
+  html[data-font-size="23"] .nav-link {
+    padding: 0 7px;
+    font-size: 0.86rem;
+  }
+  html[data-font-size="23"] .header-search-btn {
+    gap: 3px;
+    padding: 0 9px;
+    font-size: 0.8rem;
+  }
+}
+
 @media (max-width: 680px) {
   .header-inner {
-    gap: 8px;
+    gap: 6px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand-emblem {
+    width: 42px;
+    height: 42px;
+  }
+  .brand-text small {
+    font-size: 0.6rem;
+  }
+  .menu-toggle {
+    padding: 0 10px;
   }
   .header-actions {
     gap: 6px;
   }
   .header-search-btn {
-    width: 42px;
+    gap: 3px;
     height: 42px;
     min-width: 42px;
+    padding: 0 9px;
+    font-size: 0.8rem;
   }
   html[data-font-size="23"] .brand {
     gap: 6px;
@@ -4346,8 +4394,17 @@ body.site-search-open {
   html[data-font-size="23"] .brand-text {
     font-size: 0.95rem;
   }
+  /* 23px 모바일은 375px에서도 '🔍 검색'+'메뉴 ☰'가 한 줄에 서도록 작은 부제목을 접는다 */
+  html[data-font-size="23"] .brand-text small {
+    display: none;
+  }
   html[data-font-size="23"] .menu-toggle {
+    padding: 0 6px;
+  }
+  html[data-font-size="23"] .header-search-btn {
+    gap: 2px;
     padding: 0 8px;
+    font-size: 0.74rem;
   }
 
   .home-search-strip {
@@ -4360,6 +4417,10 @@ body.site-search-open {
   }
   .home-search-submit {
     padding: 0 14px;
+  }
+  /* 23px 모바일 375px에서도 홈 검색창 placeholder가 끝까지 보이도록 입력 글씨만 살짝 조정 */
+  html[data-font-size="23"] .home-search-input {
+    font-size: 0.92rem;
   }
 
   .site-search-modal {
