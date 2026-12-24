@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko" data-font-size="17">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🤖 시니어 쉬운 AI — 말로 묻고 사진으로 확인하는 5070 첫걸음 | 노후 나침반</title>
+  <meta name="description" content="어려운 말 없이 말로 물어보고 사진으로 확인하는 5070 시니어 첫걸음 AI 코너입니다. 안전 수칙 3가지와 함께 말로 물어보는 AI 3분 입문, 냉장고 사진으로 저녁 메뉴 묻기, 자녀 목소리를 흉내 내는 AI 딥페이크 보이스피싱 1초 구별법, 처방전·약봉지·고지서 사진을 가리고 찍어 쉽게 풀어 보는 방법을 복사해서 바로 쓰는 질문 예시와 함께 안내합니다." />
+  <link rel="canonical" href="https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-ai.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-ai.html" />
+  <meta property="og:title" content="🤖 시니어 쉬운 AI — 말로 묻고 사진으로 확인하는 5070 첫걸음 | 노후 나침반" />
+  <meta property="og:description" content="어려운 말 없이, 말로 물어보고 사진으로 확인하는 5070 첫걸음. 안전 수칙 3가지와 첫 알짜 4편을 큰 글씨·단계별로 안내합니다." />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('nohu_font_size');
+        if (s === '17' || s === '20' || s === '23') document.documentElement.setAttribute('data-font-size', s);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-ai1" />
+  <style>
+    /* ============================================================
+     * 🤖 시니어 쉬운 AI (easy-ai.html 전용 · 2026-12-24 신설)
+     * - 기존 아이보리·네이비·골드 토큰 그대로 사용
+     * - 복사하기 버튼은 브라우저 안에서만 동작(외부 전송 없음)
+     * ============================================================ */
+    .ai-safety-box {
+      background: linear-gradient(180deg, #fff8e6 0%, var(--gold-soft) 100%);
+      border: 2px solid var(--gold);
+      border-top: 8px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px 30px 26px;
+      box-shadow: var(--shadow);
+    }
+    .ai-safety-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+    }
+    .ai-safety-box h2 {
+      margin: 6px 0 16px;
+      font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .ai-safety-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .ai-safety-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fffdf7;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      color: #2a2416;
+      line-height: 1.65;
+    }
+    .ai-safety-list li > div {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .ai-safety-num {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      font-family: var(--font-serif);
+      line-height: 1;
+    }
+
+    .ai-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+    .ai-toc a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.94rem;
+      line-height: 1.3;
+    }
+    .ai-toc a:hover {
+      border-color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+
+    .ai-episode-list {
+      display: grid;
+      gap: 22px;
+    }
+    .ai-episode {
+      scroll-margin-top: 110px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--navy);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .ai-episode#fridge-photo {
+      border-top-color: var(--green);
+    }
+    .ai-episode#deepfake-scam {
+      border-top-color: var(--danger);
+    }
+    .ai-episode#document-photo {
+      border-top-color: var(--gold);
+    }
+    .ai-ep-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      padding: 20px 24px 16px;
+    }
+    .ai-ep-badge {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+    }
+    .ai-episode#fridge-photo .ai-ep-badge {
+      background: var(--green);
+    }
+    .ai-episode#deepfake-scam .ai-ep-badge {
+      background: var(--danger);
+    }
+    .ai-episode#document-photo .ai-ep-badge {
+      background: var(--gold-dark);
+    }
+    .ai-ep-title {
+      flex: 1 1 260px;
+      min-width: 0;
+      margin: 0;
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .ai-toggle {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ai-toggle:hover {
+      border-color: var(--gold-dark);
+      background: var(--gold-soft);
+    }
+    .ai-ep-body {
+      padding: 18px 24px 26px;
+      border-top: 1px solid var(--border);
+    }
+    .ai-ep-body[hidden] {
+      display: none;
+    }
+
+    .ai-mean {
+      background: var(--navy-soft);
+      border-left: 6px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 0 0 8px;
+    }
+    .ai-mean p {
+      margin: 4px 0 0;
+      line-height: 1.7;
+    }
+    .ai-label {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    .ai-subhead {
+      margin: 24px 0 12px;
+      font-size: 1.14rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ai-subhead::before {
+      content: "";
+      width: 7px;
+      height: 1.05em;
+      border-radius: 4px;
+      background: var(--gold);
+      flex: 0 0 auto;
+    }
+
+    .ai-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .ai-steps li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .ai-step-num {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.28rem;
+      font-family: var(--font-serif);
+      line-height: 1;
+      box-shadow: 0 4px 10px rgba(22, 42, 69, 0.18);
+    }
+    .ai-episode#fridge-photo .ai-step-num {
+      background: var(--green);
+    }
+    .ai-episode#deepfake-scam .ai-step-num {
+      background: var(--danger);
+    }
+    .ai-episode#document-photo .ai-step-num {
+      background: var(--gold-dark);
+    }
+    .ai-step-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 1.7;
+    }
+    .ai-step-text strong {
+      color: var(--navy);
+    }
+
+    .ai-examples {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .ai-example {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-left: 6px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px 14px 18px;
+    }
+    .ai-example-text {
+      flex: 1 1 260px;
+      min-width: 0;
+      margin: 0;
+      font-weight: 700;
+      color: #2a2416;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .ai-example-text::before {
+      content: "💬 ";
+    }
+    .ai-copy-btn {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-dark);
+      background: var(--surface);
+      color: var(--gold-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ai-copy-btn:hover {
+      background: var(--gold);
+      color: #142033;
+    }
+    .ai-copy-btn.is-copied {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #ffffff;
+    }
+
+    .ai-note {
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+    .ai-note p {
+      margin: 0;
+    }
+    .ai-note p + p {
+      margin-top: 6px;
+    }
+    .ai-note strong {
+      font-weight: 800;
+    }
+    .ai-note-warn {
+      background: var(--danger-soft);
+      border: 1px solid #e3b5b5;
+      border-left: 6px solid var(--danger);
+      color: #3f1d1d;
+    }
+    .ai-note-tip {
+      background: var(--green-soft);
+      border-left: 6px solid var(--green);
+      color: #173a2f;
+    }
+
+    .ai-redact {
+      margin: 0 0 6px;
+      background: #fff4e0;
+      border: 2px dashed var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .ai-redact-title {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--danger);
+      line-height: 1.45;
+    }
+    .ai-redact-sub {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #5c2a2a;
+      line-height: 1.6;
+    }
+    .ai-redact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .ai-redact-list li {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--danger);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #6b1f1f;
+      line-height: 1.4;
+    }
+
+    .ai-official {
+      margin-top: 16px;
+      background: var(--navy-soft);
+      border-left: 6px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+    .ai-official-title {
+      margin: 0 0 6px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .ai-official ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 4px;
+    }
+    .ai-official strong {
+      color: var(--navy);
+    }
+    .ai-official .ai-official-src {
+      margin: 8px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .ai-next {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .ai-next .btn {
+      flex: 1 1 220px;
+    }
+
+    @media (max-width: 680px) {
+      .ai-safety-box {
+        padding: 22px 16px 20px;
+      }
+      .ai-safety-list li {
+        padding: 14px 14px;
+        gap: 12px;
+      }
+      .ai-safety-num {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+      .ai-toc a {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .ai-ep-head {
+        padding: 18px 16px 14px;
+      }
+      .ai-ep-body {
+        padding: 16px 16px 22px;
+      }
+      .ai-steps li {
+        padding: 14px 14px;
+        gap: 12px;
+      }
+      .ai-step-num {
+        width: 40px;
+        height: 40px;
+        font-size: 1.16rem;
+      }
+      .ai-example {
+        padding: 14px 14px;
+      }
+      .ai-copy-btn {
+        width: 100%;
+      }
+      .ai-redact {
+        padding: 14px 14px;
+      }
+      .ai-next .btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span class="utility-note">큰 글씨로 편하게 읽어 보세요 · 선택값 자동 저장</span>
+      <div class="font-controls" role="group" aria-label="글씨 크기 조절">
+        <span class="font-label">글씨 크기</span>
+        <button type="button" class="font-btn is-active" data-size="17" aria-pressed="true">보통 크기</button>
+        <button type="button" class="font-btn" data-size="20" aria-pressed="false">크게 보기</button>
+        <button type="button" class="font-btn" data-size="23" aria-pressed="false">아주 크게 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-emblem" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="54" height="54" />
+        <span class="brand-text">
+          노후 나침반
+          <small>5070 연금·건강·일상 안내소</small>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="주 메뉴">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link" href="pension.html">연금·건보료</a>
+        <a class="nav-link" href="health.html">건강 정보</a>
+        <a class="nav-link" href="shorts.html">쇼츠</a>
+        <a class="nav-link" href="blog.html">블로그</a>
+        <a class="nav-link" href="oldpop.html">올드팝</a>
+        <a class="nav-link" href="safety.html">생활금융</a>
+        <a class="nav-link is-current" href="index.html#essential-corners" aria-current="page">생활 코너</a>
+        <a class="nav-link" href="contact.html">질문·제안</a>
+        <a class="nav-link" href="info.html">안내</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-search-btn" data-site-search-open aria-label="사이트 통합 검색" title="사이트 통합 검색"><span class="search-btn-icon" aria-hidden="true">🔍</span><span class="search-btn-label">검색</span></button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+          메뉴 ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill pill-gold">🤖 5070 생활 필수 코너 · 신규</span>
+        <h1>🤖 시니어 쉬운 AI</h1>
+        <p>어려운 말 없이, 말로 물어보고 사진으로 확인하는 5070 첫걸음</p>
+        <div class="hero-actions" style="margin-top: 18px;">
+          <a class="btn btn-gold" href="#safety-first">안전 수칙 3가지 먼저 보기 ↓</a>
+          <a class="btn btn-outline-light" href="#episodes">첫 알짜 4편 보기 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🛡️ 꼭 먼저 기억할 안전 수칙 3가지 -->
+    <section class="section" id="safety-first" aria-labelledby="aiSafetyTitle">
+      <div class="container">
+        <div class="ai-safety-box" role="note">
+          <span class="ai-safety-kicker">🛡️ 무엇보다 먼저</span>
+          <h2 id="aiSafetyTitle">꼭 먼저 기억할 안전 수칙 3가지</h2>
+          <ol class="ai-safety-list">
+            <li>
+              <span class="ai-safety-num" aria-hidden="true">1</span>
+              <div><strong>주민등록번호·전화번호·주소·계좌번호</strong>는 절대 입력하거나 사진 찍어 보내지 않기</div>
+            </li>
+            <li>
+              <span class="ai-safety-num" aria-hidden="true">2</span>
+              <div><strong>병원 진단·약 복용·세금·법률</strong>은 AI 답을 참고만 하고 꼭 담당 의사·기관에 다시 확인하기</div>
+            </li>
+            <li>
+              <span class="ai-safety-num" aria-hidden="true">3</span>
+              <div><strong>돈·송금·긴급 체포·자녀 납치</strong> 이야기는 무조건 AI든 사람이든 일단 끊고 직접 확인하기</div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📚 첫 알짜 4편 -->
+    <section class="section section-alt" id="episodes" aria-labelledby="aiEpisodesTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">오늘 바로 따라 해 보는 4편</span>
+            <h2 class="section-title" id="aiEpisodesTitle">첫 알짜 4편</h2>
+            <p class="section-sub">큰 번호 순서대로 천천히 따라 해 보세요. 질문 예시 옆의 <strong>📋 복사하기</strong>를 누르면 그대로 AI 앱에 붙여넣어 쓸 수 있어요. 제목을 누르면 접었다 펼 수 있습니다.</p>
+          </div>
+        </div>
+
+        <nav class="ai-toc" aria-label="첫 알짜 4편 바로가기">
+          <a href="#voice-ai">🎙️ 1편 말로 묻기</a>
+          <a href="#fridge-photo">🧊 2편 냉장고 사진</a>
+          <a href="#deepfake-scam">📞 3편 딥페이크 목소리</a>
+          <a href="#document-photo">🧾 4편 약봉지·고지서</a>
+        </nav>
+
+        <div class="ai-episode-list">
+
+          <!-- 편 01 -->
+          <article class="ai-episode" id="voice-ai" aria-labelledby="voice-ai-title">
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 01</span>
+              <h3 class="ai-ep-title" id="voice-ai-title">글자 치기 귀찮을 때, 말로 물어보는 AI 3분 입문</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="voice-ai-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="voice-ai-body">
+              <div class="ai-mean">
+                <span class="ai-label">쉬운 설명</span>
+                <p>AI(인공지능)는 <strong>모르는 걸 친절히 알려 주는 말동무 비서</strong>예요. 글자를 찾느라 애쓰지 말고, 스마트폰에 대고 친구한테 말하듯 물어보면 돼요. 답이 어려우면 “초등학생도 알아듣게 다시 설명해 줘”라고 한 번 더 말하면 더 쉬워져요.</p>
+              </div>
+
+              <h4 class="ai-subhead">3단계 따라하기</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>AI 앱 열기</strong> — 스마트폰에 AI 앱(예: 챗GPT, 제미나이)을 설치하고 엽니다. 처음 한 번만 로그인하면 다음부터는 바로 열려요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>마이크 아이콘 누르기</strong> — 화면 아래쪽의 마이크(🎙) 아이콘을 누르고, “안녕” 하고 편하게 말해 봅니다.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>친구한테 말하듯 물어보기</strong> — “내일 대전 날씨 어때?”처럼 짧게 말해도 좋아요. 말이 끝나면 잠시 기다렸다가 AI가 글로 답해 줍니다.</div>
+                </li>
+              </ol>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 3개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">내일 대전 날씨 어때? 옷 뭐 입으면 좋을까?</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="내일 대전 날씨 어때? 옷 뭐 입으면 좋을까?">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">오십견에 좋은 가벼운 스트레칭 3가지만 쉽게 알려줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="오십견에 좋은 가벼운 스트레칭 3가지만 쉽게 알려줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">친구가 칠순인데 카톡에 보낼 따뜻한 축하 문자 짧게 써줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="친구가 칠순인데 카톡에 보낼 따뜻한 축하 문자 짧게 써줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-warn">
+                <p><strong>⚠️ 주의:</strong> 무료로 쓰는 동안에도 하루에 쓸 수 있는 양(한도)이 정해져 있을 수 있어요. 이름·주민등록번호·전화번호·주소·계좌번호 같은 <strong>개인정보는 말하지 마세요.</strong></p>
+                <p>AI가 가끔 틀린 말을 할 수 있으니, 건강·돈처럼 중요한 내용은 꼭 공식 안내나 담당 기관에서 한 번 더 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 편 02 -->
+          <article class="ai-episode" id="fridge-photo" aria-labelledby="fridge-photo-title">
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 02</span>
+              <h3 class="ai-ep-title" id="fridge-photo-title">냉장고 사진 찍어 “오늘 저녁 뭐 해 먹을까?” 물어보기</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="fridge-photo-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="fridge-photo-body">
+              <div class="ai-mean">
+                <span class="ai-label">쉬운 설명</span>
+                <p>냉장고 안을 사진 한 장 찍어 AI에게 보여 주면, <strong>그 재료로 만들 수 있는 요리를 제안</strong>해 줘요. 인터넷을 한참 뒤지지 않아도 돼요.</p>
+              </div>
+
+              <h4 class="ai-subhead">3단계 따라하기</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>냉장고 문 열고 사진 찍기</strong> — 안에 있는 재료가 한눈에 다 보이게 스마트폰 카메라로 찍어요. 이름표가 보이면 더 좋아요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>카메라·+ 버튼으로 올리기</strong> — AI 앱의 카메라(📷) 또는 더하기(+) 버튼을 누르고 방금 찍은 사진을 고릅니다.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>건강 조건 말해 주기</strong> — 사진을 올린 뒤 “혈압을 신경 쓰고 있어요”처럼 내 건강 조건을 함께 말하거나 적어 주세요.</div>
+                </li>
+              </ol>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 2개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">이 사진에 있는 재료로 20분 안에 만들 수 있는 반찬 2가지 알려줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="이 사진에 있는 재료로 20분 안에 만들 수 있는 반찬 2가지 알려줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">혈압 신경 쓰고 있어서 싱겁게 만드는 방법도 같이 알려줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="혈압 신경 쓰고 있어서 싱겁게 만드는 방법도 같이 알려줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-tip">
+                <p><strong>💡 팁:</strong> 라벨·유통기한은 사진만 믿지 말고 냉장고 안에서 내 눈으로 한 번 더 확인하세요. 상한 재료인지 냄새는 AI가 맡을 수 없어요.</p>
+                <p>알레르기가 있거나 못 먹는 음식이 있으면 질문에 함께 적어 주세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 편 03 -->
+          <article class="ai-episode" id="deepfake-scam" aria-labelledby="deepfake-scam-title">
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 03</span>
+              <h3 class="ai-ep-title" id="deepfake-scam-title">자녀 목소리 흉내 내는 ‘AI 딥페이크 보이스피싱’ 1초 구별법</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="deepfake-scam-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="deepfake-scam-body">
+              <div class="ai-mean">
+                <span class="ai-label">왜 무서운가요?</span>
+                <p>AI가 사람 목소리를 배껴서 똑같이 흉내 내는 기술이 있어요. <strong>짧게는 몇 초 분량의 목소리만 있어도</strong> 비슷하게 흉내 낼 수 있어서, 전화기 너머 ‘자녀 목소리’만 듣고는 진짜인지 가려내기 어려운 시대가 됐어요.</p>
+              </div>
+
+              <h4 class="ai-subhead">1초 구별 &amp; 대처 4단계</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>가족 암호 미리 하나 정해 두기</strong> — 어릴 때 키운 강아지 이름, 좋아하는 음식처럼 <strong>우리 가족만 아는 말</strong>을 정해 두세요. 전화가 오면 “그 암호가 뭐였지?” 하고 먼저 물어보세요. 내가 먼저 암호를 말해 주면 안 돼요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>급하다며 요구하면 일단 전화 끊기</strong> — 돈·상품권·계좌이체·앱 설치를 다급하게 요구하면 말로 의논하지 말고 일단 끊으세요. “지금 큰일 났어요, 빨리 보내 주세요”는 생각할 틈을 주지 않으려는 수법이에요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>평소 저장해 둔 진짜 번호로 직접 다시 걸기</strong> — 방금 걸려온 번호를 누르지 말고, 내 전화기에 저장해 둔 자녀의 진짜 번호를 찾아 직접 다시 걸어 확인하세요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">4</span>
+                  <div class="ai-step-text"><strong>피해가 의심되면 즉시 신고·지급정지</strong> — 경찰청 <strong>112</strong>, 금융감독원 <strong>1332</strong>, 또는 <strong>거래 은행 콜센터</strong>에 바로 알리고 지급정지를 요청하세요. 빠를수록 돈을 멈출 가능성이 커요.</div>
+                </li>
+              </ol>
+
+              <div class="ai-official">
+                <p class="ai-official-title">☎️ 공식 기관 안내 번호</p>
+                <ul>
+                  <li><strong>경찰청 112</strong> — 보이스피싱 피해 신고·상담 (긴급 신고)</li>
+                  <li><strong>금융감독원 1332</strong> — 지급정지·피해구제 상담 (유료, 통화료는 거는 사람 부담)</li>
+                  <li><strong>거래 은행 콜센터</strong> — 돈을 보냈거나 받은 은행에 바로 지급정지 요청</li>
+                  <li><strong>한국인터넷진흥원 118</strong> — 스미싱·스팸 문자가 왔을 때 신고·상담</li>
+                </ul>
+                <p class="ai-official-src">출처: 금융감독원 보이스피싱지킴이 공식 안내(확인일 2026-12-24). 경찰·검찰·금융회사·공공기관은 앱 설치나 직접 송금을 요구하지 않습니다.</p>
+              </div>
+
+              <div class="ai-note ai-note-warn">
+                <p><strong>⚠️ 꼭 기억:</strong> 목소리만으로는 진짜인지 알 수 없어요. <strong>가족 암호 확인</strong>과 <strong>내가 저장해 둔 번호로 다시 걸기</strong>, 이 두 가지가 가장 확실한 방어법입니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 편 04 -->
+          <article class="ai-episode" id="document-photo" aria-labelledby="document-photo-title">
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 04</span>
+              <h3 class="ai-ep-title" id="document-photo-title">처방전·약봉지·고지서 사진 찍어 쉬운 말로 풀어 보기</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="document-photo-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="document-photo-body">
+              <div class="ai-redact" role="note" aria-labelledby="aiRedactTitle">
+                <p class="ai-redact-title" id="aiRedactTitle">⚠️ 촬영 전 필수 가리기 박스</p>
+                <p class="ai-redact-sub">아래 내용은 <strong>손가락이나 포스트잇으로 가리고</strong> 찍으세요. 그 부분만 접거나 검은 펜으로 칠해도 좋아요.</p>
+                <ul class="ai-redact-list">
+                  <li>성함</li>
+                  <li>주민등록번호</li>
+                  <li>전화번호</li>
+                  <li>주소</li>
+                  <li>바코드·환자번호</li>
+                </ul>
+              </div>
+
+              <h4 class="ai-subhead">3단계 따라하기</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>중요 부분 가리기</strong> — 성함·주민등록번호·전화번호·주소·바코드/환자번호는 손가락이나 포스트잇으로 가리고 찍어요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>글자 선명하게 찍기</strong> — 밝은 곳에서 종이를 반듯하게 놓고, 글자가 잘리지 않게 전체가 다 들어오도록 찍으세요. 흔들리면 한 장 더 찍으면 돼요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>초등학생도 알게 풀어 달라고 하기</strong> — 사진을 올린 뒤 “초등학생도 알아듣게 쉬운 말로 풀어 줘”라고 말해 보세요. 궁금한 단어는 “이 말이 무슨 뜻이야?” 하고 이어서 물어보면 돼요.</div>
+                </li>
+              </ol>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 2개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">이 약봉지 설명을 60대도 한 번에 알 수 있게 식전/식후·주의할 음식 위주로 정리해줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="이 약봉지 설명을 60대도 한 번에 알 수 있게 식전/식후·주의할 음식 위주로 정리해줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">이 고지서에서 언제까지 얼마를 내야 하는지만 쉽게 알려줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="이 고지서에서 언제까지 얼마를 내야 하는지만 쉽게 알려줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-warn">
+                <p><strong>⚠️ 주의:</strong> AI가 숫자를 잘못 읽을 수 있어요. <strong>금액·납부기한·복용량</strong>은 원본 종이와 꼭 두 번 대조하세요.</p>
+                <p>약을 바꾸거나 끊을 때는 반드시 의사·약사와 상담하세요. 이 코너는 참고용이며 진단·처방을 대신하지 않습니다.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="ai-next" aria-label="다음에 볼 코너">
+          <a class="btn btn-navy" href="smartphone-guide.html">📱 스마트폰 1분 따라하기 →</a>
+          <a class="btn btn-outline-navy" href="easy-terms.html">📖 용어 한 줄 사전 →</a>
+          <a class="btn btn-outline-navy" href="index.html">🏠 홈으로 →</a>
+        </div>
+
+        <div class="info-banner-navy">
+          <strong>안내:</strong> 이 페이지는 특정 AI 앱을 광고하지 않으며, 질문 예시의 <strong>📋 복사하기</strong> 버튼은 보이는 글자를 내 휴대폰 클립보드에 담기만 합니다. 무엇을 입력하든 이 홈페이지에는 저장·전송되지 않아요. AI 답변은 참고용이니 건강·돈·법률 문제는 꼭 담당 의사·기관에 확인하세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand"><img class="footer-brand-mark" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="36" height="36" />노후 나침반</p>
+          <p>5070 시니어와 가족을 위한 쉬운 연금·건강·일상 안내소입니다.</p>
+          <button type="button" class="btn btn-gold" data-action="share">이 페이지 공유하기</button>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">홈</a></li>
+            <li><a href="monthly-check.html">🗓️ 이달의 꼭 챙길 일 (월간 체크리스트)</a></li>
+            <li><a href="smartphone-guide.html">📱 스마트폰 1분 따라하기</a></li>
+            <li><a href="easy-terms.html">📖 초등학생도 아는 용어 한 줄 사전</a></li>
+            <li><a href="pension.html">연금·건보료 (계산기 2종)</a></li>
+            <li><a href="2027-life-guide.html">📋 2027 생활·정책 변화 14선</a></li>
+            <li><a href="health.html">건강 정보·체크리스트</a></li>
+            <li><a href="safety.html">💰 생활금융·사기 예방</a></li>
+            <li><a href="contact.html">질문·주제 제안</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>공식 안내</h3>
+          <ul class="footer-links">
+            <li><a href="info.html">개인정보처리방침 · 면책 안내</a></li>
+            <li><a href="https://blog.naver.com/nohu_nachimban" target="_blank" rel="noopener noreferrer">네이버 블로그 ↗</a></li>
+            <li><a href="https://sdw1647-collab.github.io/" target="_blank" rel="noopener noreferrer" data-meta="sixTabHub">6탭 모바일 요약집 ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
+        <span data-meta="lastUpdatedDate">기준일: 2026-12-24</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=20261224-ai1"></script>
+  <script src="assets/js/app.js?v=20261224-ai1"></script>
+  <script src="assets/js/site-search.js?v=20261224-ai1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ------------------------------------------------------------
+      // 1. 토스트 · 클립보드 복사 (navigator.clipboard + 실패 시 fallback)
+      // ------------------------------------------------------------
+      var toastTimer = null;
+      function showToast(message) {
+        var toast = document.getElementById('nohuToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'nohuToast';
+          toast.className = 'toast';
+          toast.setAttribute('role', 'status');
+          toast.setAttribute('aria-live', 'polite');
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      // ------------------------------------------------------------
+      // 2. 복사하기 버튼 · 접기/펼치기
+      // ------------------------------------------------------------
+      document.addEventListener('click', function (ev) {
+        var copyBtn = ev.target.closest('[data-copy-text]');
+        if (copyBtn) {
+          var text = copyBtn.getAttribute('data-copy-text') || '';
+          if (!copyBtn.getAttribute('data-label')) copyBtn.setAttribute('data-label', copyBtn.textContent);
+          var label = copyBtn.getAttribute('data-label');
+          copyText(text).then(function (ok) {
+            if (ok) {
+              copyBtn.textContent = '✅ 복사됐어요!';
+              copyBtn.classList.add('is-copied');
+              showToast('질문 예시를 복사했어요. AI 앱에 붙여넣어 보세요!');
+            } else {
+              showToast('복사가 잘 안 됐어요. 질문을 길게 눌러 직접 복사해 주세요.');
+            }
+            window.setTimeout(function () {
+              copyBtn.textContent = label;
+              copyBtn.classList.remove('is-copied');
+            }, 1500);
+          });
+          return;
+        }
+
+        var toggleBtn = ev.target.closest('[data-ai-toggle]');
+        if (toggleBtn) {
+          var bodyId = toggleBtn.getAttribute('aria-controls');
+          var body = bodyId ? document.getElementById(bodyId) : null;
+          if (!body) return;
+          var willOpen = body.hasAttribute('hidden');
+          if (willOpen) body.removeAttribute('hidden');
+          else body.setAttribute('hidden', '');
+          toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          toggleBtn.textContent = willOpen ? '접기 ▲' : '펼치기 ▼';
+        }
+      });
+
+      // ------------------------------------------------------------
+      // 3. #앵커로 들어오면 해당 편을 펼치고 그 위치로 이동
+      // ------------------------------------------------------------
+      function openEpisodeFromHash() {
+        var hash = window.location.hash;
+        if (!hash || hash.length < 2) return;
+        var target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        var episode = target.closest('.ai-episode');
+        if (!episode) return;
+        var body = episode.querySelector('.ai-ep-body');
+        var toggleBtn = episode.querySelector('[data-ai-toggle]');
+        if (body && body.hasAttribute('hidden')) {
+          body.removeAttribute('hidden');
+          if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleBtn.textContent = '접기 ▲';
+          }
+        }
+        window.setTimeout(function () {
+          episode.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 160);
+      }
+      window.addEventListener('hashchange', openEpisodeFromHash);
+      window.addEventListener('load', openEpisodeFromHash);
+    })();
+  </script>
+  <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
