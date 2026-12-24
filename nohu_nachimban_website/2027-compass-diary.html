@@ -1,0 +1,3653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027 나침반">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F7F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="dynamicThemeColor" content="#F7F3EC">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2316325B'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%23F7F3EC' stroke-width='9'/%3E%3Cpolygon points='126,54 100,100 80,80' fill='%23F7F3EC'/%3E%3Cpolygon points='54,126 100,100 80,80' fill='%23C58F28'/%3E%3C/svg%3E">
+<title>2027 나의 나침반 다이어리</title>
+<style>
+  :root {
+    --bg: #F7F3EC;
+    --bg-paper: #FFFDFA;
+    --bg-soft: #EFE9DF;
+    --bg-hover: #E7E0D4;
+    --text: #24292E;
+    --text-muted: #626A72;
+    --text-soft: #858D95;
+    --border: #DFD6C7;
+    --border-strong: #C9BFA9;
+    --navy: #16325B;
+    --navy-light: #244A82;
+    --navy-soft: #E6EEF8;
+    --gold: #C58F28;
+    --gold-soft: #FDF3DB;
+    --sage: #1F6E5C;
+    --sage-soft: #E0F2EC;
+    --amber: #C05621;
+    --amber-soft: #FCECE2;
+    --coral: #C0392B;
+    --coral-soft: #FCE8E6;
+    --burgundy: #B83227;
+    --blue: #1D5B9E;
+    --blue-soft: #E5EFF9;
+    --purple: #63438A;
+    --purple-soft: #EFE9F7;
+    --hl-yellow: #FFF4C7;
+    --hl-mint: #E0F5EE;
+    --hl-peach: #FDEAE0;
+    --shadow-sm: 0 2px 6px rgba(31, 51, 73, 0.05);
+    --shadow-md: 0 8px 24px rgba(31, 51, 73, 0.08);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --base-font: 15px;
+    --sidebar-w: 248px;
+    --topbar-h: 60px;
+    --bottombar-h: 64px;
+    --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-serif: "Nanum Myeongjo", "AppleMyungjo", "Batang", "Georgia", serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #14181D;
+    --bg-paper: #1D232B;
+    --bg-soft: #252C36;
+    --bg-hover: #2E3744;
+    --text: #ECEFF3;
+    --text-muted: #A6B0BC;
+    --text-soft: #7E8997;
+    --border: #2E3744;
+    --border-strong: #404C5D;
+    --navy: #9AC0EB;
+    --navy-light: #B8D4F4;
+    --navy-soft: #1F3249;
+    --gold: #E7BD64;
+    --gold-soft: #332915;
+    --sage: #63C2A8;
+    --sage-soft: #17332C;
+    --amber: #EDA168;
+    --amber-soft: #362417;
+    --coral: #EF7D72;
+    --coral-soft: #3B1E1B;
+    --burgundy: #EB8277;
+    --blue: #74B0EE;
+    --blue-soft: #192E42;
+    --purple: #BEA0E0;
+    --purple-soft: #2C2138;
+    --hl-yellow: rgba(231, 189, 100, 0.16);
+    --hl-mint: rgba(99, 194, 168, 0.15);
+    --hl-peach: rgba(237, 161, 104, 0.15);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.38);
+  }
+
+  html[data-font="normal"], body[data-font="normal"] { --base-font: 15px; }
+  html[data-font="large"], body[data-font="large"] { --base-font: 17.5px; }
+  html[data-font="xlarge"], body[data-font="xlarge"] { --base-font: 20px; }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--base-font);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+
+  /* Pure CSS analog paper grain (100% compatible, no SVG filter/blend risk) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(22, 50, 91, 0.032) 0.75px, transparent 0.75px),
+      radial-gradient(rgba(197, 143, 40, 0.025) 0.75px, transparent 0.75px);
+    background-size: 18px 18px, 24px 24px;
+    background-position: 0 0, 9px 9px;
+    z-index: -1;
+  }
+  [data-theme="dark"] body::before {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.025) 0.75px, transparent 0.75px),
+      radial-gradient(rgba(154, 192, 235, 0.02) 0.75px, transparent 0.75px);
+  }
+  .app-shell { position: relative; z-index: 1; }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  /* Layout */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar (PC) */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--bg-paper);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    z-index: 40;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px 18px;
+    border-bottom: 1px dashed var(--border-strong);
+    margin-bottom: 14px;
+  }
+  .brand-logo {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  [data-theme="dark"] .brand-logo {
+    background: var(--navy-soft);
+    color: var(--navy);
+    border: 1px solid var(--border-strong);
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.05em;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+  .brand-sub {
+    font-size: 0.72em;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.93em;
+    text-align: left;
+    transition: all 0.16s ease;
+  }
+  .nav-btn:hover {
+    background: var(--bg-soft);
+    color: var(--text);
+  }
+  .nav-btn.active {
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+  .sidebar-footer {
+    margin-top: 12px;
+    padding: 12px 10px 4px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.76em;
+    color: var(--text-soft);
+    line-height: 1.45;
+  }
+  .save-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--sage);
+    margin-right: 5px;
+  }
+
+  /* Main Area with subtle hardcover book spine shadow */
+  .main-wrap {
+    flex: 1;
+    margin-left: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    box-shadow: inset 18px 0 26px -18px rgba(31, 51, 73, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.55);
+  }
+  [data-theme="dark"] .main-wrap {
+    box-shadow: inset 20px 0 28px -18px rgba(0, 0, 0, 0.55), inset 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+  /* Subtle layered paper sheet feel on cards */
+  .card {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 6px rgba(31, 51, 73, 0.045), 0 10px 24px -18px rgba(31, 51, 73, 0.16);
+  }
+  [data-theme="dark"] .card {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+  /* Tasteful CSS ribbon bookmark accent */
+  .ribbon-bookmark {
+    position: fixed;
+    top: 0;
+    right: 16px;
+    width: 16px;
+    height: 42px;
+    background: linear-gradient(180deg, #8A3A44 0%, #6F2B34 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    box-shadow: 0 4px 10px rgba(70, 20, 28, 0.24);
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0.92;
+  }
+  [data-theme="dark"] .ribbon-bookmark {
+    background: linear-gradient(180deg, #9F525C 0%, #7F3C45 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    min-height: var(--topbar-h);
+    background: rgba(247, 243, 236, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 48px 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 30;
+  }
+  [data-theme="dark"] .topbar {
+    background: rgba(20, 24, 29, 0.9);
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .mobile-brand-mark { display: none; }
+  .page-heading {
+    font-family: var(--font-serif);
+    font-size: 1.18em;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+  }
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .font-group {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .font-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78em;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .font-btn.active {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+  }
+  [data-theme="dark"] .font-btn.active {
+    color: #14181D;
+  }
+  .icon-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .icon-pill-btn:hover { background: var(--bg-soft); }
+  .icon-pill-btn svg { width: 16px; height: 16px; }
+
+  /* Content */
+  .content {
+    padding: 22px 24px 48px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .view-section {
+    display: none;
+    animation: fadeUp 0.22s ease;
+  }
+  .view-section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0.99; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title svg { width: 18px; height: 18px; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* KPI tiles */
+  .kpi-tile {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-label {
+    font-size: 0.78em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .kpi-value {
+    font-size: 1.32em;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 0.75em;
+    color: var(--text-soft);
+    margin-top: 3px;
+  }
+  .kpi-value.sage { color: var(--sage); }
+  .kpi-value.coral { color: var(--coral); }
+  .kpi-value.amber { color: var(--amber); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.88em;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  [data-theme="dark"] .btn-primary { color: #14181D; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-sage {
+    background: var(--sage);
+    color: #fff;
+  }
+  [data-theme="dark"] .btn-sage { color: #14181D; }
+  .btn-sage:hover { opacity: 0.9; }
+  .btn-soft {
+    background: var(--bg-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-soft:hover { background: var(--bg-hover); }
+  .btn-danger {
+    background: var(--coral-soft);
+    color: var(--coral);
+    border: 1px solid transparent;
+  }
+  .btn-danger:hover { border-color: var(--coral); }
+  .btn-sm { padding: 6px 11px; font-size: 0.8em; border-radius: 8px; }
+
+  /* Form controls */
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .input, .select, .textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px var(--navy-soft);
+  }
+  .textarea {
+    resize: vertical;
+    min-height: 196px;
+    line-height: 2em;
+    padding: 0 14px 0 34px;
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(90deg, transparent 24px, rgba(184, 74, 62, 0.28) 24px, rgba(184, 74, 62, 0.28) 25.5px, transparent 25.5px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2em - 1px), rgba(130, 118, 98, 0.22) calc(2em - 1px), rgba(130, 118, 98, 0.22) 2em);
+    background-attachment: local;
+  }
+  [data-theme="dark"] .textarea {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(90deg, transparent 24px, rgba(224, 125, 115, 0.26) 24px, rgba(224, 125, 115, 0.26) 25.5px, transparent 25.5px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2em - 1px), rgba(166, 176, 188, 0.16) calc(2em - 1px), rgba(166, 176, 188, 0.16) 2em);
+  }
+  .textarea.plain-lines {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2em - 1px), rgba(130, 118, 98, 0.18) calc(2em - 1px), rgba(130, 118, 98, 0.18) 2em);
+    padding: 0 12px;
+    min-height: 96px;
+    line-height: 2em;
+  }
+  [data-theme="dark"] .textarea.plain-lines {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2em - 1px), rgba(166, 176, 188, 0.14) calc(2em - 1px), rgba(166, 176, 188, 0.14) 2em);
+  }
+  .gratitude-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px 7px 12px;
+    background: var(--bg-paper);
+    border: none;
+    border-bottom: 1px solid rgba(130, 118, 98, 0.28);
+    border-left: 2px solid rgba(184, 74, 62, 0.28);
+    border-radius: 0;
+    margin-bottom: 6px;
+  }
+  [data-theme="dark"] .gratitude-row {
+    background: transparent;
+    border-bottom-color: rgba(166, 176, 188, 0.2);
+    border-left-color: rgba(224, 125, 115, 0.28);
+  }
+
+  /* Badges / pills */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-holiday { background: var(--coral-soft); color: var(--coral); }
+  .badge-sage { background: var(--sage-soft); color: var(--sage); }
+  .badge-navy { background: var(--navy-soft); color: var(--navy); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+  /* Date bar */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .date-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .date-display {
+    font-family: var(--font-serif);
+    font-size: 1.18em;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .star-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.84em;
+    font-weight: 600;
+    transition: all 0.16s ease;
+  }
+  .star-btn.starred {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* Mood & Weather pickers */
+  .picker-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chip-choice {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.84em;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+  .chip-choice:hover { background: var(--bg-soft); }
+  .chip-choice.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    font-weight: 700;
+  }
+  [data-theme="dark"] .chip-choice.active { color: #14181D; }
+
+  /* Todos & Gratitudes */
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+  }
+  .todo-check {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border-strong);
+    background: var(--bg-paper);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: transparent;
+    transition: all 0.15s ease;
+  }
+  .todo-check.done {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+  .todo-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 2px 0;
+    color: var(--text);
+  }
+  .todo-input.done {
+    text-decoration: line-through;
+    color: var(--text-soft);
+  }
+
+  /* Photo preview */
+  .photo-drop {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.85em;
+  }
+  .photo-preview-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .photo-preview {
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Segmented Tabs */
+  .seg-tabs {
+    display: inline-flex;
+    background: var(--bg-soft);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .seg-tab {
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 0.84em;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.15s ease;
+  }
+  .seg-tab.active {
+    background: var(--bg-paper);
+    color: var(--navy);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Calendar */
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .cal-weekdays .sun { color: var(--coral); }
+  .cal-weekdays .sat { color: var(--blue); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-cell {
+    min-height: 92px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 7px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: all 0.14s ease;
+    text-align: left;
+    min-width: 0;
+  }
+  .cal-cell:hover {
+    border-color: var(--navy);
+    background: var(--bg-paper);
+    transform: translateY(-1px);
+  }
+  .cal-cell.other-month { opacity: 0.35; }
+  .cal-cell.is-selected {
+    border: 2px solid var(--navy);
+    background: var(--navy-soft);
+  }
+  .cal-cell.is-holiday .cal-day-num, .cal-cell.is-sun .cal-day-num { color: var(--coral); }
+  .cal-cell.is-sat:not(.is-holiday) .cal-day-num { color: var(--blue); }
+  .cal-day-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .cal-day-num {
+    font-weight: 700;
+    font-size: 0.85em;
+  }
+  .cal-hol-name {
+    font-size: 0.66em;
+    color: var(--coral);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cal-ev-pill {
+    font-size: 0.68em;
+    padding: 2px 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+  }
+  .cal-dots {
+    display: flex;
+    gap: 3px;
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Year grid */
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .mini-month {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+  .mini-month-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.92em;
+  }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+    font-size: 0.72em;
+  }
+  .mini-cell {
+    padding: 3px 0;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .mini-cell:hover { background: var(--bg-hover); }
+  .mini-cell.hol { color: var(--coral); font-weight: 700; background: var(--coral-soft); }
+  .mini-cell.sun { color: var(--coral); }
+  .mini-cell.sat { color: var(--blue); }
+  .mini-cell.has-diary { outline: 1.5px solid var(--sage); }
+
+  /* Week grid */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .week-col {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    min-height: 180px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .week-col:hover { border-color: var(--navy); }
+  .week-col-head {
+    border-bottom: 1px dashed var(--border-strong);
+    padding-bottom: 6px;
+    font-weight: 700;
+    font-size: 0.85em;
+  }
+
+  /* Category tag colors */
+  .cat-가족 { background: var(--amber-soft); color: var(--amber); }
+  .cat-건강 { background: var(--sage-soft); color: var(--sage); }
+  .cat-금융 { background: var(--navy-soft); color: var(--navy); }
+  .cat-모임 { background: var(--purple-soft); color: var(--purple); }
+  .cat-개인 { background: var(--blue-soft); color: var(--blue); }
+
+  /* Lists */
+  .list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .list-main { min-width: 0; flex: 1; }
+  .list-title { font-weight: 600; font-size: 0.94em; }
+  .list-meta { font-size: 0.78em; color: var(--text-muted); }
+
+  /* Charts */
+  .chart-box {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .chart-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Habit Heatmap */
+  .heatmap-wrap {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .heatmap-table {
+    border-collapse: separate;
+    border-spacing: 4px;
+    font-size: 0.75em;
+  }
+  .heatmap-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 2px 4px;
+    text-align: center;
+  }
+  .heatmap-table td.h-name {
+    text-align: left;
+    padding-right: 10px;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .hm-cell {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .hm-cell:hover { transform: scale(1.15); border-color: var(--navy); }
+  .hm-cell.on {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+
+  /* Progress bars */
+  .progress-track {
+    width: 100%;
+    height: 11px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--sage);
+    transition: width 0.25s ease;
+  }
+  .range-input {
+    width: 100%;
+    accent-color: var(--navy);
+  }
+
+  /* Gallery cards */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .memory-card {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .memory-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .memory-cover {
+    height: 132px;
+    background: linear-gradient(135deg, var(--navy-soft), var(--sage-soft));
+    display: grid;
+    place-items: center;
+    font-size: 2.2em;
+    overflow: hidden;
+  }
+  .memory-cover img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .memory-body { padding: 13px 14px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 22, 30, 0.52);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    max-width: 560px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.18s ease;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.12em;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+  }
+  .modal-close {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 200;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    animation: toastIn 0.2s ease;
+  }
+  [data-theme="dark"] .toast {
+    background: #E8EEF5;
+    color: #14181D;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile Bottom Nav */
+  .bottom-nav {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--bottombar-h);
+    background: var(--bg-paper);
+    border-top: 1px solid var(--border);
+    z-index: 50;
+    padding: 4px 4px env(safe-area-inset-bottom);
+  }
+  .bottom-nav-inner {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    height: 100%;
+    align-items: center;
+  }
+  .bnav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.62em;
+    color: var(--text-muted);
+    padding: 4px 1px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .bnav-btn svg { width: 18px; height: 18px; }
+  .bnav-btn.active { color: var(--navy); font-weight: 700; background: var(--navy-soft); }
+
+  /* Holiday table */
+  .hol-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+  }
+  .hol-table th, .hol-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .hol-table th {
+    color: var(--text-muted);
+    font-weight: 700;
+    background: var(--bg-soft);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    font-size: 0.9em;
+  }
+
+  .muted { color: var(--text-muted); }
+  .small { font-size: 0.82em; }
+  .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .space-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .mt-2 { margin-top: 8px; }
+  .mt-3 { margin-top: 14px; }
+  .mb-0 { margin-bottom: 0; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .sidebar { display: none; }
+    .main-wrap { margin-left: 0; padding-bottom: calc(var(--bottombar-h) + 12px); box-shadow: none; }
+    .ribbon-bookmark { right: 10px; width: 13px; height: 28px; opacity: 0.82; }
+    .bottom-nav { display: block; }
+    .mobile-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--navy); color: #fff; flex-shrink: 0; }
+    .topbar { padding: 8px 32px 8px 12px; }
+    .content { padding: 14px 12px 28px; }
+    .grid-2, .grid-3, .gallery-grid, .year-grid { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: 1fr; }
+    .cal-cell { min-height: 66px; padding: 4px; }
+    .cal-ev-pill { font-size: 0.62em; }
+    .toast-wrap { bottom: calc(var(--bottombar-h) + 14px); right: 12px; }
+    .font-btn { padding: 4px 7px; font-size: 0.72em; }
+    .icon-pill-btn span { display: none; }
+    .icon-pill-btn { padding: 6px 9px; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff !important; color: #000 !important; font-size: 12px !important; }
+    body::before, .sidebar, .topbar, .bottom-nav, .toast-wrap, .modal-backdrop, .ribbon-bookmark, .no-print { display: none !important; }
+    .main-wrap { margin-left: 0 !important; padding: 0 !important; }
+    .content { max-width: 100% !important; padding: 0 !important; }
+    .card { box-shadow: none !important; border: 1px solid #bbb !important; break-inside: avoid; background: #fff !important; }
+    .view-section { display: none !important; }
+    .view-section.active { display: block !important; }
+    .print-only { display: block !important; }
+  }
+  .storage-gauge-wrap {
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+  .storage-gauge-track {
+    width: 100%;
+    height: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .storage-gauge-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--sage);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .storage-gauge-fill.warn { background: var(--amber); }
+  .storage-gauge-fill.danger { background: var(--coral); }
+  .backup-banner {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber);
+    color: var(--text);
+    border-radius: var(--radius-md);
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9em;
+    line-height: 1.55;
+  }
+  .verify-note-card {
+    background: var(--navy-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-size: 0.85em;
+    line-height: 1.6;
+  }
+  /* ===== Bold Fountain-Pen & Highlighter Emphasis (5070 Readability) ===== */
+  .page-heading {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 2px;
+  }
+  .date-display {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .card-title {
+    font-weight: 800;
+    font-size: 1.1em;
+    letter-spacing: -0.015em;
+    position: relative;
+    padding-left: 10px;
+  }
+  .card-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 4px;
+    border-radius: 3px;
+    background: var(--gold);
+  }
+  .nav-btn {
+    font-weight: 600;
+  }
+  .nav-btn.active {
+    font-weight: 800;
+    border-left: 4px solid var(--gold);
+    box-shadow: var(--shadow-sm);
+  }
+  .field label {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.86em;
+  }
+  .kpi-tile {
+    border-top: 4px solid var(--navy);
+  }
+  .kpi-tile .kpi-label {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 0.82em;
+  }
+  .kpi-tile .kpi-value {
+    font-weight: 800;
+    font-size: 1.42em;
+    letter-spacing: -0.02em;
+  }
+  .kpi-value.blue { color: var(--blue); }
+  .kpi-value.burgundy { color: var(--burgundy); }
+  .badge {
+    font-weight: 700;
+  }
+  .badge-holiday {
+    border: 1px solid rgba(184, 50, 39, 0.25);
+    color: var(--burgundy);
+  }
+  .badge-blue {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .btn { font-weight: 700; }
+  .list-title { font-weight: 700; }
+  .cal-day-num { font-weight: 800; }
+  .cal-hol-name { color: var(--burgundy); font-weight: 800; }
+
+  /* Highlighter wash on key daily fields */
+  #diaryTitle {
+    background: var(--hl-yellow);
+    border-color: var(--gold);
+    font-weight: 700;
+    font-size: 1.04em;
+    color: var(--navy);
+  }
+  .gratitude-row {
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+  .gratitude-row .todo-input { font-weight: 600; }
+  .gratitude-row:nth-of-type(2) { background: var(--hl-yellow); }
+  .gratitude-row:nth-of-type(3) { background: var(--hl-mint); }
+  .gratitude-row:nth-of-type(4) { background: var(--hl-peach); }
+
+  /* Emphasized top KPI stripe colors on Today view */
+  #view-today .grid-4 .kpi-tile:nth-child(1) { border-top-color: var(--navy); }
+  #view-today .grid-4 .kpi-tile:nth-child(2) { border-top-color: var(--sage); }
+  #view-today .grid-4 .kpi-tile:nth-child(3) { border-top-color: var(--blue); }
+  #view-today .grid-4 .kpi-tile:nth-child(4) { border-top-color: var(--coral); }
+
+  /* Emphasized Ledger KPI stripe colors */
+  #view-ledger .grid-3 .kpi-tile:nth-child(1) { border-top-color: var(--blue); }
+  #view-ledger .grid-3 .kpi-tile:nth-child(2) { border-top-color: var(--coral); }
+  #view-ledger .grid-3 .kpi-tile:nth-child(3) { border-top-color: var(--navy); }
+
+  .print-only { display: none; }
+</style>
+</head>
+<body data-theme="light" data-font="normal">
+<noscript><div style="padding:20px;font-family:sans-serif;background:#FFF4C7;color:#16325B;">이 다이어리를 사용하려면 브라우저에서 JavaScript가 활성화되어 있어야 합니다.</div></noscript>
+<div class="ribbon-bookmark" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <!-- PC Sidebar -->
+  <aside class="sidebar" aria-label="주 메뉴">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"></polygon>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">2027 나침반</div>
+        <div class="brand-sub">나의 라이프 다이어리</div>
+      </div>
+    </div>
+
+    <nav class="nav-list" id="sidebarNav"></nav>
+
+    <div class="sidebar-footer">
+      <div><span class="save-dot"></span>브라우저 자동 저장 중</div>
+      <div style="margin-top:4px;">2027년 공휴일 72일 · 대체 7일<br>우주항공청 월력요항 반영</div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="mobile-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </div>
+        <h1 class="page-heading" id="pageTitle">오늘의 한 페이지</h1>
+      </div>
+      <div class="topbar-controls">
+        <div class="font-group" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="font-btn" data-font-size="normal" onclick="setFontSize('normal')">보통</button>
+          <button type="button" class="font-btn" data-font-size="large" onclick="setFontSize('large')">크게</button>
+          <button type="button" class="font-btn" data-font-size="xlarge" onclick="setFontSize('xlarge')">아주 크게</button>
+        </div>
+        <button type="button" class="icon-pill-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="다크 모드 전환"></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="print-only" style="margin-bottom:14px; border-bottom:2px solid #1F3349; padding-bottom:8px;">
+        <h2 style="margin:0; font-family:var(--font-serif);">2027 나의 나침반 다이어리 — 인쇄 기록본</h2>
+        <div id="printMeta" style="font-size:0.85em; color:#555;"></div>
+      </div>
+
+      <!-- 1. 오늘의 한 페이지 -->
+      <section id="view-today" class="view-section active"></section>
+
+      <!-- 2. 2027 캘린더 -->
+      <section id="view-calendar" class="view-section"></section>
+
+      <!-- 3. 건강 & 컨디션 -->
+      <section id="view-health" class="view-section"></section>
+
+      <!-- 4. 간편 생활 가계부 -->
+      <section id="view-ledger" class="view-section"></section>
+
+      <!-- 5. 습관 & 루틴 -->
+      <section id="view-habits" class="view-section"></section>
+
+      <!-- 6. 연간 목표 & 월말 회고 -->
+      <section id="view-goals" class="view-section"></section>
+
+      <!-- 7. 통합 검색 & 추억 아카이브 -->
+      <section id="view-archive" class="view-section"></section>
+
+      <!-- 8. 데이터 안전 & 백업/인쇄 -->
+      <section id="view-settings" class="view-section"></section>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav" aria-label="하단 메뉴">
+  <div class="bottom-nav-inner" id="bottomNav"></div>
+</nav>
+
+<!-- Generic Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'compass_diary_2027_v1';
+
+  /* ===== Official Verified 2027 Republic of Korea Public Holidays =====
+     Source: 우주항공청 「2027년 월력요항」(공고 제2026-0078호) & 대통령령 제36290호 */
+  const HOLIDAYS_2027 = {
+    '2027-01-01': { name: '신정', note: '양력설 · 1/1(금)~1/3(일) 3일 연휴' },
+    '2027-02-06': { name: '설날 연휴', note: '설 전날(음력 12월 29일)' },
+    '2027-02-07': { name: '설날', note: '음력 1월 1일(일)' },
+    '2027-02-08': { name: '설날 연휴', note: '설 다음날(월)' },
+    '2027-02-09': { name: '대체공휴일(설날)', note: '설날(2/7 일) 대체 · 총 4일 연휴' },
+    '2027-03-01': { name: '삼일절', note: '제108주년 · 2/27(토)~3/1(월) 3일 연휴' },
+    '2027-05-01': { name: '노동절', note: '관공서 공휴일 지정(2026 개정)' },
+    '2027-05-03': { name: '대체공휴일(노동절)', note: '노동절(5/1 토) 대체 · 3일 연휴' },
+    '2027-05-05': { name: '어린이날', note: '제105회 · 수요일' },
+    '2027-05-13': { name: '부처님오신날', note: '음력 4월 8일(목)' },
+    '2027-06-06': { name: '현충일', note: '일요일 · 대체공휴일 미적용' },
+    '2027-07-17': { name: '제헌절', note: '18년 만에 공휴일 재지정(2026 개정)' },
+    '2027-07-19': { name: '대체공휴일(제헌절)', note: '제헌절(7/17 토) 대체 · 3일 연휴' },
+    '2027-08-15': { name: '광복절', note: '제82주년(일)' },
+    '2027-08-16': { name: '대체공휴일(광복절)', note: '광복절(8/15 일) 대체 · 3일 연휴' },
+    '2027-09-14': { name: '추석 연휴', note: '추석 전날(화)' },
+    '2027-09-15': { name: '추석', note: '음력 8월 15일(수) · 3일 연휴' },
+    '2027-09-16': { name: '추석 연휴', note: '추석 다음날(목)' },
+    '2027-10-03': { name: '개천절', note: '단기 4360년(일)' },
+    '2027-10-04': { name: '대체공휴일(개천절)', note: '개천절(10/3 일) 대체 · 3일 연휴' },
+    '2027-10-09': { name: '한글날', note: '제581돌(토)' },
+    '2027-10-11': { name: '대체공휴일(한글날)', note: '한글날(10/9 토) 대체 · 3일 연휴' },
+    '2027-12-25': { name: '성탄절', note: '크리스마스(토)' },
+    '2027-12-27': { name: '대체공휴일(성탄절)', note: '성탄절(12/25 토) 대체 · 3일 연휴' }
+  };
+
+  const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  const MOODS = [
+    { val: 1, emoji: '😞', label: '지침' },
+    { val: 2, emoji: '😕', label: '아쉬움' },
+    { val: 3, emoji: '🙂', label: '평온' },
+    { val: 4, emoji: '😊', label: '좋음' },
+    { val: 5, emoji: '🥰', label: '최고' }
+  ];
+  const WEATHERS = [
+    { val: '맑음', emoji: '☀️' },
+    { val: '구름', emoji: '⛅' },
+    { val: '흐림', emoji: '☁️' },
+    { val: '비', emoji: '🌧️' },
+    { val: '눈', emoji: '❄️' }
+  ];
+  const EVENT_CATS = ['가족', '건강', '금융', '모임', '개인'];
+  const LEDGER_CATS_EXP = ['식비', '의료', '교통', '취미', '경조사', '생활', '기타'];
+  const LEDGER_CATS_INC = ['급여·연금', '용돈·부수입', '이자·배당', '기타'];
+  const GOAL_AREAS = ['건강', '재정', '관계', '배움', '여가'];
+  const CAT_COLORS = {
+    '식비': '#B97D2E',
+    '의료': '#527360',
+    '교통': '#35638E',
+    '취미': '#6B5387',
+    '경조사': '#B84A3E',
+    '생활': '#1F3349',
+    '기타': '#858D95'
+  };
+
+  const ICONS = {
+    today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="8" x2="16" y2="8"></line><line x1="9" y1="12" x2="14" y2="12"></line></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+    health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>',
+    ledger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+    habits: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>',
+    goals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg>',
+    archive: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4h6v2"></path></svg>',
+    print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>',
+    check: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+    star: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
+  };
+
+  const NAV_ITEMS = [
+    { id: 'today', label: '오늘의 한 페이지', short: '일기', icon: ICONS.today },
+    { id: 'calendar', label: '2027 캘린더', short: '달력', icon: ICONS.calendar },
+    { id: 'health', label: '건강 기록장', short: '건강', icon: ICONS.health },
+    { id: 'ledger', label: '생활 가계부', short: '가계부', icon: ICONS.ledger },
+    { id: 'habits', label: '습관 & 루틴', short: '습관', icon: ICONS.habits },
+    { id: 'goals', label: '목표 & 회고', short: '목표', icon: ICONS.goals },
+    { id: 'archive', label: '검색 & 추억', short: '추억', icon: ICONS.archive },
+    { id: 'settings', label: '백업 & 설정', short: '설정', icon: ICONS.settings }
+  ];
+
+  function createSampleData() {
+    return {
+      settings: {
+        theme: 'light',
+        fontSize: 'normal',
+        activeDate: '2027-01-01',
+        activeTab: 'today',
+        calYear: 2027,
+        calMonth: 1,
+        calMode: 'month',
+        healthMonth: '2027-01',
+        healthChartMode: 'week',
+        ledgerMonth: '2027-01',
+        ledgerFilter: 'all',
+        habitMonth: '2027-01',
+        reflectMonth: '2027-01',
+        archiveMode: 'search'
+      },
+      diaries: {
+        '2027-01-01': {
+          title: '맑은 새해 아침, 가족과 함께 연 2027년',
+          weather: '맑음',
+          mood: 5,
+          todos: [
+            { text: '아침 떡국 맛있게 끓여 나누기', done: true },
+            { text: '2027년 건강·재정 목표 5가지 정리', done: true },
+            { text: '부모님께 새해 안부 전화 드리기', done: true }
+          ],
+          gratitudes: [
+            '가족 모두가 건강하게 새해 아침을 맞이한 것',
+            '따뜻한 집에서 차분히 한 해를 계획할 수 있음에 감사',
+            '올해도 나만의 속도로 걸어갈 수 있는 여유'
+          ],
+          content: '2027년 첫날 아침, 창문을 여니 차갑고 맑은 공기가 기분 좋게 들어왔다. 식구들과 둘러앉아 떡국을 먹으며 올해는 거창한 다짐보다 매일 지킬 수 있는 작은 루틴을 소중히 하자고 이야기했다.\n\n특히 올해는 노동절과 제헌절까지 대체공휴일이 생겨 주말과 이어지는 연휴가 10번이나 된다고 하니, 미리 가족 나들이 일정도 천천히 잡아봐야겠다.',
+          photo: '',
+          starred: true,
+          tags: ['새해', '가족', '다짐'],
+          updatedAt: '2027-01-01T09:40:00'
+        },
+        '2027-01-02': {
+          title: '천변을 천천히 걸으며 머리를 비운 토요일',
+          weather: '구름',
+          mood: 4,
+          todos: [
+            { text: '오후 40분 천변 산책하기', done: true },
+            { text: '냉장고 재료 정리 및 장보기', done: true },
+            { text: '책 20쪽 읽고 밑줄 긋기', done: false }
+          ],
+          gratitudes: [
+            '무리하지 않고 걸어도 상쾌한 겨울 바람',
+            '집 근처에 마음 편히 걸을 수 있는 산책로가 있다는 것',
+            '따뜻한 보리차 한 잔의 소소한 행복'
+          ],
+          content: '오전에는 밀린 집안일을 정리하고, 오후 햇살이 가장 부드러울 때 천변을 따라 9천 보 넘게 걸었다. 숨이 조금 찰 정도로 속도를 올리니 기분이 한결 가벼워졌다. 집에 돌아와서는 1월 생활비 예산을 다시 점검하며 불필요한 구독료 하나를 정리했다.',
+          photo: '',
+          starred: false,
+          tags: ['산책', '건강', '정리'],
+          updatedAt: '2027-01-02T18:15:00'
+        },
+        '2027-01-03': {
+          title: '새해 첫 일요일, 나침반 다이어리로 한 주 설계',
+          weather: '맑음',
+          mood: 5,
+          todos: [
+            { text: '한 달 고정 지출 내역 메모하기', done: true },
+            { text: '다음 주 병원 정기검진 시간 확인', done: true },
+            { text: '저녁 일찍 스트레칭 후 취침 준비', done: true }
+          ],
+          gratitudes: [
+            '마음에 쏙 드는 새 다이어리 루틴을 시작한 것',
+            '꾸준히 혈압과 혈당을 기록하는 나 자신',
+            '주말 내내 푹 쉴 수 있었던 편안한 컨디션'
+          ],
+          content: '신정 연휴의 마지막 날이다. 서두르지 않고 일주일의 일정과 건강 기록을 꼼꼼히 정리했다. 작년보다 수면 시간을 30분만 더 확보해도 낮의 집중력이 훨씬 좋아진다는 걸 느낀다. 내일부터는 아침 물 한 잔과 30분 걷기부터 가볍게 이어가 보자.',
+          photo: '',
+          starred: true,
+          tags: ['계획', '휴식', '루틴'],
+          updatedAt: '2027-01-03T21:10:00'
+        }
+      },
+      events: [
+        { id: 'ev1', date: '2027-01-01', title: '가족 새해 떡국 모임', category: '가족', repeat: 'none', time: '11:30', memo: '과일 바구니 챙겨가기' },
+        { id: 'ev2', date: '2027-01-02', title: '동네 천변 걷기 운동', category: '건강', repeat: 'weekly', time: '15:00', memo: '편한 운동화 착용' },
+        { id: 'ev3', date: '2027-01-05', title: '생활비·공과금 자동이체 확인', category: '금융', repeat: 'monthly', time: '10:00', memo: '카드 명세서 점검' }
+      ],
+      health: {
+        '2027-01-01': { sys: 118, dia: 76, bgFasting: 94, bgPost: 132, med: true, sleep: 7.5, steps: 8420, water: 7 },
+        '2027-01-02': { sys: 121, dia: 78, bgFasting: 96, bgPost: 128, med: true, sleep: 7.2, steps: 9650, water: 8 },
+        '2027-01-03': { sys: 116, dia: 74, bgFasting: 92, bgPost: 124, med: true, sleep: 8.0, steps: 6800, water: 6 }
+      },
+      ledger: [
+        { id: 'lg1', date: '2027-01-01', type: 'income', category: '급여·연금', amount: 2500000, memo: '1월 생활비 예산 입금' },
+        { id: 'lg2', date: '2027-01-01', type: 'expense', category: '식비', amount: 42000, memo: '떡국 재료 및 과일 장보기' },
+        { id: 'lg3', date: '2027-01-02', type: 'expense', category: '생활', amount: 18500, memo: '생활용품(휴지·세제)' },
+        { id: 'lg4', date: '2027-01-02', type: 'expense', category: '취미', amount: 15000, memo: '새해 에세이 도서 1권' },
+        { id: 'lg5', date: '2027-01-03', type: 'expense', category: '의료', amount: 12000, memo: '정기 영양제 보충' },
+        { id: 'lg6', date: '2027-01-03', type: 'expense', category: '교통', amount: 8500, memo: '시내버스·택시 이동' }
+      ],
+      habits: [
+        { id: 'hb1', name: '아침 미지근한 물 한 잔', target: '기상 직후' },
+        { id: 'hb2', name: '하루 30분 이상 걷기', target: '8,000보 목표' },
+        { id: 'hb3', name: '복약·영양제 챙겨 먹기', target: '식후 30분' },
+        { id: 'hb4', name: '감사 일기 3줄 기록', target: '잠들기 전' }
+      ],
+      habitLogs: {
+        hb1: { '2027-01-01': true, '2027-01-02': true, '2027-01-03': true },
+        hb2: { '2027-01-01': true, '2027-01-02': true, '2027-01-03': true },
+        hb3: { '2027-01-01': true, '2027-01-02': true, '2027-01-03': true },
+        hb4: { '2027-01-01': true, '2027-01-02': false, '2027-01-03': true }
+      },
+      goals: [
+        { id: 'g1', area: '건강', title: '주 5일 이상 30분 걷고 정상 혈압·혈당 유지하기', progress: 20, note: '무리하지 않고 천천히 꾸준히' },
+        { id: 'g2', area: '재정', title: '불필요한 고정비 10% 줄이고 매달 비상금 적립', progress: 15, note: '월초 가계부 점검 루틴화' },
+        { id: 'g3', area: '관계', title: '가족·친구에게 먼저 따뜻한 안부 연락하기', progress: 25, note: '한 달에 두 번은 소중한 만남' },
+        { id: 'g4', area: '배움', title: '한 달에 책 2권 읽고 짧은 독후 메모 남기기', progress: 10, note: '저녁 20분 독서 시간 확보' },
+        { id: 'g5', area: '여가', title: '2027년 황금연휴 활용해 국내 소도시 여행 2회', progress: 10, note: '5월·9월 연휴 일정 미리 구상' }
+      ],
+      reflections: {
+        '2027-01': {
+          good: '새해 첫 3일 동안 건강 수치와 감사 일기를 빠짐없이 기록하며 기분 좋게 출발했다.',
+          regret: '독서 시간을 조금 더 확보하지 못한 점이 아쉽다.',
+          next: '설날 연휴(2월 6일~9일) 가족 모임 예산을 미리 세우고, 하루 20분 책 읽기를 이어가자.'
+        }
+      }
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const base = createSampleData();
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) }
+        };
+      }
+    } catch (e) {
+      // Fallback to sample data if storage is unavailable
+    }
+    return createSampleData();
+  }
+
+  let state = loadState();
+  let saveTimer = null;
+
+  /* ===== Photo Storage Layer (IndexedDB + Safe Fallback) ===== */
+  const PHOTO_DB_NAME = 'CompassDiaryPhotosDB';
+  const PHOTO_DB_VER = 1;
+  const PHOTO_STORE = 'photos';
+  const LS_EST_LIMIT_BYTES = 5 * 1024 * 1024; // 5MB localStorage estimate
+  let photoDbInstance = null;
+  let photoDbReady = false;
+  let photoStorageMode = 'checking'; // 'indexeddb' | 'memory'
+  const photoCache = {}; // { [iso]: dataUrl }
+  const photoMemFallback = {}; // used only when IndexedDB is unavailable
+  let browserStorageEstimate = null; // { usage, quota }
+
+  function openPhotoDB() {
+    return new Promise((resolve) => {
+      if (photoDbInstance) { resolve(photoDbInstance); return; }
+      let settled = false;
+      const done = (val, mode) => {
+        if (settled) return;
+        settled = true;
+        photoStorageMode = mode || (val ? 'indexeddb' : 'memory');
+        photoDbReady = true;
+        resolve(val);
+      };
+      const timer = setTimeout(() => done(null, 'memory'), 1200);
+      try {
+        const idb = (typeof window !== 'undefined' && window.indexedDB) ? window.indexedDB : (typeof indexedDB !== 'undefined' ? indexedDB : null);
+        if (!idb || typeof idb.open !== 'function') {
+          clearTimeout(timer);
+          done(null, 'memory');
+          return;
+        }
+        const req = idb.open(PHOTO_DB_NAME, PHOTO_DB_VER);
+        req.onupgradeneeded = (e) => {
+          try {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+              db.createObjectStore(PHOTO_STORE);
+            }
+          } catch (err) {}
+        };
+        req.onsuccess = (e) => {
+          clearTimeout(timer);
+          photoDbInstance = e.target.result;
+          done(photoDbInstance, 'indexeddb');
+        };
+        req.onerror = () => {
+          clearTimeout(timer);
+          done(null, 'memory');
+        };
+        req.onblocked = () => {
+          clearTimeout(timer);
+          done(null, 'memory');
+        };
+      } catch (err) {
+        clearTimeout(timer);
+        done(null, 'memory');
+      }
+    });
+  }
+
+  function putPhotoDB(iso, dataUrl) {
+    photoCache[iso] = dataUrl;
+    return openPhotoDB().then(db => {
+      if (!db) {
+        photoMemFallback[iso] = dataUrl;
+        return false;
+      }
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).put(dataUrl, iso);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => { photoMemFallback[iso] = dataUrl; resolve(false); };
+        } catch (e) {
+          photoMemFallback[iso] = dataUrl;
+          resolve(false);
+        }
+      });
+    });
+  }
+
+  function deletePhotoDB(iso) {
+    delete photoCache[iso];
+    delete photoMemFallback[iso];
+    return openPhotoDB().then(db => {
+      if (!db) return true;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).delete(iso);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    });
+  }
+
+  function getAllPhotosDB() {
+    return openPhotoDB().then(db => {
+      if (!db) return { ...photoMemFallback };
+      return new Promise(resolve => {
+        try {
+          const out = {};
+          const tx = db.transaction(PHOTO_STORE, 'readonly');
+          const req = tx.objectStore(PHOTO_STORE).openCursor();
+          req.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              out[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve(out);
+            }
+          };
+          req.onerror = () => resolve({ ...photoMemFallback });
+        } catch (e) {
+          resolve({ ...photoMemFallback });
+        }
+      });
+    });
+  }
+
+  function clearPhotosDB() {
+    Object.keys(photoCache).forEach(k => delete photoCache[k]);
+    Object.keys(photoMemFallback).forEach(k => delete photoMemFallback[k]);
+    return openPhotoDB().then(db => {
+      if (!db) return true;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE, 'readwrite');
+          tx.objectStore(PHOTO_STORE).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    });
+  }
+
+  async function hydrateAndMigratePhotos() {
+    const dbPhotos = await getAllPhotosDB();
+    Object.assign(photoCache, dbPhotos);
+
+    // Migrate any legacy inline DataURL photos from localStorage into IndexedDB
+    let migrated = 0;
+    const entries = Object.entries(state.diaries || {});
+    for (const [iso, d] of entries) {
+      if (d && d.photo && typeof d.photo === 'string' && d.photo.startsWith('data:image/')) {
+        await putPhotoDB(iso, d.photo);
+        d.photo = '';
+        d.hasPhoto = true;
+        migrated++;
+      } else if (photoCache[iso]) {
+        d.hasPhoto = true;
+      }
+    }
+    if (migrated > 0) {
+      saveState(`기존 사진 ${migrated}장을 안전 저장소(IndexedDB)로 옮겼습니다.`);
+    }
+    await refreshBrowserStorageEstimate();
+    if (state.settings.activeTab === 'today' || state.settings.activeTab === 'archive' || state.settings.activeTab === 'settings') {
+      renderActiveView();
+    }
+  }
+
+  async function refreshBrowserStorageEstimate() {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.estimate === 'function') {
+        browserStorageEstimate = await navigator.storage.estimate();
+      }
+    } catch (e) {
+      browserStorageEstimate = null;
+    }
+  }
+
+  function getStorageStats() {
+    let rawLen = 0;
+    try {
+      rawLen = (localStorage.getItem(STORAGE_KEY) || '').length;
+    } catch (e) {}
+    const lsBytes = rawLen * 2;
+    const lsPct = Math.min(100, Math.round((lsBytes / LS_EST_LIMIT_BYTES) * 100));
+    const photoCount = Object.keys(photoCache).length;
+    const photoBytes = Object.values(photoCache).reduce((s, u) => s + (typeof u === 'string' ? u.length : 0), 0);
+    return {
+      lsKB: (lsBytes / 1024).toFixed(1),
+      lsMB: (lsBytes / (1024 * 1024)).toFixed(2),
+      lsPct,
+      photoCount,
+      photoKB: (photoBytes / 1024).toFixed(1),
+      photoMB: (photoBytes / (1024 * 1024)).toFixed(2),
+      isWarn: lsPct >= 70,
+      isDanger: lsPct >= 90
+    };
+  }
+
+  function getDiaryPhoto(iso) {
+    if (photoCache[iso]) return photoCache[iso];
+    const d = state.diaries[iso];
+    return (d && d.photo) ? d.photo : '';
+  }
+
+  function saveState(toastMsg) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast('저장 공간이 부족하거나 제한되어 임시로만 유지됩니다.');
+      return;
+    }
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  function scheduleSave(msg) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveState(msg), 380);
+  }
+
+  /* ===== Utilities ===== */
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function uid(prefix) {
+    return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function parseDate(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function formatISO(dt) {
+    return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+  }
+
+  function addDays(iso, delta) {
+    const dt = parseDate(iso);
+    dt.setDate(dt.getDate() + delta);
+    return formatISO(dt);
+  }
+
+  function formatKoreanDate(iso) {
+    const dt = parseDate(iso);
+    return `${dt.getFullYear()}년 ${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WEEKDAYS_KO[dt.getDay()]})`;
+  }
+
+  function daysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+  }
+
+  function won(n) {
+    return Number(n || 0).toLocaleString('ko-KR') + '원';
+  }
+
+  function getHoliday(iso) {
+    return HOLIDAYS_2027[iso] || null;
+  }
+
+  function getEmptyDiary() {
+    return {
+      title: '',
+      weather: '맑음',
+      mood: 3,
+      todos: [{ text: '', done: false }, { text: '', done: false }, { text: '', done: false }],
+      gratitudes: ['', '', ''],
+      content: '',
+      photo: '',
+      starred: false,
+      tags: [],
+      updatedAt: ''
+    };
+  }
+
+  function ensureDiary(iso) {
+    if (!state.diaries[iso]) {
+      state.diaries[iso] = getEmptyDiary();
+    }
+    const d = state.diaries[iso];
+    while (d.todos.length < 3) d.todos.push({ text: '', done: false });
+    while (d.gratitudes.length < 3) d.gratitudes.push('');
+    if (!Array.isArray(d.tags)) d.tags = [];
+    return d;
+  }
+
+  function getEventsForDate(iso) {
+    const target = parseDate(iso);
+    return state.events.filter(ev => {
+      if (ev.date === iso) return true;
+      const start = parseDate(ev.date);
+      if (target < start) return false;
+      if (ev.repeat === 'daily') return true;
+      if (ev.repeat === 'weekly') return target.getDay() === start.getDay();
+      if (ev.repeat === 'monthly') return target.getDate() === start.getDate();
+      return false;
+    }).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+  }
+
+  function calcHabitStreak(habitId, refDate) {
+    const log = state.habitLogs[habitId] || {};
+    let streak = 0;
+    let cur = refDate;
+    while (log[cur]) {
+      streak++;
+      cur = addDays(cur, -1);
+      if (streak > 400) break;
+    }
+    return streak;
+  }
+
+  /* ===== Toast & Modal ===== */
+  function showToast(msg) {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 2000);
+  }
+
+  function openModal(html) {
+    document.getElementById('modalBox').innerHTML = html;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  function openConfirmModal(title, desc, confirmLabel, onConfirm, danger = true) {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">${escapeHtml(title)}</h3>
+        <button type="button" class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <p style="margin:0; line-height:1.6;">${escapeHtml(desc)}</p>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" onclick="closeModal()">취소</button>
+        <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="modalConfirmAction">${escapeHtml(confirmLabel)}</button>
+      </div>
+    `);
+    document.getElementById('modalConfirmAction').onclick = () => {
+      closeModal();
+      onConfirm();
+    };
+  }
+
+  /* ===== Theme, Font Size, Nav ===== */
+  function applyPrefs() {
+    const theme = state.settings.theme || 'light';
+    const font = state.settings.fontSize || 'normal';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-font', font);
+    document.body.setAttribute('data-theme', theme);
+    document.body.setAttribute('data-font', font);
+    const metaTheme = document.getElementById('dynamicThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#14181D' : '#F7F3EC');
+
+    document.querySelectorAll('.font-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.fontSize === font);
+    });
+
+    const tbtn = document.getElementById('themeToggleBtn');
+    if (theme === 'dark') {
+      tbtn.innerHTML = `${ICONS.sun}<span>라이트</span>`;
+    } else {
+      tbtn.innerHTML = `${ICONS.moon}<span>다크</span>`;
+    }
+  }
+
+  function toggleTheme() {
+    state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+    applyPrefs();
+    saveState(state.settings.theme === 'dark' ? '다크 모드로 전환했습니다.' : '라이트 모드로 전환했습니다.');
+  }
+
+  function setFontSize(sz) {
+    state.settings.fontSize = sz;
+    applyPrefs();
+    const label = sz === 'normal' ? '보통' : sz === 'large' ? '크게' : '아주 크게';
+    saveState(`글자 크기를 '${label}'로 변경했습니다.`);
+  }
+
+  function renderNav() {
+    const cur = state.settings.activeTab || 'today';
+    document.getElementById('sidebarNav').innerHTML = NAV_ITEMS.map(item => `
+      <button type="button" class="nav-btn ${cur === item.id ? 'active' : ''}" onclick="switchTab('${item.id}')">
+        ${item.icon}<span>${item.label}</span>
+      </button>
+    `).join('');
+
+    document.getElementById('bottomNav').innerHTML = NAV_ITEMS.map(item => `
+      <button type="button" class="bnav-btn ${cur === item.id ? 'active' : ''}" onclick="switchTab('${item.id}')" title="${item.label}">
+        ${item.icon}<span>${item.short}</span>
+      </button>
+    `).join('');
+
+    const found = NAV_ITEMS.find(n => n.id === cur);
+    document.getElementById('pageTitle').textContent = found ? found.label : '2027 나침반';
+  }
+
+  function switchTab(tabId) {
+    state.settings.activeTab = tabId;
+    saveState();
+    renderNav();
+    document.querySelectorAll('.view-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'view-' + tabId);
+    });
+    renderActiveView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderActiveView() {
+    const tab = state.settings.activeTab || 'today';
+    const printMeta = document.getElementById('printMeta');
+    if (printMeta) {
+      const found = NAV_ITEMS.find(n => n.id === tab);
+      printMeta.textContent = `출력 섹션: ${found ? found.label : ''} · 기준일: ${formatKoreanDate(state.settings.activeDate)}`;
+    }
+    if (tab === 'today') renderToday();
+    else if (tab === 'calendar') renderCalendar();
+    else if (tab === 'health') renderHealth();
+    else if (tab === 'ledger') renderLedger();
+    else if (tab === 'habits') renderHabits();
+    else if (tab === 'goals') renderGoals();
+    else if (tab === 'archive') renderArchive();
+    else if (tab === 'settings') renderSettings();
+  }
+
+  /* ===== 1. 오늘의 한 페이지 ===== */
+  function setActiveDate(iso) {
+    if (!iso) return;
+    state.settings.activeDate = iso;
+    const [y, m] = iso.split('-').map(Number);
+    if (y === 2027) {
+      state.settings.calYear = 2027;
+      state.settings.calMonth = m;
+    }
+    saveState();
+    renderActiveView();
+  }
+
+  function renderToday() {
+    const iso = state.settings.activeDate || '2027-01-01';
+    const d = ensureDiary(iso);
+    const hol = getHoliday(iso);
+    const evs = getEventsForDate(iso);
+    const h = state.health[iso] || {};
+    const expToday = state.ledger.filter(x => x.date === iso && x.type === 'expense').reduce((s, x) => s + Number(x.amount || 0), 0);
+    const habitsDone = state.habits.filter(hb => (state.habitLogs[hb.id] || {})[iso]).length;
+    const charCount = (d.content || '').length;
+
+    document.getElementById('view-today').innerHTML = `
+      <div class="date-bar">
+        <div class="date-nav">
+          <button type="button" class="btn btn-soft btn-sm" onclick="setActiveDate(addDays('${iso}', -1))">‹ 이전 날</button>
+          <span class="date-display">${formatKoreanDate(iso)}</span>
+          <input type="date" class="input" style="width:auto; padding:5px 9px; font-size:0.84em;" value="${iso}" onchange="setActiveDate(this.value)" aria-label="날짜 선택">
+          <button type="button" class="btn btn-soft btn-sm" onclick="setActiveDate(addDays('${iso}', 1))">다음 날 ›</button>
+          ${hol ? `<span class="badge badge-holiday">🎉 ${escapeHtml(hol.name)}</span>` : ''}
+        </div>
+        <div class="flex-row">
+          <button type="button" class="star-btn ${d.starred ? 'starred' : ''}" onclick="toggleStar('${iso}')">
+            ${ICONS.star}<span>${d.starred ? '베스트 순간 저장됨' : '즐겨찾기'}</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveState('오늘의 기록이 저장되었습니다.')">저장하기</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="kpi-tile" style="cursor:pointer;" onclick="switchTab('calendar')">
+          <div class="kpi-label">오늘 일정</div>
+          <div class="kpi-value">${evs.length}건</div>
+          <div class="kpi-sub">${evs[0] ? escapeHtml(evs[0].title) : '등록된 일정 없음'}</div>
+        </div>
+        <div class="kpi-tile" style="cursor:pointer;" onclick="switchTab('habits')">
+          <div class="kpi-label">습관 달성</div>
+          <div class="kpi-value sage">${habitsDone}/${state.habits.length}</div>
+          <div class="kpi-sub">${state.habits.length && habitsDone === state.habits.length ? '오늘 루틴 모두 완료!' : '눌러서 체크하기'}</div>
+        </div>
+        <div class="kpi-tile" style="cursor:pointer;" onclick="switchTab('health')">
+          <div class="kpi-label">걸음 수 · 물</div>
+          <div class="kpi-value sage">${h.steps ? Number(h.steps).toLocaleString('ko-KR') + '보' : '미기록'}</div>
+          <div class="kpi-sub">물 ${h.water || 0}잔 · ${h.med ? '복약 완료' : '복약 미체크'}</div>
+        </div>
+        <div class="kpi-tile" style="cursor:pointer;" onclick="switchTab('ledger')">
+          <div class="kpi-label">오늘 지출</div>
+          <div class="kpi-value coral">${won(expToday)}</div>
+          <div class="kpi-sub">가계부에서 추가/관리</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <div class="field mb-0">
+            <label>오늘의 날씨</label>
+            <div class="picker-row">
+              ${WEATHERS.map(w => `
+                <button type="button" class="chip-choice ${d.weather === w.val ? 'active' : ''}" onclick="updateDiaryField('${iso}','weather','${w.val}')">${w.emoji} ${w.val}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="field mb-0">
+            <label>오늘의 기분 (5단계)</label>
+            <div class="picker-row">
+              ${MOODS.map(m => `
+                <button type="button" class="chip-choice ${Number(d.mood) === m.val ? 'active' : ''}" onclick="updateDiaryField('${iso}','mood',${m.val})">${m.emoji} ${m.label}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="field mt-3 mb-0">
+          <label for="diaryTitle">오늘의 한 줄 제목</label>
+          <input id="diaryTitle" type="text" class="input" placeholder="오늘 하루를 한 문장으로 표현해 보세요" value="${escapeHtml(d.title)}" oninput="updateDiaryText('${iso}','title',this.value)">
+        </div>
+        <div class="field mt-3 mb-0">
+          <label for="diaryTags">태그 (쉼표로 구분)</label>
+          <input id="diaryTags" type="text" class="input" placeholder="예: 가족, 산책, 독서" value="${escapeHtml((d.tags || []).join(', '))}" oninput="updateDiaryTags('${iso}',this.value)">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">오늘의 핵심 할 일 3가지</h2>
+            <span class="badge badge-sage">${d.todos.filter(t => t.done && t.text.trim()).length} / 3 완료</span>
+          </div>
+          ${d.todos.map((t, i) => `
+            <div class="todo-item">
+              <button type="button" class="todo-check ${t.done ? 'done' : ''}" onclick="toggleTodo('${iso}', ${i})" aria-label="완료 체크">${ICONS.check}</button>
+              <input type="text" class="todo-input ${t.done ? 'done' : ''}" placeholder="핵심 할 일 ${i + 1}" value="${escapeHtml(t.text)}" oninput="updateTodoText('${iso}', ${i}, this.value)">
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">오늘의 감사 3줄</h2>
+            <span class="small muted">작은 고마움이 큰 힘</span>
+          </div>
+          ${d.gratitudes.map((g, i) => `
+            <div class="gratitude-row">
+              <span class="badge badge-amber" style="flex-shrink:0;">${i + 1}</span>
+              <input type="text" class="todo-input" placeholder="감사했던 일 ${i + 1}" value="${escapeHtml(g)}" oninput="updateGratitude('${iso}', ${i}, this.value)">
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">자유 일기</h2>
+          <span class="badge badge-navy" id="diaryCharBadge">${charCount.toLocaleString('ko-KR')}자 · 자동 저장</span>
+        </div>
+        <textarea class="textarea" rows="7" placeholder="오늘 있었던 일, 마음속 생각, 기억하고 싶은 장면을 자유롭게 적어 보세요..." oninput="updateDiaryContent('${iso}', this.value)">${escapeHtml(d.content)}</textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">오늘의 사진 첨부</h2>
+          <span class="badge ${photoStorageMode==='indexeddb'?'badge-sage':'badge-amber'}">${photoStorageMode==='indexeddb'?'IndexedDB 분리 저장':'임시 메모리 저장'} · 최대 1024px 자동 압축</span>
+        </div>
+        ${getStorageStats().isWarn ? `<div class="backup-banner" style="margin-bottom:10px;">⚠️ 텍스트 기록 저장소 사용률이 <strong>${getStorageStats().lsPct}%</strong>입니다. '백업 & 설정' 탭에서 JSON 백업을 권장합니다.</div>` : ''}
+        ${getDiaryPhoto(iso) ? `
+          <div class="photo-preview-wrap">
+            <img src="${getDiaryPhoto(iso)}" alt="오늘의 사진 미리보기" class="photo-preview">
+          </div>
+          <div class="mt-2 flex-row">
+            <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+              사진 바꾸기
+              <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload('${iso}', this)">
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removePhoto('${iso}')">사진 삭제</button>
+          </div>
+        ` : `
+          <div class="photo-drop">
+            <p style="margin:0 0 10px;">오늘을 기억할 사진 한 장을 올려보세요. 큰 사진도 브라우저에서 자동으로 줄여 안전하게 보관합니다.</p>
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+              ${ICONS.upload} 사진 선택하기
+              <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload('${iso}', this)">
+            </label>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function updateDiaryField(iso, field, val) {
+    const d = ensureDiary(iso);
+    d[field] = val;
+    d.updatedAt = new Date().toISOString();
+    saveState('저장되었습니다.');
+    renderToday();
+  }
+  function updateDiaryText(iso, field, val) {
+    const d = ensureDiary(iso);
+    d[field] = val;
+    d.updatedAt = new Date().toISOString();
+    scheduleSave();
+  }
+  function updateDiaryTags(iso, raw) {
+    const d = ensureDiary(iso);
+    d.tags = raw.split(',').map(s => s.trim()).filter(Boolean);
+    d.updatedAt = new Date().toISOString();
+    scheduleSave();
+  }
+  function updateDiaryContent(iso, val) {
+    const d = ensureDiary(iso);
+    d.content = val;
+    d.updatedAt = new Date().toISOString();
+    const badge = document.getElementById('diaryCharBadge');
+    if (badge) badge.textContent = `${val.length.toLocaleString('ko-KR')}자 · 자동 저장`;
+    scheduleSave();
+  }
+  function toggleTodo(iso, idx) {
+    const d = ensureDiary(iso);
+    d.todos[idx].done = !d.todos[idx].done;
+    saveState('할 일 상태를 저장했습니다.');
+    renderToday();
+  }
+  function updateTodoText(iso, idx, val) {
+    const d = ensureDiary(iso);
+    d.todos[idx].text = val;
+    scheduleSave();
+  }
+  function updateGratitude(iso, idx, val) {
+    const d = ensureDiary(iso);
+    d.gratitudes[idx] = val;
+    scheduleSave();
+  }
+  function toggleStar(iso) {
+    const d = ensureDiary(iso);
+    d.starred = !d.starred;
+    saveState(d.starred ? '베스트 순간에 추가했습니다 ★' : '즐겨찾기를 해제했습니다.');
+    renderToday();
+  }
+  function handlePhotoUpload(iso, input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('이미지 파일만 첨부할 수 있습니다.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1024;
+        let w = img.width, h = img.height;
+        if (w > maxW) {
+          h = Math.round(h * (maxW / w));
+          w = maxW;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL('image/jpeg', 0.78);
+        if (compressed.length > 1800000) {
+          showToast('사진 용량이 큽니다. 더 작은 이미지를 선택해 주세요.');
+          return;
+        }
+        const d = ensureDiary(iso);
+        d.photo = '';
+        d.hasPhoto = true;
+        putPhotoDB(iso, compressed).then(async (savedToDb) => {
+          await refreshBrowserStorageEstimate();
+          saveState(savedToDb ? '사진을 안전 저장소(IndexedDB)에 보관했습니다.' : '저장소 제한으로 사진을 임시 메모리에만 보관합니다.');
+          renderToday();
+        });
+      };
+      img.onerror = () => showToast('이미지를 불러오지 못했습니다.');
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  function removePhoto(iso) {
+    const d = ensureDiary(iso);
+    d.photo = '';
+    d.hasPhoto = false;
+    deletePhotoDB(iso).then(async () => {
+      await refreshBrowserStorageEstimate();
+      saveState('사진을 삭제했습니다.');
+      renderToday();
+    });
+  }
+
+  /* ===== 2. 2027 스마트 캘린더 ===== */
+  function renderCalendar() {
+    const mode = state.settings.calMode || 'month';
+    const year = state.settings.calYear || 2027;
+    const month = state.settings.calMonth || 1;
+    let bodyHtml = '';
+
+    if (mode === 'year') {
+      bodyHtml = `<div class="year-grid">` + Array.from({ length: 12 }, (_, idx) => {
+        const m = idx + 1;
+        const firstDay = new Date(year, m - 1, 1).getDay();
+        const total = daysInMonth(year, m);
+        const holCount = Object.keys(HOLIDAYS_2027).filter(k => k.startsWith(`${year}-${pad2(m)}-`)).length;
+        let cells = WEEKDAYS_KO.map((w, wi) => `<div style="font-weight:700; color:${wi===0?'var(--coral)':wi===6?'var(--blue)':'var(--text-soft)'};">${w}</div>`).join('');
+        for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+        for (let day = 1; day <= total; day++) {
+          const iso = `${year}-${pad2(m)}-${pad2(day)}`;
+          const dow = new Date(year, m - 1, day).getDay();
+          const hol = getHoliday(iso);
+          const hasD = state.diaries[iso] && (state.diaries[iso].title || state.diaries[iso].content);
+          const cls = ['mini-cell', hol ? 'hol' : dow === 0 ? 'sun' : dow === 6 ? 'sat' : '', hasD ? 'has-diary' : ''].join(' ');
+          cells += `<div class="${cls}" title="${hol ? hol.name : iso}" onclick="openDayDetail('${iso}')">${day}</div>`;
+        }
+        return `
+          <div class="mini-month">
+            <div class="mini-month-head">
+              <span style="cursor:pointer;" onclick="state.settings.calMonth=${m}; state.settings.calMode='month'; saveState(); renderCalendar();">${m}월</span>
+              ${holCount ? `<span class="badge badge-holiday">공휴일 ${holCount}일</span>` : `<span class="small muted">-</span>`}
+            </div>
+            <div class="mini-grid">${cells}</div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    } else if (mode === 'week') {
+      const anchor = parseDate(state.settings.activeDate || '2027-01-01');
+      const start = new Date(anchor);
+      start.setDate(anchor.getDate() - anchor.getDay());
+      const cols = [];
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(start);
+        dt.setDate(start.getDate() + i);
+        const iso = formatISO(dt);
+        const hol = getHoliday(iso);
+        const evs = getEventsForDate(iso);
+        const d = state.diaries[iso];
+        cols.push(`
+          <div class="week-col" onclick="openDayDetail('${iso}')">
+            <div class="week-col-head" style="color:${hol || i===0 ? 'var(--coral)' : i===6 ? 'var(--blue)' : 'var(--navy)'}">
+              ${dt.getMonth()+1}/${dt.getDate()} (${WEEKDAYS_KO[i]})
+              ${hol ? `<div class="cal-hol-name">${escapeHtml(hol.name)}</div>` : ''}
+            </div>
+            ${evs.map(e => `<div class="cal-ev-pill cat-${e.category}">${e.time ? e.time + ' ' : ''}${escapeHtml(e.title)}</div>`).join('')}
+            ${d && d.title ? `<div class="small muted" style="margin-top:auto;">📔 ${escapeHtml(d.title)}</div>` : ''}
+          </div>
+        `);
+      }
+      bodyHtml = `
+        <div class="space-between" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="setActiveDate(addDays('${state.settings.activeDate}', -7))">‹ 지난 주</button>
+          <strong>${formatKoreanDate(formatISO(start))} 주간</strong>
+          <button type="button" class="btn btn-soft btn-sm" onclick="setActiveDate(addDays('${state.settings.activeDate}', 7))">다음 주 ›</button>
+        </div>
+        <div class="week-grid">${cols.join('')}</div>
+      `;
+    } else {
+      const firstDay = new Date(year, month - 1, 1).getDay();
+      const total = daysInMonth(year, month);
+      const prevTotal = daysInMonth(year, month === 1 ? 12 : month - 1);
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="cal-cell other-month"><span class="cal-day-num">${prevTotal - firstDay + 1 + i}</span></div>`;
+      }
+      for (let day = 1; day <= total; day++) {
+        const iso = `${year}-${pad2(month)}-${pad2(day)}`;
+        const dow = new Date(year, month - 1, day).getDay();
+        const hol = getHoliday(iso);
+        const evs = getEventsForDate(iso);
+        const d = state.diaries[iso];
+        const hasDiary = d && (d.title || d.content);
+        const hasHealth = !!state.health[iso];
+        const hasLedger = state.ledger.some(x => x.date === iso);
+        const cls = [
+          'cal-cell',
+          hol ? 'is-holiday' : '',
+          dow === 0 ? 'is-sun' : '',
+          dow === 6 ? 'is-sat' : '',
+          iso === state.settings.activeDate ? 'is-selected' : ''
+        ].join(' ');
+        cells += `
+          <button type="button" class="${cls}" onclick="openDayDetail('${iso}')">
+            <div class="cal-day-top">
+              <span class="cal-day-num">${day}</span>
+              ${d && d.starred ? `<span style="color:var(--amber); font-size:0.75em;">★</span>` : ''}
+            </div>
+            ${hol ? `<div class="cal-hol-name">${escapeHtml(hol.name)}</div>` : ''}
+            ${evs.slice(0, 2).map(ev => `<div class="cal-ev-pill cat-${ev.category}">${escapeHtml(ev.title)}</div>`).join('')}
+            ${evs.length > 2 ? `<div style="font-size:0.65em; color:var(--text-soft);">+${evs.length - 2}건</div>` : ''}
+            <div class="cal-dots">
+              ${hasDiary ? `<span class="dot" style="background:var(--sage);" title="일기"></span>` : ''}
+              ${hasHealth ? `<span class="dot" style="background:var(--blue);" title="건강"></span>` : ''}
+              ${hasLedger ? `<span class="dot" style="background:var(--amber);" title="가계부"></span>` : ''}
+            </div>
+          </button>
+        `;
+      }
+      const rem = (firstDay + total) % 7;
+      if (rem !== 0) {
+        for (let i = 1; i <= 7 - rem; i++) {
+          cells += `<div class="cal-cell other-month"><span class="cal-day-num">${i}</span></div>`;
+        }
+      }
+      bodyHtml = `
+        <div class="cal-weekdays">${WEEKDAYS_KO.map((w, i) => `<div class="${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('')}</div>
+        <div class="cal-grid">${cells}</div>
+        <div class="flex-row small muted mt-2">
+          <span><span class="dot" style="background:var(--sage);"></span> 일기</span>
+          <span><span class="dot" style="background:var(--blue);"></span> 건강</span>
+          <span><span class="dot" style="background:var(--amber);"></span> 가계부</span>
+          <span>· 날짜를 누르면 통합 상세 보기가 열립니다</span>
+        </div>
+      `;
+    }
+
+    const monthHols = Object.entries(HOLIDAYS_2027).filter(([k]) => k.startsWith(`${year}-${pad2(month)}-`));
+
+    document.getElementById('view-calendar').innerHTML = `
+      <div class="card">
+        <div class="space-between">
+          <div class="flex-row">
+            <div class="seg-tabs">
+              <button type="button" class="seg-tab ${mode==='year'?'active':''}" onclick="setCalMode('year')">연간</button>
+              <button type="button" class="seg-tab ${mode==='month'?'active':''}" onclick="setCalMode('month')">월간</button>
+              <button type="button" class="seg-tab ${mode==='week'?'active':''}" onclick="setCalMode('week')">주간</button>
+            </div>
+            ${mode === 'month' ? `
+              <div class="flex-row">
+                <button type="button" class="btn btn-soft btn-sm" onclick="shiftCalMonth(-1)">‹</button>
+                <strong style="font-family:var(--font-serif); font-size:1.08em; color:var(--navy);">${year}년 ${month}월</strong>
+                <button type="button" class="btn btn-soft btn-sm" onclick="shiftCalMonth(1)">›</button>
+              </div>
+            ` : `<strong style="font-family:var(--font-serif); font-size:1.08em; color:var(--navy);">${year}년</strong>`}
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openEventModal('${state.settings.activeDate}')">${ICONS.plus} 일정 추가</button>
+            <button type="button" class="btn btn-soft btn-sm no-print" onclick="window.print()">${ICONS.print} 인쇄</button>
+          </div>
+        </div>
+        <div class="flex-row mt-2">
+          <span class="badge badge-holiday">2027 공휴일 72일</span>
+          <span class="badge badge-navy">대체공휴일 7일 (2/9 · 5/3 · 7/19 · 8/16 · 10/4 · 10/11 · 12/27)</span>
+          <span class="badge badge-sage">주5일 총 휴일 119일 · 3일+ 연휴 10회</span>
+        </div>
+      </div>
+
+      <div class="card">${bodyHtml}</div>
+
+      ${mode === 'month' && monthHols.length ? `
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:10px;">${month}월 법정공휴일 안내</h3>
+          <div class="flex-row">
+            ${monthHols.map(([d, info]) => `<span class="badge badge-holiday">${d.slice(5)} · ${escapeHtml(info.name)}</span>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="verify-note-card">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:5px;">2027년 주요 법령 개정 공휴일 확정 안내 (확인일: 2026-12-24)</div>
+        <div>· <strong>2027-05-01(토) 노동절 · 2027-05-03(월) 대체공휴일</strong>: <span class="badge badge-sage">확정</span> (「관공서의 공휴일에 관한 규정」 대통령령 제36290호)</div>
+        <div style="margin-top:3px;">· <strong>2027-07-17(토) 제헌절 · 2027-07-19(월) 대체공휴일</strong>: <span class="badge badge-sage">확정</span> (18년 만에 공휴일 재지정, 대통령령 제36290호)</div>
+        <div class="small muted" style="margin-top:5px;">공식 출처: 우주항공청 「2027년 월력요항」(공고 제2026-0078호, 2026-06-29 발표) · ※ 정부 임시공휴일은 추후 별도 지정 시 변동될 수 있습니다.</div>
+      </div>
+    `;
+  }
+
+  function setCalMode(mode) {
+    state.settings.calMode = mode;
+    saveState();
+    renderCalendar();
+  }
+  function shiftCalMonth(delta) {
+    let m = (state.settings.calMonth || 1) + delta;
+    if (m < 1) m = 1;
+    if (m > 12) m = 12;
+    state.settings.calMonth = m;
+    saveState();
+    renderCalendar();
+  }
+
+  function openDayDetail(iso) {
+    state.settings.activeDate = iso;
+    saveState();
+    const hol = getHoliday(iso);
+    const d = state.diaries[iso];
+    const evs = getEventsForDate(iso);
+    const h = state.health[iso];
+    const lg = state.ledger.filter(x => x.date === iso);
+    const expSum = lg.filter(x => x.type === 'expense').reduce((s, x) => s + Number(x.amount), 0);
+    const incSum = lg.filter(x => x.type === 'income').reduce((s, x) => s + Number(x.amount), 0);
+
+    openModal(`
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">${formatKoreanDate(iso)}</h3>
+          ${hol ? `<span class="badge badge-holiday" style="margin-top:4px;">${escapeHtml(hol.name)} · ${escapeHtml(hol.note)}</span>` : ''}
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()">×</button>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="space-between" style="margin-bottom:6px;">
+          <strong>일정 (${evs.length}건)</strong>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openEventModal('${iso}')">${ICONS.plus} 일정 추가</button>
+        </div>
+        ${evs.length ? evs.map(ev => `
+          <div class="list-row">
+            <div class="list-main">
+              <div class="flex-row">
+                <span class="badge cat-${ev.category}">${ev.category}</span>
+                <span class="list-title">${escapeHtml(ev.title)}</span>
+                ${ev.repeat !== 'none' ? `<span class="badge badge-navy">${ev.repeat==='daily'?'매일':ev.repeat==='weekly'?'매주':'매월'}</span>` : ''}
+              </div>
+              <div class="list-meta">${ev.time ? ev.time + ' · ' : ''}${escapeHtml(ev.memo || '')}</div>
+            </div>
+            <div class="flex-row">
+              <button type="button" class="btn btn-soft btn-sm" onclick="openEventModal('${iso}','${ev.id}')">수정</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteEvent('${ev.id}','${iso}')">삭제</button>
+            </div>
+          </div>
+        `).join('') : `<div class="small muted">등록된 일정이 없습니다.</div>`}
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <strong>일기</strong>
+        <div class="list-row" style="margin-top:6px;">
+          <div class="list-main">
+            ${d && (d.title || d.content) ? `
+              <div class="list-title">${MOODS.find(m=>m.val==d.mood)?.emoji || '🙂'} ${escapeHtml(d.title || '(제목 없음)')} ${d.starred ? '★' : ''}</div>
+              <div class="list-meta" style="margin-top:4px;">${escapeHtml((d.content || '').slice(0, 120))}${(d.content||'').length>120?'...':''}</div>
+            ` : `<div class="small muted">작성된 일기가 없습니다.</div>`}
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="closeModal(); switchTab('today');">열기</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="padding:12px; margin:0;">
+          <div class="small muted">건강 기록</div>
+          ${h ? `<div style="font-size:0.88em; margin-top:4px;">혈압 ${h.sys||'-'}/${h.dia||'-'} · 공복혈당 ${h.bgFasting||'-'}<br>걸음 ${h.steps ? Number(h.steps).toLocaleString('ko-KR') : '-'}보 · 물 ${h.water||0}잔 · ${h.med?'복약O':'복약X'}</div>` : `<div class="small muted" style="margin-top:4px;">미기록</div>`}
+        </div>
+        <div class="card" style="padding:12px; margin:0;">
+          <div class="small muted">가계부</div>
+          <div style="font-size:0.88em; margin-top:4px;">수입 <strong style="color:var(--blue);">${won(incSum)}</strong><br>지출 <strong style="color:var(--coral);">${won(expSum)}</strong></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" onclick="closeModal(); switchTab('health');">건강 기록 열기</button>
+        <button type="button" class="btn btn-primary" onclick="closeModal(); switchTab('today');">오늘의 한 페이지로 이동</button>
+      </div>
+    `);
+  }
+
+  function openEventModal(iso, eventId) {
+    const existing = eventId ? state.events.find(e => e.id === eventId) : null;
+    const ev = existing || { date: iso, title: '', category: '가족', repeat: 'none', time: '', memo: '' };
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">${existing ? '일정 수정' : '새 일정 추가'}</h3>
+        <button type="button" class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="field">
+        <label>날짜</label>
+        <input type="date" id="evDate" class="input" value="${ev.date}">
+      </div>
+      <div class="field">
+        <label>일정 제목</label>
+        <input type="text" id="evTitle" class="input" placeholder="예: 가족 저녁 식사, 병원 정기검진" value="${escapeHtml(ev.title)}">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>카테고리</label>
+          <select id="evCat" class="select">
+            ${EVENT_CATS.map(c => `<option value="${c}" ${ev.category===c?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>반복</label>
+          <select id="evRepeat" class="select">
+            <option value="none" ${ev.repeat==='none'?'selected':''}>없음</option>
+            <option value="daily" ${ev.repeat==='daily'?'selected':''}>매일</option>
+            <option value="weekly" ${ev.repeat==='weekly'?'selected':''}>매주</option>
+            <option value="monthly" ${ev.repeat==='monthly'?'selected':''}>매월</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>시간 (선택)</label>
+        <input type="time" id="evTime" class="input" value="${ev.time || ''}">
+      </div>
+      <div class="field">
+        <label>메모 (선택)</label>
+        <input type="text" id="evMemo" class="input" placeholder="준비물이나 장소 메모" value="${escapeHtml(ev.memo || '')}">
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" onclick="closeModal()">취소</button>
+        <button type="button" class="btn btn-primary" onclick="saveEvent('${eventId || ''}')">저장</button>
+      </div>
+    `);
+  }
+
+  function saveEvent(eventId) {
+    const title = document.getElementById('evTitle').value.trim();
+    if (!title) { showToast('일정 제목을 입력해 주세요.'); return; }
+    const data = {
+      id: eventId || uid('ev'),
+      date: document.getElementById('evDate').value || state.settings.activeDate,
+      title,
+      category: document.getElementById('evCat').value,
+      repeat: document.getElementById('evRepeat').value,
+      time: document.getElementById('evTime').value,
+      memo: document.getElementById('evMemo').value.trim()
+    };
+    if (eventId) {
+      const idx = state.events.findIndex(e => e.id === eventId);
+      if (idx >= 0) state.events[idx] = data;
+    } else {
+      state.events.push(data);
+    }
+    saveState('일정이 저장되었습니다.');
+    closeModal();
+    renderActiveView();
+  }
+
+  function deleteEvent(eventId, reopenIso) {
+    openConfirmModal('일정 삭제', '이 일정을 삭제하시겠습니까?', '삭제', () => {
+      state.events = state.events.filter(e => e.id !== eventId);
+      saveState('일정을 삭제했습니다.');
+      if (state.settings.activeTab === 'calendar' && reopenIso) openDayDetail(reopenIso);
+      else renderActiveView();
+    });
+  }
+
+  /* ===== 3. 건강 & 컨디션 기록장 ===== */
+  function renderHealth() {
+    const iso = state.settings.activeDate || '2027-01-01';
+    const h = state.health[iso] || { sys: '', dia: '', bgFasting: '', bgPost: '', med: false, sleep: '', steps: '', water: 0 };
+    const mode = state.settings.healthChartMode || 'week';
+
+    // Collect trend dates
+    const daysCount = mode === 'week' ? 7 : 30;
+    const endDate = iso;
+    const dates = [];
+    for (let i = daysCount - 1; i >= 0; i--) dates.push(addDays(endDate, -i));
+    const series = dates.map(d => ({ date: d, ...(state.health[d] || {}) }));
+
+    // Achievement badges across all recorded days
+    const allRecs = Object.values(state.health);
+    const badges = [
+      { label: '수분 8잔 달성', ok: allRecs.some(r => Number(r.water) >= 8), icon: '💧' },
+      { label: '8,000보 걷기왕', ok: allRecs.some(r => Number(r.steps) >= 8000), icon: '👟' },
+      { label: '숙면 7시간+', ok: allRecs.some(r => Number(r.sleep) >= 7), icon: '🌙' },
+      { label: '복약 챙김', ok: allRecs.filter(r => r.med).length >= 3, icon: '💊' }
+    ];
+
+    document.getElementById('view-health').innerHTML = `
+      <div class="date-bar">
+        <div class="date-nav">
+          <button type="button" class="btn btn-soft btn-sm" onclick="setActiveDate(addDays('${iso}', -1))">‹</button>
+          <span class="date-display">${formatKoreanDate(iso)}</span>
+          <input type="date" class="input" style="width:auto; padding:5px 9px; font-size:0.84em;" value="${iso}" onchange="setActiveDate(this.value)">
+          <button type="button" class="btn btn-soft btn-sm" onclick="setActiveDate(addDays('${iso}', 1))">›</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveHealth('${iso}')">건강 기록 저장</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">목표 달성 배지</h2>
+          <span class="small muted">누적 기록 기준 자동 획득</span>
+        </div>
+        <div class="flex-row">
+          ${badges.map(b => `<span class="badge ${b.ok ? 'badge-sage' : 'badge-navy'}" style="opacity:${b.ok?1:0.45}; padding:6px 12px; font-size:0.82em;">${b.icon} ${b.label} ${b.ok ? '✓' : ''}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-3">
+          <div class="field">
+            <label>혈압 - 수축기 (mmHg)</label>
+            <input id="hSys" type="number" class="input" placeholder="예: 120" value="${h.sys ?? ''}">
+          </div>
+          <div class="field">
+            <label>혈압 - 이완기 (mmHg)</label>
+            <input id="hDia" type="number" class="input" placeholder="예: 78" value="${h.dia ?? ''}">
+          </div>
+          <div class="field">
+            <label>복약 체크</label>
+            <button type="button" id="hMedBtn" class="btn ${h.med ? 'btn-sage' : 'btn-soft'}" style="width:100%;" onclick="toggleHealthMed('${iso}')">${h.med ? '✓ 복약 완료' : '미체크 (눌러서 완료)'}</button>
+          </div>
+          <div class="field">
+            <label>공복 혈당 (mg/dL)</label>
+            <input id="hBgF" type="number" class="input" placeholder="예: 95" value="${h.bgFasting ?? ''}">
+          </div>
+          <div class="field">
+            <label>식후 혈당 (mg/dL)</label>
+            <input id="hBgP" type="number" class="input" placeholder="예: 130" value="${h.bgPost ?? ''}">
+          </div>
+          <div class="field">
+            <label>수면 시간 (시간)</label>
+            <input id="hSleep" type="number" step="0.5" class="input" placeholder="예: 7.5" value="${h.sleep ?? ''}">
+          </div>
+          <div class="field">
+            <label>걷기 걸음 수 (보)</label>
+            <input id="hSteps" type="number" class="input" placeholder="예: 8000" value="${h.steps ?? ''}">
+          </div>
+          <div class="field">
+            <label>물 마시기 (잔)</label>
+            <div class="flex-row">
+              <button type="button" class="btn btn-soft btn-sm" onclick="adjustWater('${iso}', -1)">−</button>
+              <strong style="min-width:48px; text-align:center;" id="hWaterVal">${h.water || 0}잔</strong>
+              <button type="button" class="btn btn-sage btn-sm" onclick="adjustWater('${iso}', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">변화 추이 그래프 (${mode === 'week' ? '최근 7일' : '최근 30일'})</h2>
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${mode==='week'?'active':''}" onclick="state.settings.healthChartMode='week'; saveState(); renderHealth();">주간</button>
+            <button type="button" class="seg-tab ${mode==='month'?'active':''}" onclick="state.settings.healthChartMode='month'; saveState(); renderHealth();">월간</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="small muted" style="margin-bottom:6px; font-weight:600;">혈압 (수축기 / 이완기)</div>
+            <div class="chart-box">${buildDualLineSvg(series, 'sys', 'dia', 50, 170, 'var(--coral)', 'var(--blue)')}</div>
+          </div>
+          <div>
+            <div class="small muted" style="margin-bottom:6px; font-weight:600;">걸음 수 (보)</div>
+            <div class="chart-box">${buildBarSvg(series, 'steps', 'var(--sage)')}</div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="small muted" style="margin-bottom:6px; font-weight:600;">혈당 (공복 / 식후)</div>
+          <div class="chart-box">${buildDualLineSvg(series, 'bgFasting', 'bgPost', 60, 190, 'var(--navy)', 'var(--amber)')}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function saveHealth(iso) {
+    const prev = state.health[iso] || {};
+    state.health[iso] = {
+      ...prev,
+      sys: document.getElementById('hSys').value ? Number(document.getElementById('hSys').value) : '',
+      dia: document.getElementById('hDia').value ? Number(document.getElementById('hDia').value) : '',
+      bgFasting: document.getElementById('hBgF').value ? Number(document.getElementById('hBgF').value) : '',
+      bgPost: document.getElementById('hBgP').value ? Number(document.getElementById('hBgP').value) : '',
+      sleep: document.getElementById('hSleep').value ? Number(document.getElementById('hSleep').value) : '',
+      steps: document.getElementById('hSteps').value ? Number(document.getElementById('hSteps').value) : '',
+      med: !!prev.med,
+      water: Number(prev.water || 0)
+    };
+    saveState('건강 기록이 저장되었습니다.');
+    renderHealth();
+  }
+  function toggleHealthMed(iso) {
+    if (!state.health[iso]) state.health[iso] = { water: 0, med: false };
+    state.health[iso].med = !state.health[iso].med;
+    saveState(state.health[iso].med ? '복약을 완료로 체크했습니다.' : '복약 체크를 해제했습니다.');
+    renderHealth();
+  }
+  function adjustWater(iso, delta) {
+    if (!state.health[iso]) state.health[iso] = { water: 0, med: false };
+    state.health[iso].water = Math.max(0, Number(state.health[iso].water || 0) + delta);
+    saveState('수분 섭취량을 저장했습니다.');
+    renderHealth();
+  }
+
+  /* Inline SVG Chart Builders */
+  function buildDualLineSvg(series, k1, k2, minY, maxY, col1, col2) {
+    const W = 420, H = 165, padL = 34, padR = 14, padT = 16, padB = 26;
+    const innerW = W - padL - padR, innerH = H - padT - padB;
+    const pts1 = [], pts2 = [];
+    const stepX = series.length > 1 ? innerW / (series.length - 1) : 0;
+
+    series.forEach((d, i) => {
+      const x = padL + i * stepX;
+      if (d[k1] !== '' && d[k1] != null) {
+        const y = padT + innerH - ((Math.max(minY, Math.min(maxY, Number(d[k1]))) - minY) / (maxY - minY)) * innerH;
+        pts1.push({ x, y, v: d[k1], label: d.date.slice(5) });
+      }
+      if (d[k2] !== '' && d[k2] != null) {
+        const y = padT + innerH - ((Math.max(minY, Math.min(maxY, Number(d[k2]))) - minY) / (maxY - minY)) * innerH;
+        pts2.push({ x, y, v: d[k2], label: d.date.slice(5) });
+      }
+    });
+
+    const pLine = pts => pts.length > 1 ? `<polyline fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />` : '';
+    const midY = Math.round((minY + maxY) / 2);
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="추이 선 그래프">
+        <line x1="${padL}" y1="${padT}" x2="${W-padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${padT+innerH/2}" x2="${W-padR}" y2="${padT+innerH/2}" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${padT+innerH}" x2="${W-padR}" y2="${padT+innerH}" stroke="var(--border)"/>
+        <text x="${padL-6}" y="${padT+4}" text-anchor="end" font-size="10" fill="var(--text-soft)">${maxY}</text>
+        <text x="${padL-6}" y="${padT+innerH/2+4}" text-anchor="end" font-size="10" fill="var(--text-soft)">${midY}</text>
+        <text x="${padL-6}" y="${padT+innerH+4}" text-anchor="end" font-size="10" fill="var(--text-soft)">${minY}</text>
+        <g stroke="${col1}">${pLine(pts1)}</g>
+        <g stroke="${col2}">${pLine(pts2)}</g>
+        ${pts1.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="${col1}"><title>${p.label}: ${p.v}</title></circle>`).join('')}
+        ${pts2.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="${col2}"><title>${p.label}: ${p.v}</title></circle>`).join('')}
+        ${series.length <= 10 ? series.map((d, i) => `<text x="${padL + i*stepX}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="var(--text-soft)">${d.date.slice(5)}</text>`).join('') : `<text x="${padL}" y="${H-7}" font-size="9.5" fill="var(--text-soft)">${series[0].date.slice(5)}</text><text x="${W-padR}" y="${H-7}" text-anchor="end" font-size="9.5" fill="var(--text-soft)">${series[series.length-1].date.slice(5)}</text>`}
+        ${(!pts1.length && !pts2.length) ? `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="11" fill="var(--text-soft)">기록된 데이터가 없습니다</text>` : ''}
+      </svg>
+    `;
+  }
+
+  function buildBarSvg(series, key, color) {
+    const W = 420, H = 165, padL = 36, padR = 12, padT = 16, padB = 26;
+    const innerW = W - padL - padR, innerH = H - padT - padB;
+    const maxVal = Math.max(10000, ...series.map(d => Number(d[key] || 0)));
+    const bw = Math.max(4, innerW / Math.max(1, series.length) - 4);
+    const hasAny = series.some(d => Number(d[key] || 0) > 0);
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="막대 그래프">
+        <line x1="${padL}" y1="${padT}" x2="${W-padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${padT+innerH}" x2="${W-padR}" y2="${padT+innerH}" stroke="var(--border)"/>
+        <text x="${padL-5}" y="${padT+4}" text-anchor="end" font-size="9.5" fill="var(--text-soft)">${(maxVal/1000).toFixed(0)}k</text>
+        <text x="${padL-5}" y="${padT+innerH+4}" text-anchor="end" font-size="9.5" fill="var(--text-soft)">0</text>
+        ${series.map((d, i) => {
+          const val = Number(d[key] || 0);
+          const bh = val > 0 ? Math.max(2, (val / maxVal) * innerH) : 0;
+          const x = padL + (i + 0.5) * (innerW / series.length) - bw / 2;
+          const y = padT + innerH - bh;
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${color}"><title>${d.date.slice(5)}: ${val.toLocaleString('ko-KR')}</title></rect>`;
+        }).join('')}
+        ${series.length <= 10 ? series.map((d, i) => `<text x="${padL + (i+0.5)*(innerW/series.length)}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="var(--text-soft)">${d.date.slice(5)}</text>`).join('') : `<text x="${padL}" y="${H-7}" font-size="9.5" fill="var(--text-soft)">${series[0].date.slice(5)}</text><text x="${W-padR}" y="${H-7}" text-anchor="end" font-size="9.5" fill="var(--text-soft)">${series[series.length-1].date.slice(5)}</text>`}
+        ${!hasAny ? `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="11" fill="var(--text-soft)">기록된 데이터가 없습니다</text>` : ''}
+      </svg>
+    `;
+  }
+
+  /* ===== 4. 간편 생활 가계부 ===== */
+  function renderLedger() {
+    const ym = state.settings.ledgerMonth || '2027-01';
+    const filter = state.settings.ledgerFilter || 'all';
+    const monthItems = state.ledger.filter(x => x.date.startsWith(ym)).sort((a, b) => b.date.localeCompare(a.date));
+    const shown = filter === 'all' ? monthItems : monthItems.filter(x => x.type === filter);
+
+    const totalInc = monthItems.filter(x => x.type === 'income').reduce((s, x) => s + Number(x.amount), 0);
+    const totalExp = monthItems.filter(x => x.type === 'expense').reduce((s, x) => s + Number(x.amount), 0);
+    const balance = totalInc - totalExp;
+
+    // Expense by category
+    const catTotals = {};
+    monthItems.filter(x => x.type === 'expense').forEach(x => {
+      catTotals[x.category] = (catTotals[x.category] || 0) + Number(x.amount);
+    });
+    const catEntries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+    // Donut SVG
+    const R = 54, C = 2 * Math.PI * R;
+    let offset = 0;
+    const donutSegs = totalExp > 0 ? catEntries.map(([cat, amt]) => {
+      const frac = amt / totalExp;
+      const dash = frac * C;
+      const seg = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${CAT_COLORS[cat] || '#858D95'}" stroke-width="20" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"><title>${cat}: ${won(amt)} (${Math.round(frac*100)}%)</title></circle>`;
+      offset += dash;
+      return seg;
+    }).join('') : `<circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--bg-soft)" stroke-width="20"/>`;
+
+    document.getElementById('view-ledger').innerHTML = `
+      <div class="date-bar">
+        <div class="flex-row">
+          <label class="small muted" style="font-weight:700;">조회 월</label>
+          <input type="month" class="input" style="width:auto; padding:6px 10px;" value="${ym}" onchange="state.settings.ledgerMonth=this.value; saveState(); renderLedger();">
+        </div>
+        <button type="button" class="btn btn-soft btn-sm no-print" onclick="window.print()">${ICONS.print} 인쇄</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="kpi-tile">
+          <div class="kpi-label">이번 달 총수입</div>
+          <div class="kpi-value blue">${won(totalInc)}</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">이번 달 총지출</div>
+          <div class="kpi-value coral">${won(totalExp)}</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">남은 잔액</div>
+          <div class="kpi-value">${won(balance)}</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">수입 · 지출 입력</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label>날짜</label>
+              <input id="lgDate" type="date" class="input" value="${state.settings.activeDate}">
+            </div>
+            <div class="field">
+              <label>구분</label>
+              <select id="lgType" class="select" onchange="updateLedgerCatOptions()">
+                <option value="expense">지출</option>
+                <option value="income">수입</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>카테고리</label>
+              <select id="lgCat" class="select">
+                ${LEDGER_CATS_EXP.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>금액 (원)</label>
+              <input id="lgAmt" type="number" class="input" placeholder="예: 15000">
+            </div>
+          </div>
+          <div class="field">
+            <label>메모</label>
+            <input id="lgMemo" type="text" class="input" placeholder="예: 동네 마트 장보기">
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="addLedgerItem()">내역 추가하기</button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:12px;">카테고리별 지출 비중</h2>
+          <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+            <svg width="140" height="140" viewBox="0 0 140 140" style="flex-shrink:0;" role="img" aria-label="지출 비중 도넛 차트">
+              ${donutSegs}
+              <text x="70" y="67" text-anchor="middle" font-size="11" fill="var(--text-muted)">총지출</text>
+              <text x="70" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="var(--navy)">${(totalExp/10000).toFixed(1)}만원</text>
+            </svg>
+            <div style="flex:1; min-width:160px;">
+              ${catEntries.length ? catEntries.map(([cat, amt]) => {
+                const pct = totalExp > 0 ? Math.round((amt / totalExp) * 100) : 0;
+                return `
+                  <div style="margin-bottom:8px;">
+                    <div class="space-between" style="font-size:0.82em; margin-bottom:2px;">
+                      <span><span class="dot" style="background:${CAT_COLORS[cat]||'#858D95'};"></span> ${cat}</span>
+                      <strong>${won(amt)} (${pct}%)</strong>
+                    </div>
+                    <div class="progress-track" style="height:7px;">
+                      <div class="progress-fill" style="width:${pct}%; background:${CAT_COLORS[cat]||'#858D95'};"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div class="small muted">이달 지출 내역이 없습니다.</div>`}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">내역 목록 (${shown.length}건)</h2>
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${filter==='all'?'active':''}" onclick="state.settings.ledgerFilter='all'; renderLedger();">전체</button>
+            <button type="button" class="seg-tab ${filter==='expense'?'active':''}" onclick="state.settings.ledgerFilter='expense'; renderLedger();">지출</button>
+            <button type="button" class="seg-tab ${filter==='income'?'active':''}" onclick="state.settings.ledgerFilter='income'; renderLedger();">수입</button>
+          </div>
+        </div>
+        ${shown.length ? shown.map(item => `
+          <div class="list-row">
+            <div class="list-main">
+              <div class="flex-row">
+                <span class="badge ${item.type==='income'?'badge-blue':'badge-amber'}">${item.category}</span>
+                <span class="list-title">${escapeHtml(item.memo || item.category)}</span>
+              </div>
+              <div class="list-meta">${item.date} · ${item.type==='income'?'수입':'지출'}</div>
+            </div>
+            <div class="flex-row">
+              <strong style="color:${item.type==='income'?'var(--blue)':'var(--coral)'}; font-weight:800;">${item.type==='income'?'+':'−'}${won(item.amount)}</strong>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteLedgerItem('${item.id}')">${ICONS.trash}</button>
+            </div>
+          </div>
+        `).join('') : `<div class="empty-state">조건에 맞는 가계부 내역이 없습니다.</div>`}
+      </div>
+    `;
+  }
+
+  function updateLedgerCatOptions() {
+    const type = document.getElementById('lgType').value;
+    const cats = type === 'income' ? LEDGER_CATS_INC : LEDGER_CATS_EXP;
+    document.getElementById('lgCat').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+  }
+
+  function addLedgerItem() {
+    const amt = Number(document.getElementById('lgAmt').value);
+    if (!amt || amt <= 0) { showToast('올바른 금액을 입력해 주세요.'); return; }
+    const date = document.getElementById('lgDate').value || state.settings.activeDate;
+    const item = {
+      id: uid('lg'),
+      date,
+      type: document.getElementById('lgType').value,
+      category: document.getElementById('lgCat').value,
+      amount: Math.round(amt),
+      memo: document.getElementById('lgMemo').value.trim()
+    };
+    state.ledger.push(item);
+    state.settings.ledgerMonth = date.slice(0, 7);
+    saveState('가계부 내역이 저장되었습니다.');
+    renderLedger();
+  }
+
+  function deleteLedgerItem(id) {
+    state.ledger = state.ledger.filter(x => x.id !== id);
+    saveState('내역을 삭제했습니다.');
+    renderLedger();
+  }
+
+  /* ===== 5. 습관 & 루틴 트래커 ===== */
+  function renderHabits() {
+    const iso = state.settings.activeDate || '2027-01-01';
+    const hm = state.settings.habitMonth || '2027-01';
+    const [y, m] = hm.split('-').map(Number);
+    const totalDays = daysInMonth(y, m);
+
+    document.getElementById('view-habits').innerHTML = `
+      <div class="date-bar">
+        <div class="flex-row">
+          <span class="date-display">${formatKoreanDate(iso)}</span>
+          <input type="date" class="input" style="width:auto; padding:5px 9px; font-size:0.84em;" value="${iso}" onchange="setActiveDate(this.value)">
+        </div>
+        <div class="flex-row">
+          <input id="newHabitName" type="text" class="input" style="width:200px; padding:6px 10px;" placeholder="새 루틴 이름 (예: 스트레칭)">
+          <button type="button" class="btn btn-primary btn-sm" onclick="addHabit()">${ICONS.plus} 루틴 추가</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        ${state.habits.map(hb => {
+          const done = !!(state.habitLogs[hb.id] || {})[iso];
+          const streak = calcHabitStreak(hb.id, iso);
+          const monthCount = Object.keys(state.habitLogs[hb.id] || {}).filter(d => d.startsWith(hm) && state.habitLogs[hb.id][d]).length;
+          return `
+            <div class="card" style="margin-bottom:0;">
+              <div class="space-between">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                  <button type="button" class="todo-check ${done?'done':''}" style="width:28px; height:28px;" onclick="toggleHabit('${hb.id}','${iso}')" aria-label="습관 체크">${ICONS.check}</button>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700; ${done?'color:var(--sage);':''}">${escapeHtml(hb.name)}</div>
+                    <div class="small muted">${escapeHtml(hb.target || '매일 실천')} · 이번 달 ${monthCount}일</div>
+                  </div>
+                </div>
+                <div class="flex-row">
+                  <span class="badge ${streak>0?'badge-amber':'badge-navy'}">🔥 ${streak}일 연속</span>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteHabit('${hb.id}')">${ICONS.trash}</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h2 class="card-title">월간 잔디 히트맵 (${y}년 ${m}월)</h2>
+          <input type="month" class="input" style="width:auto; padding:5px 9px;" value="${hm}" onchange="state.settings.habitMonth=this.value; saveState(); renderHabits();">
+        </div>
+        <div class="heatmap-wrap">
+          <table class="heatmap-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">루틴</th>
+                ${Array.from({ length: totalDays }, (_, i) => `<th>${i+1}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${state.habits.map(hb => `
+                <tr>
+                  <td class="h-name">${escapeHtml(hb.name)}</td>
+                  ${Array.from({ length: totalDays }, (_, i) => {
+                    const dayIso = `${y}-${pad2(m)}-${pad2(i+1)}`;
+                    const on = !!(state.habitLogs[hb.id] || {})[dayIso];
+                    return `<td><div class="hm-cell ${on?'on':''}" title="${hb.name} · ${dayIso}" onclick="toggleHabit('${hb.id}','${dayIso}')"></div></td>`;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="small muted mt-2">칸을 클릭하면 해당 날짜의 완료 여부를 바로 바꿀 수 있습니다.</div>
+      </div>
+    `;
+  }
+
+  function addHabit() {
+    const name = document.getElementById('newHabitName').value.trim();
+    if (!name) { showToast('루틴 이름을 입력해 주세요.'); return; }
+    const id = uid('hb');
+    state.habits.push({ id, name, target: '매일 실천' });
+    state.habitLogs[id] = {};
+    saveState('새 루틴을 추가했습니다.');
+    renderHabits();
+  }
+  function toggleHabit(habitId, iso) {
+    if (!state.habitLogs[habitId]) state.habitLogs[habitId] = {};
+    state.habitLogs[habitId][iso] = !state.habitLogs[habitId][iso];
+    saveState(state.habitLogs[habitId][iso] ? '완료 체크! 잘하셨어요.' : '체크를 해제했습니다.');
+    renderHabits();
+  }
+  function deleteHabit(habitId) {
+    openConfirmModal('루틴 삭제', '이 루틴과 기록을 삭제하시겠습니까?', '삭제', () => {
+      state.habits = state.habits.filter(h => h.id !== habitId);
+      delete state.habitLogs[habitId];
+      saveState('루틴을 삭제했습니다.');
+      renderHabits();
+    });
+  }
+
+  /* ===== 6. 2027 연간 목표 & 월말 회고 ===== */
+  function renderGoals() {
+    const rm = state.settings.reflectMonth || '2027-01';
+    const ref = state.reflections[rm] || { good: '', regret: '', next: '' };
+    const avgProgress = state.goals.length ? Math.round(state.goals.reduce((s, g) => s + Number(g.progress || 0), 0) / state.goals.length) : 0;
+
+    document.getElementById('view-goals').innerHTML = `
+      <div class="card">
+        <div class="space-between">
+          <div>
+            <h2 class="card-title">2027 연간 핵심 목표 (5개 영역)</h2>
+            <div class="small muted">슬라이더를 움직여 진행률(0~100%)을 바로 조정할 수 있습니다.</div>
+          </div>
+          <span class="badge badge-sage" style="font-size:0.9em; padding:6px 13px;">전체 평균 ${avgProgress}%</span>
+        </div>
+        <div class="progress-track mt-2"><div class="progress-fill" style="width:${avgProgress}%;"></div></div>
+      </div>
+
+      <div class="grid-2">
+        ${state.goals.map(g => `
+          <div class="card" style="margin-bottom:0;">
+            <div class="space-between" style="margin-bottom:8px;">
+              <span class="badge badge-navy">${g.area}</span>
+              <strong style="color:var(--sage);">${g.progress}%</strong>
+            </div>
+            <input type="text" class="input" style="font-weight:600; margin-bottom:8px;" value="${escapeHtml(g.title)}" oninput="updateGoal('${g.id}','title',this.value)" aria-label="${g.area} 목표 제목">
+            <div class="progress-track"><div class="progress-fill" id="gpbar_${g.id}" style="width:${g.progress}%;"></div></div>
+            <input type="range" min="0" max="100" step="5" class="range-input mt-2" value="${g.progress}" oninput="updateGoalProgress('${g.id}', this.value)">
+            <input type="text" class="input mt-2" style="font-size:0.86em;" placeholder="실천 메모" value="${escapeHtml(g.note || '')}" oninput="updateGoal('${g.id}','note',this.value)">
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header">
+          <h2 class="card-title">월말 회고 템플릿</h2>
+          <div class="flex-row">
+            <input type="month" class="input" style="width:auto; padding:5px 10px;" value="${rm}" onchange="state.settings.reflectMonth=this.value; saveState(); renderGoals();">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveState('월말 회고가 저장되었습니다.')">회고 저장</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>잘한 점</label>
+          <textarea class="textarea plain-lines" placeholder="이번 달 스스로 칭찬해 주고 싶은 점은?" oninput="updateReflection('${rm}','good',this.value)">${escapeHtml(ref.good)}</textarea>
+        </div>
+        <div class="field">
+          <label>아쉬운 점</label>
+          <textarea class="textarea plain-lines" placeholder="조금 아쉽거나 보완하고 싶은 점은?" oninput="updateReflection('${rm}','regret',this.value)">${escapeHtml(ref.regret)}</textarea>
+        </div>
+        <div class="field mb-0">
+          <label>다음 달 다짐</label>
+          <textarea class="textarea plain-lines" placeholder="다음 달에 꼭 챙기고 싶은 한 가지 다짐" oninput="updateReflection('${rm}','next',this.value)">${escapeHtml(ref.next)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  function updateGoal(id, field, val) {
+    const g = state.goals.find(x => x.id === id);
+    if (!g) return;
+    g[field] = val;
+    scheduleSave();
+  }
+  function updateGoalProgress(id, val) {
+    const g = state.goals.find(x => x.id === id);
+    if (!g) return;
+    g.progress = Number(val);
+    const bar = document.getElementById('gpbar_' + id);
+    if (bar) bar.style.width = val + '%';
+    scheduleSave();
+    renderGoals();
+  }
+  function updateReflection(ym, field, val) {
+    if (!state.reflections[ym]) state.reflections[ym] = { good: '', regret: '', next: '' };
+    state.reflections[ym][field] = val;
+    scheduleSave();
+  }
+
+  /* ===== 7. 통합 검색 & 추억 아카이브 ===== */
+  let searchState = { q: '', from: '2027-01-01', to: '2027-12-31', mood: 'all', tag: '' };
+
+  function renderArchive() {
+    const mode = state.settings.archiveMode || 'search';
+    const starredDays = Object.entries(state.diaries)
+      .filter(([, d]) => d.starred)
+      .sort((a, b) => b[0].localeCompare(a[0]));
+
+    document.getElementById('view-archive').innerHTML = `
+      <div class="card">
+        <div class="space-between">
+          <div class="seg-tabs">
+            <button type="button" class="seg-tab ${mode==='search'?'active':''}" onclick="state.settings.archiveMode='search'; saveState(); renderArchive();">통합 검색</button>
+            <button type="button" class="seg-tab ${mode==='best'?'active':''}" onclick="state.settings.archiveMode='best'; saveState(); renderArchive();">★ 2027 베스트 순간 (${starredDays.length})</button>
+          </div>
+          <span class="small muted">모든 일기·일정·가계부 실시간 검색</span>
+        </div>
+      </div>
+
+      ${mode === 'best' ? `
+        ${starredDays.length ? `
+          <div class="gallery-grid">
+            ${starredDays.map(([iso, d]) => `
+              <div class="memory-card" onclick="openDayDetail('${iso}')">
+                <div class="memory-cover">
+                  ${getDiaryPhoto(iso) ? `<img src="${getDiaryPhoto(iso)}" alt="추억 사진">` : (MOODS.find(m=>m.val==d.mood)?.emoji || '⭐')}
+                </div>
+                <div class="memory-body">
+                  <div class="small muted">${formatKoreanDate(iso)}</div>
+                  <div style="font-weight:700; color:var(--navy); margin:4px 0;">★ ${escapeHtml(d.title || '소중한 하루')}</div>
+                  <div class="small muted">${escapeHtml((d.content || '').slice(0, 70))}${(d.content||'').length>70?'...':''}</div>
+                  <div class="flex-row mt-2">
+                    ${(d.tags||[]).map(t => `<span class="badge badge-navy">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="empty-state">아직 별표(★) 즐겨찾기한 날이 없습니다.<br>'오늘의 한 페이지'에서 특별한 날을 저장해 보세요.</div>`}
+      ` : `
+        <div class="card">
+          <div class="grid-2">
+            <div class="field">
+              <label>키워드 검색</label>
+              <input id="arcQ" type="text" class="input" placeholder="제목, 일기, 일정, 가계부 메모..." value="${escapeHtml(searchState.q)}" oninput="searchState.q=this.value; renderSearchResults();">
+            </div>
+            <div class="field">
+              <label>태그 필터</label>
+              <input id="arcTag" type="text" class="input" placeholder="예: 가족, 산책" value="${escapeHtml(searchState.tag)}" oninput="searchState.tag=this.value; renderSearchResults();">
+            </div>
+            <div class="field">
+              <label>기간 (시작 ~ 종료)</label>
+              <div class="flex-row">
+                <input type="date" class="input" style="flex:1;" value="${searchState.from}" onchange="searchState.from=this.value; renderSearchResults();">
+                <span>~</span>
+                <input type="date" class="input" style="flex:1;" value="${searchState.to}" onchange="searchState.to=this.value; renderSearchResults();">
+              </div>
+            </div>
+            <div class="field">
+              <label>기분 필터</label>
+              <select class="select" onchange="searchState.mood=this.value; renderSearchResults();">
+                <option value="all" ${searchState.mood==='all'?'selected':''}>전체 기분</option>
+                ${MOODS.map(m => `<option value="${m.val}" ${String(searchState.mood)===String(m.val)?'selected':''}>${m.emoji} ${m.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="searchResultsBox"></div>
+      `}
+    `;
+    if (mode === 'search') renderSearchResults();
+  }
+
+  function renderSearchResults() {
+    const box = document.getElementById('searchResultsBox');
+    if (!box) return;
+    const q = (searchState.q || '').trim().toLowerCase();
+    const tagQ = (searchState.tag || '').trim().toLowerCase();
+    const results = [];
+
+    // Diaries
+    Object.entries(state.diaries).forEach(([iso, d]) => {
+      if (iso < searchState.from || iso > searchState.to) return;
+      if (searchState.mood !== 'all' && String(d.mood) !== String(searchState.mood)) return;
+      if (tagQ && !(d.tags || []).some(t => t.toLowerCase().includes(tagQ))) return;
+      const hay = `${d.title} ${d.content} ${(d.gratitudes||[]).join(' ')} ${(d.tags||[]).join(' ')}`.toLowerCase();
+      if (q && !hay.includes(q)) return;
+      if (!d.title && !d.content && !q) return;
+      results.push({ type: '일기', date: iso, title: d.title || '(제목 없음)', detail: (d.content || '').slice(0, 90), badge: 'badge-sage' });
+    });
+
+    // Events
+    if (searchState.mood === 'all' && !tagQ) {
+      state.events.forEach(ev => {
+        if (ev.date < searchState.from || ev.date > searchState.to) return;
+        const hay = `${ev.title} ${ev.category} ${ev.memo}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        results.push({ type: '일정', date: ev.date, title: ev.title, detail: `${ev.category}${ev.memo ? ' · ' + ev.memo : ''}`, badge: 'badge-navy' });
+      });
+
+      // Ledger
+      state.ledger.forEach(lg => {
+        if (lg.date < searchState.from || lg.date > searchState.to) return;
+        const hay = `${lg.category} ${lg.memo}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        results.push({ type: '가계부', date: lg.date, title: `${lg.memo || lg.category} (${won(lg.amount)})`, detail: `${lg.type==='income'?'수입':'지출'} · ${lg.category}`, badge: 'badge-amber' });
+      });
+    }
+
+    results.sort((a, b) => b.date.localeCompare(a.date));
+
+    box.innerHTML = `
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;">검색 결과 (${results.length}건)</h3>
+        ${results.length ? results.map(r => `
+          <div class="list-row" style="cursor:pointer;" onclick="openDayDetail('${r.date}')">
+            <div class="list-main">
+              <div class="flex-row">
+                <span class="badge ${r.badge}">${r.type}</span>
+                <span class="list-title">${escapeHtml(r.title)}</span>
+              </div>
+              <div class="list-meta">${formatKoreanDate(r.date)} · ${escapeHtml(r.detail)}</div>
+            </div>
+            <span class="small muted">열기 ›</span>
+          </div>
+        `).join('') : `<div class="empty-state">검색 조건에 맞는 기록이 없습니다.</div>`}
+      </div>
+    `;
+  }
+
+  /* ===== 8. 데이터 안전 & 백업/인쇄 ===== */
+  function renderSettings() {
+    const st = getStorageStats();
+    const estLine = (browserStorageEstimate && browserStorageEstimate.quota)
+      ? `브라우저 전체 저장소: ${(browserStorageEstimate.usage / (1024*1024)).toFixed(2)} MB / ${(browserStorageEstimate.quota / (1024*1024)).toFixed(0)} MB`
+      : `브라우저 저장소 추정 API 미지원 (localStorage 5MB 기준 표시)`;
+    const fillCls = st.isDanger ? 'danger' : st.isWarn ? 'warn' : '';
+
+    document.getElementById('view-settings').innerHTML = `
+      <div class="backup-banner">
+        <strong>💡 매달 말일 JSON 백업 안내</strong><br>
+        모든 기록과 사진은 외부 서버로 전송되지 않고 현재 브라우저에만 저장됩니다. 휴대폰·PC 초기화나 기기 변경에 대비해 <strong>매달 말일 JSON 백업 파일</strong>을 내려받아 안전한 곳에 보관해 주세요.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">데이터 안전 & 저장 용량</h2>
+          <p class="small muted" style="margin-top:0;">텍스트 기록은 <code>localStorage</code>에, 첨부 사진은 <code>IndexedDB</code>(<code>CompassDiaryPhotosDB</code>)에 분리 저장해 용량 부담을 줄였습니다.</p>
+          <div class="kpi-tile" style="margin-bottom:12px;">
+            <div class="space-between">
+              <div class="kpi-label" style="margin:0;">텍스트 기록 저장률 (5MB 추정 기준)</div>
+              <strong style="color:${st.isDanger?'var(--coral)':st.isWarn?'var(--amber)':'var(--sage)'};">${st.lsPct}%</strong>
+            </div>
+            <div class="storage-gauge-wrap">
+              <div class="storage-gauge-track">
+                <div class="storage-gauge-fill ${fillCls}" style="width:${Math.max(2, st.lsPct)}%;"></div>
+              </div>
+            </div>
+            ${st.isWarn ? `<div class="small" style="color:var(--coral); font-weight:700; margin-bottom:6px;">⚠️ 저장 공간이 70% 이상 찼습니다. 지금 JSON 백업을 권장합니다!</div>` : ''}
+            <div class="kpi-sub">기록(localStorage): ${st.lsKB} KB · 사진(${photoStorageMode==='indexeddb'?'IndexedDB':'메모리'}): ${st.photoCount}장 (${st.photoKB} KB)</div>
+            <div class="kpi-sub">${estLine}</div>
+            <div class="kpi-sub">일기 ${Object.keys(state.diaries).length}일 · 일정 ${state.events.length}건 · 가계부 ${state.ledger.length}건</div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.86em; margin-bottom:10px; cursor:pointer;">
+            <input type="checkbox" id="backupIncludePhotos" checked style="width:17px; height:17px; accent-color:var(--navy);">
+            <span><strong>사진 포함 전체 백업</strong> (해제 시: 기록·일정·건강·가계부만 가볍게 저장)</span>
+          </label>
+          <div class="flex-row">
+            <button type="button" class="btn btn-primary" onclick="downloadBackup()">${ICONS.download} JSON 백업 다운로드</button>
+            <label class="btn btn-soft" style="cursor:pointer;">
+              ${ICONS.upload} JSON 복원 업로드
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="restoreBackup(this)">
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">인쇄 & 데이터 초기화</h2>
+          <p class="small muted" style="margin-top:0;">보고 계신 탭을 종이나 PDF로 깔끔하게 출력할 수 있도록 인쇄 전용 스타일이 적용되어 있습니다.</p>
+          <div class="flex-row" style="margin-bottom:16px;">
+            <button type="button" class="btn btn-sage" onclick="window.print()">${ICONS.print} 현재 화면 인쇄 / PDF 저장</button>
+          </div>
+          <div style="border-top:1px dashed var(--border-strong); padding-top:14px;">
+            <div class="small muted" style="margin-bottom:8px; font-weight:600;">안전 초기화</div>
+            <div class="flex-row">
+              <button type="button" class="btn btn-soft btn-sm" onclick="confirmResetSample()">샘플 데이터로 복원</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="confirmResetAll()">전체 데이터 초기화</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2027년 대한민국 공식 법정공휴일 전체 표 (검증 완료)</h2>
+          <span class="badge badge-navy">우주항공청 2027년 월력요항 기준</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="hol-table">
+            <thead>
+              <tr><th>날짜</th><th>요일</th><th>공휴일명</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              ${Object.entries(HOLIDAYS_2027).map(([iso, info]) => {
+                const dow = WEEKDAYS_KO[parseDate(iso).getDay()];
+                return `<tr><td>${iso}</td><td>${dow}</td><td style="color:var(--coral); font-weight:700;">${escapeHtml(info.name)}</td><td>${escapeHtml(info.note)}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  async function downloadBackup() {
+    const chk = document.getElementById('backupIncludePhotos');
+    const includePhotos = chk ? chk.checked : true;
+    const payload = JSON.parse(JSON.stringify(state));
+    payload.backupVersion = 2;
+    payload.exportedAt = new Date().toISOString();
+    payload.includesPhotos = includePhotos;
+    if (includePhotos) {
+      payload.photos = await getAllPhotosDB();
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const tag = includePhotos ? 'full' : 'text';
+    a.download = `2027-compass-diary-${tag}-${state.settings.activeDate || '2027-01-01'}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(includePhotos ? '사진 포함 전체 백업 JSON을 다운로드했습니다.' : '기본(텍스트) 백업 JSON을 다운로드했습니다.');
+  }
+
+  function restoreBackup(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || typeof parsed !== 'object' || !parsed.diaries) {
+          showToast('유효한 다이어리 백업 파일이 아닙니다.');
+          return;
+        }
+        const photoNote = (parsed.photos && Object.keys(parsed.photos).length)
+          ? ` (사진 ${Object.keys(parsed.photos).length}장 포함)`
+          : ' (사진 미포함 기본 백업)';
+        openConfirmModal('백업 데이터 복원', `업로드한 JSON 파일${photoNote}로 현재 데이터를 덮어쓰시겠습니까?`, '복원하기', async () => {
+          const base = createSampleData();
+          const { photos, backupVersion, exportedAt, includesPhotos, ...rest } = parsed;
+          state = { ...base, ...rest, settings: { ...base.settings, ...(rest.settings || {}) } };
+          if (photos && typeof photos === 'object') {
+            await clearPhotosDB();
+            for (const [iso, url] of Object.entries(photos)) {
+              if (typeof url === 'string' && url.startsWith('data:image/')) {
+                await putPhotoDB(iso, url);
+                if (state.diaries[iso]) { state.diaries[iso].photo = ''; state.diaries[iso].hasPhoto = true; }
+              }
+            }
+          }
+          await hydrateAndMigratePhotos();
+          applyPrefs();
+          saveState('백업 데이터를 성공적으로 복원했습니다.');
+          renderNav();
+          renderActiveView();
+        }, false);
+      } catch (e) {
+        showToast('JSON 파일을 읽는 중 오류가 발생했습니다.');
+      }
+      input.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function confirmResetSample() {
+    openConfirmModal('샘플 데이터로 복원', '현재 기록과 사진을 지우고 처음의 2027년 1월 샘플 기록 3건으로 되돌릴까요?', '샘플 복원', async () => {
+      await clearPhotosDB();
+      state = createSampleData();
+      await refreshBrowserStorageEstimate();
+      applyPrefs();
+      saveState('샘플 데이터로 복원했습니다.');
+      renderNav();
+      renderActiveView();
+    }, false);
+  }
+
+  function confirmResetAll() {
+    openConfirmModal('전체 데이터 초기화', '저장된 모든 일기, 사진, 일정, 건강, 가계부, 습관, 목표 기록이 삭제됩니다. 정말 초기화할까요?', '전체 삭제', async () => {
+      await clearPhotosDB();
+      state = {
+        settings: {
+          theme: state.settings.theme,
+          fontSize: state.settings.fontSize,
+          activeDate: '2027-01-01',
+          activeTab: 'today',
+          calYear: 2027,
+          calMonth: 1,
+          calMode: 'month',
+          healthChartMode: 'week',
+          ledgerMonth: '2027-01',
+          ledgerFilter: 'all',
+          habitMonth: '2027-01',
+          reflectMonth: '2027-01',
+          archiveMode: 'search'
+        },
+        diaries: {},
+        events: [],
+        health: {},
+        ledger: [],
+        habits: [],
+        habitLogs: {},
+        goals: GOAL_AREAS.map((area, i) => ({ id: 'g' + (i + 1), area, title: '', progress: 0, note: '' })),
+        reflections: {}
+      };
+      await refreshBrowserStorageEstimate();
+      saveState('모든 데이터를 초기화했습니다.');
+      renderNav();
+      renderActiveView();
+    }, true);
+  }
+
+  /* Expose handlers used in inline HTML */
+  Object.assign(window, {
+    toggleTheme, setFontSize, switchTab, setActiveDate, addDays,
+    updateDiaryField, updateDiaryText, updateDiaryTags, updateDiaryContent,
+    toggleTodo, updateTodoText, updateGratitude, toggleStar, handlePhotoUpload, removePhoto,
+    setCalMode, shiftCalMonth, openDayDetail, openEventModal, saveEvent, deleteEvent,
+    saveHealth, toggleHealthMed, adjustWater,
+    updateLedgerCatOptions, addLedgerItem, deleteLedgerItem,
+    addHabit, toggleHabit, deleteHabit,
+    updateGoal, updateGoalProgress, updateReflection,
+    renderSearchResults,
+    downloadBackup, restoreBackup, confirmResetSample, confirmResetAll,
+    closeModal, saveState
+  });
+
+  /* Safe Init — never leave a blank screen */
+  function safeInit() {
+    try {
+      applyPrefs();
+      renderNav();
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'view-' + (state.settings.activeTab || 'today'));
+      });
+      renderActiveView();
+    } catch (err) {
+      try {
+        const main = document.getElementById('view-today');
+        if (main) {
+          main.classList.add('active');
+          main.innerHTML = '<div class="card"><h2>2027 나의 나침반 다이어리</h2><p>브라우저 보안 설정으로 일부 저장 기능이 제한되었습니다. 새로고침하거나 일반 브라우저 창에서 열어 주세요.</p></div>';
+        }
+      } catch (e2) {}
+    }
+    try {
+      Promise.resolve(hydrateAndMigratePhotos()).catch(() => {});
+    } catch (e3) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', safeInit);
+  } else {
+    safeInit();
+  }
+})();
+</script>
+</body>
+</html>

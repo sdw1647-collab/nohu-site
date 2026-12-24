@@ -67,7 +67,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px 24px;
-      margin: 22px 0 82px; /* 다음 2027 핵심 카드의 -82px 겹침만큼 아래 여백 확보 */
+      margin: 22px 0 0; /* 아래 🎁 2027 무료 선물 배너와 22px 간격 (겹침 보정 여백은 마지막 배너가 가짐) */
       padding: 24px 26px;
       background:
         radial-gradient(420px 200px at 100% 0%, rgba(200, 138, 43, 0.2), transparent 65%),
@@ -111,15 +111,70 @@
     .corner-ai-banner .btn {
       flex: 0 0 auto;
     }
+    /* 🎁 2027 무료 선물 · 나의 나침반 다이어리 배너 (2026-12-24 신설) */
+    .corner-diary-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      margin: 22px 0 82px; /* 다음 2027 핵심 카드의 -82px 겹침만큼 아래 여백 확보 */
+      padding: 24px 26px;
+      background:
+        radial-gradient(420px 200px at 100% 0%, rgba(233, 194, 123, 0.26), transparent 65%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      border: 2px solid var(--navy-dark);
+      border-left: 8px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .corner-diary-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #142033;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+    .corner-diary-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .corner-diary-banner p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #e9eef5;
+    }
+    .corner-diary-banner .btn {
+      flex: 0 0 auto;
+    }
     @media (max-width: 680px) {
       .corner-card .btn {
         min-height: 54px;
       }
       .corner-ai-banner {
-        margin: 22px 0 78px; /* 모바일 -78px 겹침 보정 */
+        margin: 22px 0 0;
         padding: 20px 16px;
       }
       .corner-ai-banner .btn {
+        width: 100%;
+        min-height: 54px;
+      }
+      .corner-diary-banner {
+        margin: 22px 0 78px; /* 모바일 -78px 겹침 보정 */
+        padding: 20px 16px;
+      }
+      .corner-diary-banner .btn {
         width: 100%;
         min-height: 54px;
       }
@@ -365,6 +420,16 @@
           </div>
           <a class="btn btn-gold" href="easy-ai.html?v=20261224-ai1">🤖 시니어 쉬운 AI 코너 열기 (첫 4편) →</a>
         </div>
+
+        <!-- 🎁 신규 · 2027 무료 선물 · 나의 나침반 다이어리 (2026-12-24 신설) -->
+        <div class="corner-diary-banner">
+          <div class="corner-ai-copy">
+            <span class="corner-diary-tag">🎁 신규 · 2027 무료 선물</span>
+            <h3>🎁 2027 무료 선물 · 나의 나침반 다이어리</h3>
+            <p>일기·감사 3줄·건강·가계부·습관·연간 목표·2027 공휴일 달력까지 광고 없이 평생 무료! 기록은 내 휴대폰·PC 안에만 저장돼요. (매달 말일 JSON 백업 한 번씩!)</p>
+          </div>
+          <a class="btn btn-gold" href="2027-compass-diary.html" target="_blank" rel="noopener">🎁 2027 무료 다이어리 열기 →</a>
+        </div>
       </div>
     </section>
 
@@ -562,7 +627,7 @@
 
   <script src="assets/js/data.js?v=20261224-ai1"></script>
   <script src="assets/js/app.js?v=20261224-ai1"></script>
-  <script src="assets/js/site-search.js?v=20261224-ai1"></script>
+  <script src="assets/js/site-search.js?v=20261224-diary1"></script>
   <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
