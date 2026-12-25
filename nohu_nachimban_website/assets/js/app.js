@@ -835,12 +835,28 @@
   }
 
   // 10-1) 생활금융·사기 예방 페이지(safety.html): 알짜 생활금융 혜택 & 금융피해 사례·예방법 카드 목록
+  //  2026-12-26: RULES_MASTER 15장 「생활법률 6개 카테고리」 — 카드의 lawCategory로 동적 서브 탭을 만들고
+  //  글이 1편 이상 있는 카테고리 버튼만 자동 표시합니다(0건 카테고리는 화면에 노출하지 않음).
   const SAFETY_CATEGORY_ORDER = ['생활금융·실질경제', '사기·피싱 예방'];
+  const SAFETY_LAW_ORDER = [
+    '금융사기·보이스피싱',
+    '소비자·금전거래',
+    '집·부동산·이웃',
+    '가족·상속·증여',
+    '교통·운전·생활안전',
+    '일·연금·복지 권리',
+    '생활금융·혜택',
+  ];
+
+  function safetyLawCategory(item) {
+    return item.lawCategory || item.category || '기타';
+  }
 
   function safetyCaseCardHtml(item) {
     const isFinance = item.category === '생활금융·실질경제';
     const pillClass = isFinance ? 'pill-gold' : 'pill-navy';
     const tipLabel = isFinance ? '챙기는 법' : '예방법';
+    const lawLabel = safetyLawCategory(item);
     const typeBadge = item.type
       ? `<span class="pill pill-type">${esc(item.type)}</span>`
       : '';
@@ -851,7 +867,7 @@
     return `
       <article class="list-card safety-case-card${isFinance ? ' is-finance' : ''}">
         <div class="list-card-meta">
-          <span class="pill ${pillClass}">${esc(item.category)}</span>
+          <span class="pill ${pillClass}">${esc(lawLabel)}</span>
           ${typeBadge}
         </div>
         <h3>${esc(item.title)}</h3>
@@ -872,21 +888,21 @@
     const filterWrap = document.getElementById('safetyCaseFilters');
     const countEl = document.getElementById('safetyCaseCount');
 
-    const extraCats = [...new Set(cases.map((c) => c.category))].filter(
-      (cat) => !SAFETY_CATEGORY_ORDER.includes(cat)
-    );
-    const categories = [
-      '전체',
-      ...SAFETY_CATEGORY_ORDER.filter((cat) => cases.some((c) => c.category === cat)),
-      ...extraCats,
+    const presentLawCats = [...new Set(cases.map(safetyLawCategory))];
+    const lawCats = [
+      ...SAFETY_LAW_ORDER.filter((cat) => presentLawCats.includes(cat)),
+      ...presentLawCats.filter((cat) => !SAFETY_LAW_ORDER.includes(cat)),
     ];
+    // 글(카드)이 1편 이상 있는 카테고리만 버튼으로 표시 — 0건 카테고리는 절대 노출하지 않음
+    const categories = ['전체', ...lawCats.filter((cat) => cases.some((c) => safetyLawCategory(c) === cat))];
     let activeCat = '전체';
 
     function update() {
       const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
       const filtered = cases.filter((c) => {
-        const catOk = activeCat === '전체' || c.category === activeCat;
-        const textBlob = [c.title, c.method, c.tip, c.category, c.type, c.source, ...(c.keywords || [])]
+        const lawCat = safetyLawCategory(c);
+        const catOk = activeCat === '전체' || lawCat === activeCat;
+        const textBlob = [c.title, c.method, c.tip, c.category, lawCat, c.type, c.source, ...(c.keywords || [])]
           .join(' ')
           .toLowerCase();
         const queryOk = !q || textBlob.includes(q);
@@ -894,9 +910,13 @@
       });
       if (countEl) {
         if (activeCat === '전체') {
-          const finCount = filtered.filter((c) => c.category === '생활금융·실질경제').length;
-          const scamCount = filtered.filter((c) => c.category === '사기·피싱 예방').length;
-          countEl.textContent = `총 ${filtered.length}건 — 생활금융·실질경제 ${finCount}건 · 사기·피싱 예방 ${scamCount}건`;
+          const parts = lawCats
+            .map((cat) => [cat, filtered.filter((c) => safetyLawCategory(c) === cat).length])
+            .filter(([, n]) => n > 0)
+            .map(([cat, n]) => `${cat} ${n}건`);
+          countEl.textContent = parts.length
+            ? `총 ${filtered.length}건 — ${parts.join(' · ')}`
+            : `총 ${filtered.length}건`;
         } else {
           countEl.textContent = `‘${activeCat}’ ${filtered.length}건`;
         }
@@ -912,7 +932,7 @@
     if (filterWrap) {
       filterWrap.innerHTML = categories
         .map((cat) => {
-          const count = cat === '전체' ? cases.length : cases.filter((c) => c.category === cat).length;
+          const count = cat === '전체' ? cases.length : cases.filter((c) => safetyLawCategory(c) === cat).length;
           const label = `${cat} (${count})`;
           return `
             <button
