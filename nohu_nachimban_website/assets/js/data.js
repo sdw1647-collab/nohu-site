@@ -865,12 +865,12 @@ window.NOHU_DATA = {
     {
       id: 'p16',
       day: '토요일',
-      mood: '추운 아침, 우정 한 잔',
-      title: '#16 Lean on Me',
-      artist: 'Bill Withers',
-      year: '1972',
-      story: "1972년 미국 빌보드 Hot 100 1위에 오른 빌 위더스의 대표곡이에요. 웨스트버지니아의 작은 탄광 마을 슬랩포크(Slab Fork) 출신인 그가 LA로 이주한 뒤 작은 전기 피아노 건반을 오르내리다, 고향 이웃들이 서로 기대어 살던 온기를 떠올리며 만들었지요. 추운 겨울 아침, '기대어 쉴 수 있는 친구'를 생각나게 하는 노래입니다.",
-      youtubeUrl: 'https://www.youtube.com/watch?v=gOZgo8gMIoM',
+      mood: '추운 아침, 신나는 디스코',
+      title: '#16 Dancing Queen',
+      artist: 'ABBA',
+      year: '1976',
+      story: "스웨덴 4인조 그룹 아바(ABBA)가 1976년 발표한 대표 히트곡이에요. 그해 6월 스웨덴 국왕 칼 16세 구스타프와 실비아 왕비의 결혼 전야제 갈라 콘서트에서 처음 선보여 화제가 됐고, 1977년 아바 최초이자 유일한 미국 빌보드 Hot 100 1위에 올랐지요.",
+      youtubeUrl: 'https://www.youtube.com/watch?v=xFrGuyw1V8s',
     },
     {
       id: 'p15',

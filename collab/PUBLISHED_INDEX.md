@@ -131,7 +131,7 @@
 
 | 회차 | 곡명 | 아티스트 | 발매연도 | 요일 (공유일) | YouTube 링크 |
 | --- | --- | --- | --- | --- | --- |
-| #16 (p16) | Lean on Me | Bill Withers | 1972 | 토요일 (2026-12-26) | https://www.youtube.com/watch?v=gOZgo8gMIoM |
+| #16 (p16) | Dancing Queen | ABBA | 1976 | 토요일 (2026-12-26) | https://www.youtube.com/watch?v=xFrGuyw1V8s |
 | #15 (p15) | Mary's Boy Child / Oh My Lord | Boney M. | 1978 | 금요일 (2026-12-25) | https://www.youtube.com/watch?v=cmm1gt_2SkQ |
 | #14 (p14) | Happy Xmas (War Is Over) | John Lennon & Yoko Ono | 1971 | 목요일 (2026-12-24) | https://www.youtube.com/watch?v=g_kj60DIq2M |
 | #13 (p13) | If | Bread | 1971 | 수요일 (2026-12-23) | https://www.youtube.com/watch?v=sp4efed38ik |
