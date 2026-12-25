@@ -133,6 +133,27 @@
     background: rgba(200, 157, 70, 0.25);
   }
 
+  /* ← 홈으로 버튼 (2026-12-26): 홈 화면 앱(standalone)에서도 홈페이지로 돌아가기 */
+  .home-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(200, 157, 70, 0.18);
+    border: 1px solid rgba(200, 157, 70, 0.6);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.4;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .home-pill-btn:hover { background: var(--gold); color: var(--green-deep); }
+  .home-pill-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
   /* Viewport stage */
   .stage-wrap {
     flex: 1;
@@ -1342,6 +1363,8 @@
   <!-- Top brand & presenter timer bar -->
   <header class="top-strip">
     <div class="top-brand">
+      <a class="home-pill-btn" href="index.html" aria-label="노후 나침반 홈으로 돌아가기">← 홈으로</a>
+      <span aria-hidden="true" style="opacity:0.35;font-weight:400;">|</span>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="10" stroke="#C89D46" stroke-width="2"/>
         <polygon points="12,5 15,12 12,19 9,12" fill="#C89D46"/>

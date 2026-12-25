@@ -359,6 +359,27 @@
   }
   .icon-pill-btn:hover { background: var(--bg-soft); }
   .icon-pill-btn svg { width: 16px; height: 16px; }
+  /* ← 홈으로 버튼 (2026-12-26): 홈 화면 앱(standalone)에서도 홈페이지로 돌아가기 */
+  .home-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    font-size: 0.8em;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1.4;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .home-pill-btn:hover { background: var(--navy-light); border-color: var(--navy-light); }
+  [data-theme="dark"] .home-pill-btn { color: #14181D; }
+  .home-pill-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
   /* Content */
   .content {
@@ -1178,6 +1199,8 @@
     .bottom-nav { display: block; }
     .mobile-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--navy); color: #fff; flex-shrink: 0; }
     .topbar { padding: 8px 32px 8px 12px; }
+    .topbar-left .mobile-brand-mark { display: none; }
+    .home-pill-btn { padding: 5px 10px; font-size: 0.74em; }
     .content { padding: 14px 12px 28px; }
     .grid-2, .grid-3, .gallery-grid, .year-grid { grid-template-columns: 1fr; }
     .week-grid { grid-template-columns: 1fr; }
@@ -1373,6 +1396,7 @@
   <div class="main-wrap">
     <header class="topbar">
       <div class="topbar-left">
+        <a class="home-pill-btn" href="index.html" aria-label="노후 나침반 홈으로 돌아가기">← 홈으로</a>
         <div class="mobile-brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="9"></circle>

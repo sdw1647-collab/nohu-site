@@ -151,11 +151,32 @@
     .btn-blog { background: #0F2942; color: #fff; }
     .btn-buddy { background: #1D4ED8; color: #fff; }
     .btn-home { background: #e2e8f0; color: #0F2942; }
+    /* ← 홈으로 버튼 (2026-12-26): 홈 화면 앱(standalone)에서도 홈페이지로 돌아가기 */
+    .home-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .home-pill:hover { background: rgba(255,255,255,0.28); }
+    .home-pill:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    @media print { .home-pill { display: none !important; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
+      <a class="home-pill" href="index.html" aria-label="노후 나침반 홈으로 돌아가기">← 홈으로</a>
       <div class="badge">기준 확인일 2026-12-23 · 노후 나침반 6탭 요약</div>
       <h1>보험사 조사 서류 서명 전 점검 기준 8선</h1>
       <p>서명 전 범위 확인 후 판단하세요. 과장 없이 공식 규정과 실전 대응 문구만 담았습니다.</p>

@@ -497,6 +497,10 @@ body.video-mode .vnotice{display:block}
 .bar button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .bar button:disabled{opacity:.35;cursor:not-allowed}
 .bar button[aria-pressed="true"],.bar button.on{background:var(--hl);border-color:var(--hl);color:var(--navy)}
+/* ← 홈으로 링크 (2026-12-26): 홈 화면 앱(standalone)에서도 홈페이지로 돌아가기 */
+.bar a.bar-home{flex:none;display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid rgba(254,240,138,.65);background:rgba(254,240,138,.14);color:var(--hl);border-radius:9px;padding:8px 12px;font-size:14px;font-weight:800;line-height:1.1;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.bar a.bar-home:hover{background:var(--hl);color:var(--navy)}
+.bar a.bar-home:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .counter{flex:none;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;min-width:58px;text-align:center}
 .counter b{color:var(--hl);font-size:18px}
 .pbar{flex:1;min-width:60px;height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
@@ -564,6 +568,7 @@ body.video-mode .vnotice{display:block}
   .notes{position:fixed;left:10px;right:10px;bottom:84px;font-size:13px;padding:10px 14px}
   .bar{flex-wrap:wrap;justify-content:center;gap:6px;padding:7px 8px;min-height:0}
   .bar button{padding:7px 9px;font-size:13px}
+  .bar a.bar-home{padding:7px 9px;font-size:13px}
   .counter{min-width:46px;font-size:13px}
   .pbar{flex:1 1 100%;order:10;height:7px}
   .toc-list{grid-template-columns:1fr}
@@ -1187,6 +1192,7 @@ body.video-mode .vnotice{display:block}
 
   <!-- ===== Control bar ===== -->
   <nav class="bar" id="bar" aria-label="발표 조작">
+    <a class="bar-home" href="index.html" aria-label="노후 나침반 홈으로 돌아가기">← 홈으로</a>
     <button type="button" id="btnToc" aria-keyshortcuts="O">☰ 목차</button>
     <button type="button" id="btnPrev" aria-label="이전 슬라이드">◀ 이전</button>
     <span class="counter" aria-live="polite"><b id="cur">1</b> / <span id="total">13</span></span>
