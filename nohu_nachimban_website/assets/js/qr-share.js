@@ -7,13 +7,15 @@
  * - 누르면 QR 안내 카드 모달이 열립니다. 100% 저장소 안 파일만 사용(외부 요청 0건).
  *   · 안내 카드 저장 / 기본 QR 저장 / 주소 복사 / 닫기
  * - info.html의 #qr-share 코너에 있는 '안내 카드 저장 · 기본 QR 저장 · 홈페이지 주소 복사'도 함께 동작합니다.
+ * - QR 한가운데 황금 나침반 로고(compass-emblem.png) 배지가 들어간 이미지(v=20261225-logo)를 씁니다.
  */
 (function () {
   'use strict';
 
   var SITE_URL = 'https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/';
-  var CARD_SRC = 'assets/img/nohu-nachimban-qr-card.png';
-  var PLAIN_SRC = 'assets/img/nohu-nachimban-qr-plain.png';
+  // 2026-12-25: QR 한가운데 나침반 로고를 넣은 새 이미지(?v=20261225-logo)로 교체
+  var CARD_SRC = 'assets/img/nohu-nachimban-qr-card.png?v=20261225-logo';
+  var PLAIN_SRC = 'assets/img/nohu-nachimban-qr-plain.png?v=20261225-logo';
   var CARD_DL = '노후나침반-홈페이지-QR카드.png';
   var PLAIN_DL = '노후나침반-기본-QR.png';
   var COPIED_TEXT = '복사됐어요!';
