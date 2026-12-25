@@ -863,6 +863,10 @@
     const guideLink = item.guideUrl
       ? `<a class="btn btn-gold" style="align-self: flex-start;" href="${esc(item.guideUrl)}">${esc(item.guideLabel || '자세히 보기')}</a>`
       : '';
+    // 2026-12-26 — 대표 카드 카툰(선택 필드 thumb). thumb 없는 카드는 기존과 100% 동일하게 렌더링
+    const thumbHtml = item.thumb
+      ? `<img class="safety-case-thumb" src="${esc(item.thumb)}" alt="${esc(item.thumbAlt || item.title)}" width="800" height="450" loading="lazy" decoding="async" />`
+      : '';
 
     return `
       <article class="list-card safety-case-card${isFinance ? ' is-finance' : ''}">
@@ -870,6 +874,7 @@
           <span class="pill ${pillClass}">${esc(lawLabel)}</span>
           ${typeBadge}
         </div>
+        ${thumbHtml}
         <h3>${esc(item.title)}</h3>
         <p class="safety-case-desc">${esc(item.method)}</p>
         <p class="safety-case-tip"><strong>${tipLabel}</strong> ${esc(item.tip)}</p>

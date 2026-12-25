@@ -455,6 +455,23 @@
     return o;
   }
 
+  // 2026-12-26 — 검색 결과 왼쪽 40×40 썸네일/아이콘: thumb가 있으면 실제 카툰 그림, 없으면 카테고리 색 배지 + 이모지
+  function guideVisual(g) {
+    var u = String(g.url || '');
+    var t = String(g.title || '');
+    if (u.indexOf('easy-ai.html') === 0) return { icon: '🤖', tone: 'purple' };
+    if (u === 'health.html' || t.indexOf('건강') !== -1) return { icon: '🏥', tone: 'green' };
+    if (u.indexOf('pension') !== -1 || t.indexOf('연금') !== -1) return { icon: '💰', tone: 'gold' };
+    return { icon: '📝', tone: 'navy' };
+  }
+
+  function safetyVisual(c) {
+    if (c.thumb) return { thumb: c.thumb, icon: '⚖️', tone: 'green' };
+    var law = String(c.lawCategory || '');
+    if (law.indexOf('혜택') !== -1) return { icon: '💰', tone: 'gold' };
+    return { icon: '⚖️', tone: 'green' };
+  }
+
   function buildIndex() {
     var d = getData();
     var items = [];
@@ -476,11 +493,14 @@
           })
           .join(' ');
       }
+      var gv = guideVisual(g);
       items.push(
         makeItem({
           type: 'guide',
           order: i,
           badge: g.badge || '가이드',
+          icon: gv.icon,
+          tone: gv.tone,
           title: g.title,
           url: g.url,
           meta: g.meta || '',
@@ -512,6 +532,8 @@
           type: 'shorts',
           order: i,
           badge: '쇼츠',
+          icon: '🎬',
+          tone: 'purple',
           title: s.title,
           url: url || 'shorts.html',
           meta: [s.category || '', s.duration || ''].filter(Boolean).join(' · '),
@@ -526,11 +548,15 @@
     // 3-3. 생활금융·사기 예방 카드 (SAFETY_CASES)
     safeArr(d.SAFETY_CASES).forEach(function (c, i) {
       if (!c || !c.title) return;
+      var sv = safetyVisual(c);
       items.push(
         makeItem({
           type: 'safety',
           order: i,
           badge: '생활금융',
+          thumb: sv.thumb || '',
+          icon: sv.icon,
+          tone: sv.tone,
           title: c.title,
           url: 'safety.html#cases',
           meta: [c.category || '', c.type || ''].filter(Boolean).join(' · '),
@@ -551,6 +577,8 @@
           type: 'blog',
           order: i,
           badge: '블로그',
+          icon: '📝',
+          tone: 'gold',
           title: p.title,
           url: url,
           meta: [p.category || '', p.date || ''].filter(Boolean).join(' · '),
@@ -571,6 +599,8 @@
           type: 'oldpop',
           order: i,
           badge: '올드팝',
+          icon: '🎧',
+          tone: 'purple',
           title: o.title,
           url: url,
           meta: [o.artist || '', o.year || '', o.day || '', o.mood || ''].filter(Boolean).join(' · '),
@@ -809,13 +839,22 @@
     }
     var target = it.external ? ' target="_blank" rel="noopener noreferrer"' : '';
     var meta = it.meta ? '<span class="ss-item-meta">' + esc(it.meta) + '</span>' : '';
+    var thumb;
+    if (it.thumb) {
+      thumb = '<span class="ss-item-thumb"><img class="ss-thumb-img" src="' + esc(it.thumb) + '" alt="" width="40" height="40" loading="lazy" decoding="async" /></span>';
+    } else {
+      thumb = '<span class="ss-item-thumb ss-thumb-tone-' + esc(it.tone || 'navy') + '" aria-hidden="true">' + esc(it.icon || '🔎') + '</span>';
+    }
     return (
       '<li>' +
         '<a class="ss-item" href="' + esc(it.url) + '"' + target + ' data-ss-result>' +
-          '<span class="ss-item-top"><span class="ss-badge ss-badge-' + esc(it.type) + '">' + esc(it.badge) + '</span></span>' +
-          '<span class="ss-item-title">' + highlight(it.title, tokens) + '</span>' +
-          meta +
-          snippet +
+          thumb +
+          '<span class="ss-item-body">' +
+            '<span class="ss-item-top"><span class="ss-badge ss-badge-' + esc(it.type) + '">' + esc(it.badge) + '</span></span>' +
+            '<span class="ss-item-title">' + highlight(it.title, tokens) + '</span>' +
+            meta +
+            snippet +
+          '</span>' +
         '</a>' +
       '</li>'
     );
