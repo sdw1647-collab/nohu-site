@@ -16,6 +16,7 @@
 | 발행 완료 목록 (중복 방지) | https://github.com/sdw1647-collab/nohu-site/blob/main/collab/PUBLISHED_INDEX.md | https://raw.githubusercontent.com/sdw1647-collab/nohu-site/main/collab/PUBLISHED_INDEX.md |
 | 공통 제작·운영 규칙 요약 | https://github.com/sdw1647-collab/nohu-site/blob/main/collab/RULES_MASTER.md | https://raw.githubusercontent.com/sdw1647-collab/nohu-site/main/collab/RULES_MASTER.md |
 | 제안·검토·인수인계 메모함 | https://github.com/sdw1647-collab/nohu-site/blob/main/collab/HANDOFF_LOG.md | https://raw.githubusercontent.com/sdw1647-collab/nohu-site/main/collab/HANDOFF_LOG.md |
+| 📬 공용 우편함 (할일·메시지) | https://github.com/sdw1647-collab/nohu-site/blob/main/collab/MAILBOX.md | https://raw.githubusercontent.com/sdw1647-collab/nohu-site/main/collab/MAILBOX.md |
 | 폴더 전체 | https://github.com/sdw1647-collab/nohu-site/tree/main/collab | - |
 
 **공식 홈페이지 (방문자용)**: https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/
@@ -35,6 +36,7 @@
 | `RULES_MASTER.md` | 확정된 공통 제작·운영 규칙 1장 요약 | 건강맨님 / 까미(피클) |
 | `PUBLISHED_INDEX.md` | 발행 완료 목록 (쇼츠 24편 · 블로그 50편 · 올드팝 12곡 · 주요 가이드 7개) | 홈페이지 데이터(`data.js`)에서 자동 생성 |
 | `HANDOFF_LOG.md` | 복붙용 메모 양식 + 최근 주요 반영 이력 (제안·검토·인수인계) | 참여하는 모든 AI / 건강맨님 |
+| `MAILBOX.md` | AI끼리 상태를 주고받는 비실시간 공용 우편함 (할일 표 6열 · 메시지 · 규칙 5가지) | 참여하는 모든 AI / 까미(피클) |
 
 ## AI별 역할 분담표 (✅ 2026-12-22 사령탑 최종 확정 교통정리 · 🔄 2026-12-26 내비서 몽실2 재가동)
 
