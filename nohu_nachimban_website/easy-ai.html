@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🤖 시니어 쉬운 AI — 말로 묻고 사진으로 확인하는 5070 첫걸음 | 노후 나침반</title>
-  <meta name="description" content="어려운 말 없이 말로 물어보고 사진으로 확인하는 5070 시니어 첫걸음 AI 코너입니다. 안전 수칙 3가지와 함께 말로 물어보는 AI 3분 입문, 냉장고 사진으로 저녁 메뉴 묻기, 자녀 목소리를 흉내 내는 AI 딥페이크 보이스피싱 1초 구별법, 처방전·약봉지·고지서 사진을 가리고 찍어 쉽게 풀어 보는 방법을 복사해서 바로 쓰는 질문 예시와 함께 안내합니다." />
+  <meta name="description" content="어려운 말 없이 말로 물어보고 사진으로 확인하는 5070 시니어 첫걸음 AI 코너입니다. 안전 수칙 3가지와 알짜 8편 — 말로 물어보는 AI 입문, 냉장고 사진으로 저녁 메뉴 묻기, AI 딥페이크 보이스피싱 1초 구별법, 처방전·약봉지·고지서 가려 찍어 쉽게 풀기, 병원 다녀와 말로 10초 요약·가족 카톡 정리, 하루 나들이 동선표 짜기, 경조사·명절 인사말·답장 쓰기, AI가 엉뚱한 소리 할 때 잡아내는 확인법 3가지를 복사해서 바로 쓰는 질문 예시와 함께 안내합니다." />
   <link rel="canonical" href="https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-ai.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/easy-ai.html" />
   <meta property="og:title" content="🤖 시니어 쉬운 AI — 말로 묻고 사진으로 확인하는 5070 첫걸음 | 노후 나침반" />
-  <meta property="og:description" content="어려운 말 없이, 말로 물어보고 사진으로 확인하는 5070 첫걸음. 안전 수칙 3가지와 첫 알짜 4편을 큰 글씨·단계별로 안내합니다." />
+  <meta property="og:description" content="어려운 말 없이, 말로 물어보고 사진으로 확인하는 5070 첫걸음. 안전 수칙 3가지와 알짜 8편을 큰 글씨·단계별로 안내합니다." />
   <script>
     (function () {
       try {
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261226-7" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261226-8" />
   <!-- 🧭 홈 화면 아이콘·앱 이름 (2026-12-25) -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261225-icon" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261225-icon" />
@@ -144,6 +144,25 @@
     .ai-episode#document-photo {
       border-top-color: var(--gold);
     }
+    .ai-episode#hospital-memo {
+      border-top-color: var(--green);
+    }
+    .ai-episode#trip-plan {
+      border-top-color: var(--gold-dark);
+    }
+    .ai-episode#ai-factcheck {
+      border-top-color: var(--danger);
+    }
+    /* 2026-12-26 — 새 편 05~08 카드 상단 16:9 오리지널 일러스트 1컷 */
+    .ai-ep-thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--gold-soft);
+      border-bottom: 1px solid var(--border);
+    }
     .ai-ep-head {
       display: flex;
       flex-wrap: wrap;
@@ -173,6 +192,15 @@
     }
     .ai-episode#document-photo .ai-ep-badge {
       background: var(--gold-dark);
+    }
+    .ai-episode#hospital-memo .ai-ep-badge {
+      background: var(--green);
+    }
+    .ai-episode#trip-plan .ai-ep-badge {
+      background: var(--gold-dark);
+    }
+    .ai-episode#ai-factcheck .ai-ep-badge {
+      background: var(--danger);
     }
     .ai-ep-title {
       flex: 1 1 260px;
@@ -286,6 +314,15 @@
     }
     .ai-episode#document-photo .ai-step-num {
       background: var(--gold-dark);
+    }
+    .ai-episode#hospital-memo .ai-step-num {
+      background: var(--green);
+    }
+    .ai-episode#trip-plan .ai-step-num {
+      background: var(--gold-dark);
+    }
+    .ai-episode#ai-factcheck .ai-step-num {
+      background: var(--danger);
     }
     .ai-step-text {
       flex: 1 1 auto;
@@ -559,7 +596,7 @@
         <p>어려운 말 없이, 말로 물어보고 사진으로 확인하는 5070 첫걸음</p>
         <div class="hero-actions" style="margin-top: 18px;">
           <a class="btn btn-gold" href="#safety-first">안전 수칙 3가지 먼저 보기 ↓</a>
-          <a class="btn btn-outline-light" href="#episodes">첫 알짜 4편 보기 ↓</a>
+          <a class="btn btn-outline-light" href="#episodes">알짜 8편 보기 ↓</a>
         </div>
       </div>
     </section>
@@ -593,17 +630,21 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">오늘 바로 따라 해 보는 4편</span>
-            <h2 class="section-title" id="aiEpisodesTitle">첫 알짜 4편</h2>
+            <span class="section-kicker">오늘 바로 따라 해 보는 8편</span>
+            <h2 class="section-title" id="aiEpisodesTitle">알짜 8편</h2>
             <p class="section-sub">큰 번호 순서대로 천천히 따라 해 보세요. 질문 예시 옆의 <strong>📋 복사하기</strong>를 누르면 그대로 AI 앱에 붙여넣어 쓸 수 있어요. 제목을 누르면 접었다 펼 수 있습니다.</p>
           </div>
         </div>
 
-        <nav class="ai-toc" aria-label="첫 알짜 4편 바로가기">
+        <nav class="ai-toc" aria-label="알짜 8편 바로가기">
           <a href="#voice-ai">🎙️ 1편 말로 묻기</a>
           <a href="#fridge-photo">🧊 2편 냉장고 사진</a>
           <a href="#deepfake-scam">📞 3편 딥페이크 목소리</a>
           <a href="#document-photo">🧾 4편 약봉지·고지서</a>
+          <a href="#hospital-memo">🏥 5편 병원 메모 정리</a>
+          <a href="#trip-plan">🚆 6편 나들이 동선표</a>
+          <a href="#warm-message">💌 7편 인사말·답장</a>
+          <a href="#ai-factcheck">🔎 8편 AI 확인법</a>
         </nav>
 
         <div class="ai-episode-list">
@@ -813,6 +854,241 @@
             </div>
           </article>
 
+          <!-- 편 05 -->
+          <article class="ai-episode" id="hospital-memo" aria-labelledby="hospital-memo-title">
+            <img class="ai-ep-thumb" src="assets/img/easy-ai/easy-ai-05-memo.webp" alt="식탁에서 60대 부부가 스마트폰의 마이크 버튼을 보며 수첩에 메모를 정리하는 따뜻한 잉크 일러스트" width="800" height="450" loading="lazy" decoding="async" />
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 05</span>
+              <h3 class="ai-ep-title" id="hospital-memo-title">병원·약국 다녀온 날, 말로 10초 요약·가족 카톡 정리하기</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="hospital-memo-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="hospital-memo-body">
+              <div class="ai-mean">
+                <span class="ai-label">쉬운 설명</span>
+                <p>병원에 다녀오면 “의사 선생님이 뭐라고 하셨더라?” 하고 까먹기 쉬워요. 스마트폰에 대고 <strong>오늘 들은 것을 10초만 말하면</strong>, AI가 “먹는 약·먹는 시간·다음 진료일·조심할 것”으로 깔끔하게 정리해 줘요. 그 정리를 그대로 복사해 <strong>가족 카톡방에 보내면</strong> 끝이에요.</p>
+              </div>
+
+              <div class="ai-redact" role="note" aria-labelledby="hospitalRedactTitle">
+                <p class="ai-redact-title" id="hospitalRedactTitle">⚠️ 말하거나 적지 말아야 할 것</p>
+                <p class="ai-redact-sub">아래 내용은 AI에게 <strong>말하거나 사진으로 보내지 마세요.</strong> 빼고 말해도 정리하는 데는 아무 문제 없어요.</p>
+                <ul class="ai-redact-list">
+                  <li>환자 실명</li>
+                  <li>전화번호</li>
+                  <li>주민등록번호</li>
+                  <li>병원 예약번호</li>
+                  <li>바코드·환자번호</li>
+                </ul>
+              </div>
+
+              <h4 class="ai-subhead">3단계 따라하기</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>10초만 말하기</strong> — 병원·약국에서 들은 것을 스마트폰 마이크에 대고 “오늘 병원 다녀왔어요. 약을 아침·저녁으로 바꿨어요. 다음 진료는 다음 달 둘째 주 화요일이래요”처럼 편하게 말해요. 이름·전화번호·예약번호는 빼고 말해요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>가족 카톡용으로 정리 부탁하기</strong> — “가족 카톡에 보낼 수 있게 오늘 들은 것, 먹는 약, 다음 진료일, 조심할 것으로 나눠 세 줄만 정리해 줘”라고 부탁해요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>복사해서 보내고 원본과 맞춰 보기</strong> — 나온 글을 복사해 가족 단톡방에 붙여넣고, 처방전·약봉투에 적힌 약 이름·횟수와 한 번 더 맞춰 봐요.</div>
+                </li>
+              </ol>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 3개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">오늘 병원에서 들은 내용을 가족 카톡에 보낼 수 있게 세 줄로 정리해 줘. 먹는 약과 다음 진료일이 꼭 들어가게 해 줘.</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="오늘 병원에서 들은 내용을 가족 카톡에 보낼 수 있게 세 줄로 정리해 줘. 먹는 약과 다음 진료일이 꼭 들어가게 해 줘.">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">약국에서 받은 약봉투를 보고 식전·식후, 하루 몇 번 먹는지, 조심해야 할 음식만 아주 쉽게 정리해 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="약국에서 받은 약봉투를 보고 식전·식후, 하루 몇 번 먹는지, 조심해야 할 음식만 아주 쉽게 정리해 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">이 설명을 초등학생도 알아듣게 쉬운 말로 다시 바꿔 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="이 설명을 초등학생도 알아듣게 쉬운 말로 다시 바꿔 줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-warn">
+                <p><strong>⚠️ 주의:</strong> AI 정리는 참고용이에요. <strong>약 이름·복용량·복용 시간</strong>은 꼭 처방전과 약사 안내를 따르세요. 이름·전화번호·병원 예약번호 같은 개인정보는 말하거나 사진으로 보내지 마세요.</p>
+                <p>기억이 가물가물하면 메모한 낱말 두세 개만 불러 줘도 좋아요. “잘 모르겠으면 저에게 되묻는 질문을 하나만 해 줘”라고 말해도 됩니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 편 06 -->
+          <article class="ai-episode" id="trip-plan" aria-labelledby="trip-plan-title">
+            <img class="ai-ep-thumb" src="assets/img/easy-ai/easy-ai-06-trip.webp" alt="기차표와 작은 나들이 지도를 펼쳐 놓고 미소 짓는 60대 부부의 부드러운 수채화 일러스트" width="800" height="450" loading="lazy" decoding="async" />
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 06</span>
+              <h3 class="ai-ep-title" id="trip-plan-title">기차·버스·명소 정보로 하루 나들이 동선표 쉽게 짜기</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="trip-plan-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="trip-plan-body">
+              <div class="ai-mean">
+                <span class="ai-label">쉬운 설명</span>
+                <p>나들이 계획을 세우려면 어디부터 가야 할지 막막할 때가 있어요. 가고 싶은 곳과 나가는 시간만 말해 주면, AI가 오전·점심·오후 순서로 <strong>하루 동선표</strong>를 표처럼 만들어 줘요. 60대 부부가 무리 없이 걷는 코스로 부탁하면 더 좋아요.</p>
+              </div>
+
+              <h4 class="ai-subhead">3단계 따라하기</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>언제·어디로·누구와 가는지 말하기</strong> — “대전에서 오전 9시에 나가서 기차로 한 시간 거리 작은 도시를 부부가 하루 다녀오려고 해요. 많이 걷지 않고 천천히 보고 싶어요.”</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>하루 동선표 부탁하기</strong> — “오전·점심·오후로 나눠서 이동 방법, 밥 먹을 곳, 볼거리, 앉아서 쉴 곳을 표처럼 짜 줘”라고 부탁해요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>공식 앱에서 첫차·막차·요금 다시 확인하기</strong> — AI가 알려 준 시간과 요금은 바뀔 수 있어요. 코레일(기차 예매 앱), 시외버스 예매 앱, 카카오맵·네이버지도에서 첫차·막차 시간과 실제 요금을 꼭 확인하세요.</div>
+                </li>
+              </ol>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 3개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">대전에서 기차로 한 시간 거리로 60대 부부가 하루 나들이를 가려고 해. 무리 없이 걷는 코스로 오전·점심·오후 동선표를 표처럼 짜 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="대전에서 기차로 한 시간 거리로 60대 부부가 하루 나들이를 가려고 해. 무리 없이 걷는 코스로 오전·점심·오후 동선표를 표처럼 짜 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">이 동선대로 다닐 때 첫차·막차 시간과 기차표 예매는 어디서 확인하는지 알려 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="이 동선대로 다닐 때 첫차·막차 시간과 기차표 예매는 어디서 확인하는지 알려 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">앉아서 쉴 수 있는 곳과 화장실이 가까운 곳도 같이 넣어 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="앉아서 쉴 수 있는 곳과 화장실이 가까운 곳도 같이 넣어 줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-warn">
+                <p><strong>⚠️ 꼭 확인:</strong> AI가 말한 <strong>첫차·막차·요금·운행 시간·명소 영업시간</strong>은 바뀔 수 있어요. 예매 전과 출발 전날 코레일·버스 회사 공식 앱과 카카오맵·네이버지도에서 꼭 다시 확인하세요.</p>
+                <p>비나 눈이 올 때를 대비해 “비 오면 실내에서 볼 곳으로 바꿔 줘”라고 미리 물어보면 좋아요.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 편 07 -->
+          <article class="ai-episode" id="warm-message" aria-labelledby="warm-message-title">
+            <img class="ai-ep-thumb" src="assets/img/easy-ai/easy-ai-07-message.webp" alt="따뜻한 차 한 잔과 스마트폰, 하트·편지 아이콘이 어우러진 밝은 플랫 일러스트" width="800" height="450" loading="lazy" decoding="async" />
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 07</span>
+              <h3 class="ai-ep-title" id="warm-message-title">경조사·명절·친구 단톡방 따뜻한 인사말·답장 3초 만에 쓰기</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="warm-message-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="warm-message-body">
+              <div class="ai-mean">
+                <span class="ai-label">쉬운 설명</span>
+                <p>경조사 축하, 위로, 명절 인사, 친구 단톡방 답장을 쓸 때 “어떻게 써야 하지?” 하고 멈칫할 때가 있어요. 누구에게 무슨 일로 보내는지만 말하면, AI가 <strong>내 마음이 담긴 인사말</strong>을 써 줘요. 말투를 <strong>존댓말·친근한 반말·짧게</strong> 중에서 골라 부탁하면 돼요.</p>
+              </div>
+
+              <h4 class="ai-subhead">3단계 따라하기</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>누구에게·무슨 일로 보내는지 말하기</strong> — “친구 아들 결혼식인데, 60대 친구 사이에서 보낼 축하 카톡이에요.”</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>말투 고르기</strong> — 존댓말 / 친근한 반말 / 짧게(한두 줄) 중에서 고르고, “따뜻하게”, “아주 격식 있게”처럼 느낌도 한마디 붙여요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>읽어 보고 내 말투로 고쳐 보내기</strong> — AI가 쓴 글을 그대로 보내지 말고, 내 관계와 마음에 맞게 한두 군데 고쳐서 보내요.</div>
+                </li>
+              </ol>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 3개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">친구 아들 결혼식 축하 카톡을 존댓말로 따뜻하게 두세 줄만 써 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="친구 아들 결혼식 축하 카톡을 존댓말로 따뜻하게 두세 줄만 써 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">친구가 시골로 이사를 갔어. 친근한 반말로 새 집에 잘 적응하라고 짧게 응원하는 답장 써 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="친구가 시골로 이사를 갔어. 친근한 반말로 새 집에 잘 적응하라고 짧게 응원하는 답장 써 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">설 명절 가족 단톡방에 올릴 인사말을 짧고 다정하게 써 줘. 건강 걱정하는 마음을 넣어 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="설 명절 가족 단톡방에 올릴 인사말을 짧고 다정하게 써 줘. 건강 걱정하는 마음을 넣어 줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-tip">
+                <p><strong>💡 팁:</strong> 마음에 안 들면 “더 짧게”, “조금 더 따뜻하게”, “격식 있게”라고 한 번 더 말하면 금방 다듬어져요. 조문·위로처럼 조심스러운 일은 “너무 가볍지 않게”라고 미리 말해 두세요.</p>
+                <p>보내기 전에 상대가 누구인지 꼭 확인하고, 병원비·법적 다툼처럼 민감한 집안 이야기는 AI에게 자세히 말하지 마세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 편 08 -->
+          <article class="ai-episode" id="ai-factcheck" aria-labelledby="ai-factcheck-title">
+            <img class="ai-ep-thumb" src="assets/img/easy-ai/easy-ai-08-factcheck.webp" alt="돋보기로 수첩과 달력을 꼼꼼히 확인하는 60대 시니어의 따뜻한 색연필 일러스트" width="800" height="450" loading="lazy" decoding="async" />
+            <div class="ai-ep-head">
+              <span class="ai-ep-badge">편 08</span>
+              <h3 class="ai-ep-title" id="ai-factcheck-title">AI가 엉뚱한 소리 할 때 1초 만에 잡아내는 확인법 3가지</h3>
+              <button type="button" class="ai-toggle" data-ai-toggle aria-expanded="true" aria-controls="ai-factcheck-body">접기 ▲</button>
+            </div>
+            <div class="ai-ep-body" id="ai-factcheck-body">
+              <div class="ai-mean">
+                <span class="ai-label">쉬운 설명</span>
+                <p>AI는 아주 그럴듯하게 <strong>틀린 말</strong>을 하기도 해요. 옆에서 “그건 아니지” 하고 알려 줄 사람이 없기 때문이에요. 아래 세 가지만 습관처럼 물어보면 엉뚱한 답을 곧바로 잡아낼 수 있어요.</p>
+              </div>
+
+              <h4 class="ai-subhead">1초 확인법 3가지</h4>
+              <ol class="ai-steps">
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">1</span>
+                  <div class="ai-step-text"><strong>출처와 날짜 묻기</strong> — “그 정보는 어디서 나온 거야? 공식 기관 이름과 확인한 날짜를 알려 줘.” 출처가 없거나 “대충 그럴 거예요”라고 하면 일단 믿지 마세요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">2</span>
+                  <div class="ai-step-text"><strong>공식 누리집·앱과 대조하기</strong> — 정부24, 국민연금공단, 국민건강보험공단, 질병관리청, 금융감독원, 지자체 누리집·앱 같은 공식 곳에서 같은 내용을 찾아보고, “이 공식 안내와 다른 부분이 있으면 알려 줘”라고 비교해요.</div>
+                </li>
+                <li>
+                  <span class="ai-step-num" aria-hidden="true">3</span>
+                  <div class="ai-step-text"><strong>건강·돈·법률은 공식 번호로 재확인하기</strong> — 몸에 들어가는 약·진료, 돈이 오가는 일, 법률 문제는 아래 공식 기관 번호로 꼭 다시 물어보세요. AI끼리 서로 다른 말을 해도 공식 기관 안내가 기준이에요.</div>
+                </li>
+              </ol>
+
+              <div class="ai-official">
+                <p class="ai-official-title">☎️ 건강·법률·돈이 걸리면 공식 기관 번호</p>
+                <ul>
+                  <li><strong>보건복지부 보건복지상담센터 129</strong> — 건강·복지 제도 상담</li>
+                  <li><strong>대한법률구조공단 132</strong> — 무료 법률상담</li>
+                  <li><strong>금융감독원 1332</strong> — 금융 민원·보이스피싱 상담</li>
+                  <li><strong>소비자상담센터 1372</strong> — 소비자 피해 상담</li>
+                </ul>
+                <p class="ai-official-src">출처: 각 기관 대표 누리집 안내(확인일 2026-12-26). 통화료는 거는 사람 부담인 번호가 있습니다.</p>
+              </div>
+
+              <h4 class="ai-subhead">복사해서 바로 쓰는 질문 예시 3개</h4>
+              <ul class="ai-examples">
+                <li class="ai-example">
+                  <p class="ai-example-text">그 정보는 어디서 확인한 거야? 공식 기관 이름과 날짜를 알려 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="그 정보는 어디서 확인한 거야? 공식 기관 이름과 날짜를 알려 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">방금 말한 내용 중에서 확실한 것과 아닐 수도 있는 것을 나눠서 알려 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="방금 말한 내용 중에서 확실한 것과 아닐 수도 있는 것을 나눠서 알려 줘">📋 복사하기</button>
+                </li>
+                <li class="ai-example">
+                  <p class="ai-example-text">이 약 복용법은 식품의약품안전처나 병원 공식 안내와 어떤 점이 다른지 알려 줘</p>
+                  <button type="button" class="ai-copy-btn" data-copy-text="이 약 복용법은 식품의약품안전처나 병원 공식 안내와 어떤 점이 다른지 알려 줘">📋 복사하기</button>
+                </li>
+              </ul>
+
+              <div class="ai-note ai-note-warn">
+                <p><strong>⚠️ 주의:</strong> 수치·날짜·법·약·세금처럼 틀리면 손해가 큰 내용은 AI 답을 참고만 하고 꼭 공식 기관·담당 의사·약사·세무사에게 다시 확인하세요. AI가 틀린 것을 자신 있게 말하는 경우가 있어요.</p>
+                <p>AI가 “맞아요”라고 해도 그 말만 믿지 말고, 공식 누리집에 적힌 원문을 내 눈으로 한 번 더 보세요.</p>
+              </div>
+            </div>
+          </article>
+
         </div>
 
         <div class="ai-next" aria-label="다음에 볼 코너">
@@ -861,14 +1137,14 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 노후 나침반. 모든 정보는 참고용이며 공식 기관 확인이 우선합니다.</span>
-        <span data-meta="lastUpdatedDate">기준일: 2026-12-24</span>
+        <span data-meta="lastUpdatedDate">기준일: 2026-12-26</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/data.js?v=20261226-7"></script>
-  <script src="assets/js/app.js?v=20261226-7"></script>
-  <script src="assets/js/site-search.js?v=20261226-7"></script>
+  <script src="assets/js/data.js?v=20261226-8"></script>
+  <script src="assets/js/app.js?v=20261226-8"></script>
+  <script src="assets/js/site-search.js?v=20261226-8"></script>
   <script src="assets/js/qr-share.js?v=20261225-logo"></script>
   <script>
     (function () {
