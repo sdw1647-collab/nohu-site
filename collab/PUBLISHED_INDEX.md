@@ -3,19 +3,20 @@
 - **기준일**: 2026-12-26 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
 - **셀프 체크**: 데이터 `lastUpdated`: 2026-12-26
-- **한 줄 요약**: 쇼츠 **32편** · 네이버 블로그 **56편** · 아침 올드팝 **16곡** · 주요 가이드 페이지 **17개**
+- **한 줄 요약**: 쇼츠 **33편** · 네이버 블로그 **56편** · 아침 올드팝 **16곡** · 주요 가이드 페이지 **17개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
 
-## 1. 유튜브 쇼츠 전체 (32편)
+## 1. 유튜브 쇼츠 전체 (33편)
 
 - 순서: `data.js`의 `SHORTS_LIST` 최신 배치 순서 그대로
-- 게시일: 유튜브 공개 시각을 한국 시간(Asia/Seoul) 날짜로 환산 (`s32`는 2026-12-26, `s31`은 2026-12-25, `s30`은 2026-12-24, `s27`·`s28`·`s29`는 2026-12-23, `s25`·`s26`·`s23`·`s24`는 2026-12-22 공개 확인분)
+- 게시일: 유튜브 공개 시각을 한국 시간(Asia/Seoul) 날짜로 환산 (`s33`·`s32`는 2026-12-26, `s31`은 2026-12-25, `s30`은 2026-12-24, `s27`·`s28`·`s29`는 2026-12-23, `s25`·`s26`·`s23`·`s24`는 2026-12-22 공개 확인분)
 - 링크: `https://www.youtube.com/shorts/{영상ID}`
 
 | ID | 제목 | 카테고리 | 게시일 | YouTube 링크 |
 | --- | --- | --- | --- | --- |
+| s33 | 상속 유류분, 이제 집 지분이 아니라 돈으로 받습니다 (2026 개정·1년·10년 기한) | 연금·세금·혜택 | 2026-12-26 | https://www.youtube.com/shorts/2blCyH1eBcw |
 | s32 | 고인 예금부터 빼면 상속포기 막힙니다 — 사후 1·3·6개월 순서 (과태료 5만 원·가산세 20%) | 연금·세금·혜택 | 2026-12-26 | https://www.youtube.com/shorts/fdfOtKkExhY |
 | s31 | 자녀인 척 전화 오면, 이 질문 하나만 하세요 | 생활금융·사기예방 | 2026-12-25 | https://www.youtube.com/shorts/_UAzpYbts5w |
 | s30 | “다음 세입자 구하면 보증금 줄게” 이 말 믿고 이사하면 안 됩니다 | 생활금융·사기예방 | 2026-12-24 | https://www.youtube.com/shorts/gM-3f7NEZhM |
@@ -49,7 +50,7 @@
 | s21 | 2026년 건강보험료 또 올랐다? 10가구 중 3가구, 평균 9만 5,860원 | 연금·세금·혜택 | 2026-12-13 | https://www.youtube.com/shorts/nTRgN_JXOYc |
 | s22 | 국민연금 10년 내면 기초연금보다 적다? 2026년 숫자로 확인 | 연금·세금·혜택 | 2026-12-13 | https://www.youtube.com/shorts/ryQ83hIMAI4 |
 
-**쇼츠 카테고리별 편수**: 연금·세금·혜택 11편 · 생활금융·사기예방 6편 · 기타 건강 5편 · 식단·약 3편 · 혈압·혈관 2편 · 관절·근력 2편 · 뇌·기억력 1편 · 치아·검진 1편 · 혈당·식습관 1편
+**쇼츠 카테고리별 편수**: 연금·세금·혜택 12편 · 생활금융·사기예방 6편 · 기타 건강 5편 · 식단·약 3편 · 혈압·혈관 2편 · 관절·근력 2편 · 뇌·기억력 1편 · 치아·검진 1편 · 혈당·식습관 1편
 
 ---
 
@@ -167,7 +168,7 @@
 | `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 10편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
 | `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 17건, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
 | `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 16곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
-| `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 32편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
+| `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 33편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 56편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
 | `monthly-check.html` | 🗓️ 이달의 꼭 챙길 일 (월간 체크리스트) | 2026년 12월 기본 선택, 1~12월 월별 핵심 할 일 5가지(체크박스·확인 시기·관련 링크), 2026년 12월·2027년 1월은 🧰 준비물 / 바로 확인 팁과 공식·관련 안내 다중 링크 보강(스마트폰 가이드·용어 사전·2027 가이드·생활금융 연계), 진행률(`N / 5 완료`), 단톡방 공유용 요약 복사(준비물 포함), 체크는 localStorage(이 기기에서만) 저장 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/monthly-check.html |
 | `smartphone-guide.html` | 📱 스마트폰 1분 따라하기 | 갤럭시·아이폰 기기별 12편(글씨 키우기·스미싱 차단·키오스크·병원 예약·카톡 사진 정리·위급 도움 요청 + 정부24 주민등록등본·모바일 신분증·카카오페이 모바일 송금·유튜브 자막·소리·가족 단톡방 사진·동영상·스팸 전화·문자 자동 차단), 분야 필터(화면/설정 2·안전/사기 4·생활/예약 4·카톡/사진 2, 개수 표시), 큰 번호 단계·화이트보드풍 SVG 도해, 접기/펼치기·설명 복사 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/smartphone-guide.html |
@@ -177,7 +178,7 @@
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 
-**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 10편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 17건 · `OLDPOP_LIST` 16곡 · `SHORTS_LIST` 32편 · `BLOG_POSTS` 56편
+**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 10편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 17건 · `OLDPOP_LIST` 16곡 · `SHORTS_LIST` 33편 · `BLOG_POSTS` 56편
 
 ---
 
