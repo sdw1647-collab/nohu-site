@@ -369,6 +369,7 @@
           <div class="keyword-row">
             ${(item.keywords || []).map((k) => `<span class="kw-tag">#${esc(k)}</span>`).join('')}
           </div>
+          ${item.guideUrl ? `<a class="btn btn-gold btn-full" href="${esc(item.guideUrl)}">${esc(item.guideLabel || '자세히 보기')}</a>` : ''}
           <a class="btn btn-outline-navy btn-full" href="${esc(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">
             ${btnLabel}
           </a>
