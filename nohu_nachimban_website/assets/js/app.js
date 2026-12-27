@@ -902,6 +902,21 @@
     // 글(카드)이 1편 이상 있는 카테고리만 버튼으로 표시 — 0건 카테고리는 절대 노출하지 않음
     const categories = ['전체', ...lawCats.filter((cat) => cases.some((c) => safetyLawCategory(c) === cat))];
     let activeCat = '전체';
+    // 2026-12-27: 홈 지도 서랍의 ?law=주제 링크로 들어오면 해당 주제 탭을 바로 선택
+    //  (0건 주제는 빈 화면 대신 전체 탭을 유지하고 안내 문구를 보여 줍니다)
+    const lawNoticeEl = document.getElementById('safetyLawNotice');
+    let lawNotice = '';
+    try {
+      const reqLaw = (new URLSearchParams(window.location.search).get('law') || '').trim();
+      if (reqLaw && reqLaw !== '전체') {
+        if (categories.includes(reqLaw)) activeCat = reqLaw;
+        else if (SAFETY_LAW_ORDER.includes(reqLaw)) lawNotice = `‘${reqLaw}’ 주제는 아직 정리 중이에요. 지금은 전체 목록을 보여 드립니다.`;
+      }
+    } catch (e) {}
+    if (lawNoticeEl && lawNotice) {
+      lawNoticeEl.textContent = lawNotice;
+      lawNoticeEl.hidden = false;
+    }
 
     function update() {
       const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
@@ -943,9 +958,9 @@
           return `
             <button
               type="button"
-              class="filter-chip${cat === '전체' ? ' is-active' : ''}"
+              class="filter-chip${cat === activeCat ? ' is-active' : ''}"
               data-cat="${esc(cat)}"
-              aria-pressed="${cat === '전체' ? 'true' : 'false'}"
+              aria-pressed="${cat === activeCat ? 'true' : 'false'}"
             >
               ${esc(label)}
             </button>
@@ -956,6 +971,7 @@
       filterWrap.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeCat = btn.getAttribute('data-cat');
+          if (lawNoticeEl) lawNoticeEl.hidden = true;
           filterWrap.querySelectorAll('button').forEach((b) => {
             const isOn = b === btn;
             b.classList.toggle('is-active', isOn);

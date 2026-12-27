@@ -413,7 +413,276 @@
 }
 
 /* ============================================================
+ * 🛡️ 생활금융·법률 카드 : ▾ 세부 토글 버튼 (2026-12-27 추가)
+ *  - 카드 본체(.cm-node-main)는 기존처럼 safety.html 로 이동
+ *  - 토글은 44px 터치 영역(투명) 안에 작은 금빛 알약을 담아 시각은 깔끔하게
+ *  - PC: 카드 오른쪽 아래 모서리에 살짝 붙은 알약 (카드 높이는 그대로)
+ * ============================================================ */
+.cm-node--sub {
+  padding: 0;
+}
+.cm-node-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 14px 11px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: 2px;
+  -webkit-tap-highlight-color: rgba(200, 154, 60, 0.22);
+}
+.cm-node-main:focus-visible {
+  outline: 3px solid var(--gold-dark);
+}
+
+.cm-node-more {
+  position: absolute;
+  right: 8px;
+  bottom: -34px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cm-node-more-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid #d9b56b;
+  background: linear-gradient(180deg, #fffdf6 0%, #fbf1dd 100%);
+  color: #8a5a12;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(22, 42, 69, 0.1);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.cm-node-more-arrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cm-node-more:hover .cm-node-more-pill,
+.cm-node-more:focus-visible .cm-node-more-pill {
+  background: linear-gradient(180deg, #f9e7bd 0%, #f3d994 100%);
+  border-color: var(--gold);
+  color: #142033;
+  box-shadow: 0 4px 12px rgba(200, 154, 60, 0.35);
+}
+.cm-node-more:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+.cm-node-more[aria-expanded="true"] .cm-node-more-pill {
+  background: linear-gradient(180deg, #f2d88f 0%, #e8c25f 100%);
+  border-color: var(--gold-dark);
+  color: #142033;
+}
+.cm-node-more[aria-expanded="true"] .cm-node-more-arrow {
+  transform: rotate(180deg);
+}
+
+/* 카드 안의 버튼에 포커스가 와도 카드 전체가 호버처럼 강조 */
+.cm-node--sub:focus-within {
+  border-color: var(--gold);
+  background: #fffdf6;
+  box-shadow: 0 12px 26px rgba(22, 42, 69, 0.16), 0 0 0 4px rgba(200, 154, 60, 0.2);
+  transform: translate(-50%, -50%) scale(1.05);
+  z-index: 6;
+  transition-delay: 0s;
+}
+.cm-node--sub:focus-within .cm-node-title {
+  color: var(--gold-dark);
+}
+
+/* ============================================================
+ * 🗂️ 생활금융·법률 세부 주제 서랍 (#cmSubDrawer)
+ *  - 보드(.cm-stage) 바로 아래 · 안내 링크(.cm-foot) 위
+ *  - 닫힘: grid-template-rows 0fr / 열림: 1fr → 스르르 펼쳐짐
+ * ============================================================ */
+.cm-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 980px;
+  margin: 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0.5s;
+}
+.cm-drawer.is-open {
+  grid-template-rows: 1fr;
+  margin-top: 18px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease 0.06s,
+    visibility 0s linear 0s;
+}
+.cm-drawer-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.cm-drawer-panel {
+  padding: 20px 22px 22px;
+  border: 2px solid #e2c47f;
+  border-radius: 24px;
+  background:
+    radial-gradient(520px 180px at 100% 0%, rgba(232, 200, 122, 0.18), transparent 70%),
+    #fffdf8;
+  box-shadow: 0 12px 30px rgba(22, 42, 69, 0.1), inset 0 0 0 5px rgba(255, 255, 255, 0.7);
+}
+.cm-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.cm-drawer-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cm-drawer-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.cm-drawer-sub {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.cm-drawer-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #e2d6bc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.cm-drawer-close:hover,
+.cm-drawer-close:focus-visible {
+  border-color: var(--gold-dark);
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+}
+.cm-drawer-close:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+.cm-drawer-close-x {
+  font-size: 0.92rem;
+}
+
+.cm-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.cm-sub-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 54px;
+  padding: 9px 14px;
+  border: 1.5px solid #e2c47f;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  word-break: keep-all;
+  box-shadow: 0 2px 6px rgba(22, 42, 69, 0.05);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.cm-sub-chip:hover,
+.cm-sub-chip:focus-visible {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #fff7e3 0%, #fbeac6 100%);
+  box-shadow: 0 8px 18px rgba(200, 154, 60, 0.22);
+  transform: translateY(-1px);
+}
+.cm-sub-chip:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+.cm-sub-chip:active {
+  transform: scale(0.99);
+}
+.cm-sub-chip-label {
+  min-width: 0;
+}
+.cm-sub-chip-state {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.cm-sub-chip.is-empty .cm-sub-chip-state {
+  background: #efece4;
+  color: var(--text-muted);
+}
+.cm-drawer-note {
+  margin: 12px 2px 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+/* ============================================================
  * 📱 모바일 (< 900px) : 허브 위쪽 가운데 + 2열×4행 큰 글씨 카드
+ *  - 2026-12-27: 상단 금빛 후광 링(최대 1.46배)이 보드 위 테두리에 닿지 않도록
+ *    padding-top 을 24px → 48px 로 넉넉히 확보
  * ============================================================ */
 @media (max-width: 899.98px) {
   .compass-map-section {
@@ -423,7 +692,7 @@
   .cm-stage {
     aspect-ratio: auto;
     max-width: 560px;
-    padding: 24px 12px 20px;
+    padding: 48px 12px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -512,6 +781,28 @@
     white-space: normal;
   }
 
+  /* 생활금융·법률 : ▾ 세부는 카드 아래 전체 너비 터치 영역(44px) 가운데 작은 알약 */
+  .cm-node--sub {
+    padding: 0;
+  }
+  .cm-node-main {
+    min-height: 56px;
+    padding: 12px 12px 13px;
+    gap: 4px;
+  }
+  .cm-node-more {
+    position: static;
+    align-self: stretch;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 10px 8px;
+    justify-content: center;
+  }
+  .cm-node-more-pill {
+    font-size: 0.86rem;
+  }
+
   .cm-stage.is-ready .cm-node {
     transform: translateY(14px) scale(0.88);
   }
@@ -523,11 +814,52 @@
   .cm-node:hover,
   .cm-node:focus-visible,
   .cm-stage.is-visible .cm-node:hover,
-  .cm-stage.is-visible .cm-node:focus-visible {
+  .cm-stage.is-visible .cm-node:focus-visible,
+  .cm-node--sub:focus-within {
     transform: scale(1.02);
   }
   .cm-node:active {
     transform: scale(0.98);
+  }
+
+  /* 세부 서랍 : 모바일 2열 · 큰 글씨(15~16px) · 높이 44px 이상 */
+  .cm-drawer.is-open {
+    margin-top: 14px;
+  }
+  .cm-drawer-panel {
+    padding: 16px 14px 18px;
+    border-radius: 20px;
+  }
+  .cm-drawer-head {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cm-drawer-title {
+    font-size: 1.04rem;
+  }
+  .cm-drawer-sub {
+    font-size: 0.86rem;
+  }
+  .cm-drawer-close {
+    gap: 4px;
+    padding: 0 11px;
+    font-size: 0.86rem;
+  }
+  .cm-drawer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cm-sub-chip {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    min-height: 54px;
+    padding: 9px 10px;
+    font-size: 0.92rem;
+  }
+  .cm-drawer-note {
+    font-size: 0.82rem;
   }
 }
 
@@ -601,8 +933,21 @@
   }
   .cm-node,
   .cm-node:hover,
-  .cm-node:focus-visible {
+  .cm-node:focus-visible,
+  .cm-node--sub:focus-within {
     transition: none !important;
+  }
+  .cm-drawer,
+  .cm-drawer.is-open,
+  .cm-sub-chip,
+  .cm-node-more-pill,
+  .cm-node-more-arrow,
+  .cm-drawer-close {
+    transition: none !important;
+  }
+  .cm-sub-chip:hover,
+  .cm-sub-chip:focus-visible {
+    transform: none !important;
   }
 }
 

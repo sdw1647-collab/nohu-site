@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261227-1" />
   <!-- 🧭 한눈에 보는 노후 나침반 지도 전용 스타일 (2026-12-27 신설) -->
-  <link rel="stylesheet" href="assets/css/compass-map.css?v=20261227-1" />
+  <link rel="stylesheet" href="assets/css/compass-map.css?v=20261227-2" />
   <!-- 🧭 홈 화면 아이콘·앱 이름 (2026-12-25) -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261225-icon" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261225-icon" />
@@ -577,13 +577,19 @@
               </span>
               <span class="cm-node-sub">아침의 추억 음악</span>
             </a>
-            <a class="cm-node" href="safety.html" style="--i:5; --nx:23.30%; --ny:77.78%;">
-              <span class="cm-node-head">
-                <span class="cm-node-icon" aria-hidden="true">🛡️</span>
-                <strong class="cm-node-title">생활금융·법률</strong>
-              </span>
-              <span class="cm-node-sub">사기 예방·생활법률</span>
-            </a>
+            <!-- 생활금융·법률 : 카드 본체(링크) + 작은 '▾ 세부' 토글(서랍 열기) -->
+            <div class="cm-node cm-node--sub" style="--i:5; --nx:23.30%; --ny:77.78%;">
+              <a class="cm-node-main" href="safety.html">
+                <span class="cm-node-head">
+                  <span class="cm-node-icon" aria-hidden="true">🛡️</span>
+                  <strong class="cm-node-title">생활금융·법률</strong>
+                </span>
+                <span class="cm-node-sub">사기 예방·생활법률</span>
+              </a>
+              <button class="cm-node-more" type="button" aria-expanded="false" aria-controls="cmSubDrawer" aria-label="생활금융·법률 세부 주제 펼치기" data-cm-sub-toggle>
+                <span class="cm-node-more-pill" aria-hidden="true"><span class="cm-node-more-arrow">▾</span> 세부</span>
+              </button>
+            </div>
             <a class="cm-node" href="easy-ai.html" style="--i:6; --nx:12.24%; --ny:50.00%;">
               <span class="cm-node-head">
                 <span class="cm-node-icon" aria-hidden="true">🤖</span>
@@ -599,6 +605,54 @@
               <span class="cm-node-sub">궁금한 점 남기기</span>
             </a>
           </nav>
+        </div>
+
+        <!-- 🛡️ 생활금융·법률 세부 주제 서랍 (▾ 세부 버튼으로 스르르 열림 · 한 번에 하나만 · 닫기 ✕/Esc/바깥 클릭) -->
+        <div class="cm-drawer" id="cmSubDrawer" aria-hidden="true" inert>
+          <div class="cm-drawer-clip">
+            <section class="cm-drawer-panel" aria-labelledby="cmSubDrawerTitle">
+              <div class="cm-drawer-head">
+                <div class="cm-drawer-titles">
+                  <strong class="cm-drawer-title" id="cmSubDrawerTitle">🛡️ 생활금융·법률 세부 주제</strong>
+                  <span class="cm-drawer-sub">원하는 주제를 누르면 해당 목록으로 이동해요</span>
+                </div>
+                <button class="cm-drawer-close" type="button" aria-label="생활금융·법률 세부 주제 닫기" data-cm-sub-close>
+                  <span class="cm-drawer-close-text" aria-hidden="true">닫기</span><span class="cm-drawer-close-x" aria-hidden="true">✕</span>
+                </button>
+              </div>
+              <div class="cm-drawer-grid">
+                <a class="cm-sub-chip" href="safety.html?law=%EA%B8%88%EC%9C%B5%EC%82%AC%EA%B8%B0%C2%B7%EB%B3%B4%EC%9D%B4%EC%8A%A4%ED%94%BC%EC%8B%B1#cases" data-law="금융사기·보이스피싱">
+                  <span class="cm-sub-chip-label">금융사기·보이스피싱</span>
+                  <span class="cm-sub-chip-state">9건</span>
+                </a>
+                <a class="cm-sub-chip" href="safety.html?law=%EC%86%8C%EB%B9%84%EC%9E%90%C2%B7%EA%B8%88%EC%A0%84%EA%B1%B0%EB%9E%98#cases" data-law="소비자·금전거래">
+                  <span class="cm-sub-chip-label">소비자·금전거래</span>
+                  <span class="cm-sub-chip-state">1건</span>
+                </a>
+                <a class="cm-sub-chip" href="safety.html?law=%EC%A7%91%C2%B7%EB%B6%80%EB%8F%99%EC%82%B0%C2%B7%EC%9D%B4%EC%9B%83#cases" data-law="집·부동산·이웃">
+                  <span class="cm-sub-chip-label">집·부동산·이웃</span>
+                  <span class="cm-sub-chip-state">1건</span>
+                </a>
+                <a class="cm-sub-chip" href="safety.html?law=%EA%B0%80%EC%A1%B1%C2%B7%EC%83%81%EC%86%8D%C2%B7%EC%A6%9D%EC%97%AC#cases" data-law="가족·상속·증여">
+                  <span class="cm-sub-chip-label">가족·상속·증여</span>
+                  <span class="cm-sub-chip-state">1건</span>
+                </a>
+                <a class="cm-sub-chip is-empty" href="safety.html?law=%EA%B5%90%ED%86%B5%C2%B7%EC%9A%B4%EC%A0%84%C2%B7%EC%83%9D%ED%99%9C%EC%95%88%EC%A0%84#cases" data-law="교통·운전·생활안전">
+                  <span class="cm-sub-chip-label">교통·운전·생활안전</span>
+                  <span class="cm-sub-chip-state">준비 중</span>
+                </a>
+                <a class="cm-sub-chip is-empty" href="safety.html?law=%EC%9D%BC%C2%B7%EC%97%B0%EA%B8%88%C2%B7%EB%B3%B5%EC%A7%80%20%EA%B6%8C%EB%A6%AC#cases" data-law="일·연금·복지 권리">
+                  <span class="cm-sub-chip-label">일·연금·복지 권리</span>
+                  <span class="cm-sub-chip-state">준비 중</span>
+                </a>
+                <a class="cm-sub-chip" href="safety.html?law=%EC%83%9D%ED%99%9C%EA%B8%88%EC%9C%B5%C2%B7%ED%98%9C%ED%83%9D#cases" data-law="생활금융·혜택">
+                  <span class="cm-sub-chip-label">생활금융·혜택</span>
+                  <span class="cm-sub-chip-state">5건</span>
+                </a>
+              </div>
+              <p class="cm-drawer-note">‘준비 중’ 주제는 아직 글이 없어서, 누르면 전체 목록으로 연결돼요.</p>
+            </section>
+          </div>
         </div>
 
         <p class="cm-foot"><a class="cm-foot-link" href="info.html">안내·소개 페이지 보기 →</a></p>
@@ -852,7 +906,7 @@
   </footer>
 
   <script src="assets/js/data.js?v=20261227-1"></script>
-  <script src="assets/js/app.js?v=20261227-1"></script>
+  <script src="assets/js/app.js?v=20261227-2"></script>
   <script src="assets/js/site-search.js?v=20261227-1"></script>
   <script src="assets/js/qr-share.js?v=20261225-logo"></script>
   <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -860,6 +914,6 @@
   <!-- 🗓️ 공휴일·기념일·계절 자동 애니메이션 엔진 (고정 양력·계절 매년 반복 + 연도별 음력·대체공휴일 · KST 판정 · 외부 요청 0건 · 단일 관리 파일: assets/js/seasonal-events.js) -->
   <script src="assets/js/seasonal-events.js?v=20261224-season1"></script>
   <!-- 🧭 한눈에 보는 노후 나침반 지도 등장 애니메이션 (2026-12-27 신설 · 외부 라이브러리 0) -->
-  <script src="assets/js/compass-map.js?v=20261227-1"></script>
+  <script src="assets/js/compass-map.js?v=20261227-2"></script>
 </body>
 </html>

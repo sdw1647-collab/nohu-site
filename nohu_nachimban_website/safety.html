@@ -24,6 +24,21 @@
   <link rel="manifest" href="site.webmanifest?v=20261225-icon" />
   <meta name="apple-mobile-web-app-title" content="노후 나침반" />
   <meta name="theme-color" content="#12233d" />
+  <style>
+    /* 2026-12-27: 홈 지도 세부 서랍 → ?law= 링크로 0건(준비 중) 주제에 들어왔을 때 안내 */
+    .safety-law-notice {
+      margin: -8px 0 18px;
+      padding: 12px 16px;
+      border: 1.5px solid #e2c47f;
+      border-radius: 14px;
+      background: #fbf1dd;
+      color: #142033;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+  </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -239,6 +254,8 @@
           <div class="filter-row" id="safetyCaseFilters" role="group" aria-label="생활금융·사기예방 분류 필터"></div>
         </div>
 
+        <p class="safety-law-notice" id="safetyLawNotice" role="status" hidden></p>
+
         <p class="safety-hotline-note" style="margin: -10px 0 22px;">⚖️ 일반 생활법률 정보 안내입니다. 개별 사안은 대한법률구조공단(국번 없이 132) 등 전문가 상담이 필요합니다.</p>
 
         <div class="grid-3" id="safetyCaseGrid"></div>
@@ -324,7 +341,7 @@
   </footer>
 
   <script src="assets/js/data.js?v=20261227-1"></script>
-  <script src="assets/js/app.js?v=20261227-1"></script>
+  <script src="assets/js/app.js?v=20261227-2"></script>
   <script src="assets/js/site-search.js?v=20261227-1"></script>
   <script src="assets/js/qr-share.js?v=20261225-logo"></script>
   <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
