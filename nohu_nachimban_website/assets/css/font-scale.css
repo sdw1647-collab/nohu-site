@@ -10,6 +10,13 @@
  * - 외부 라이브러리 0 · 외부 요청 0 · 개인정보 0
  * ============================================================ */
 
+/* ---------- 0) 맨 위 남색 유틸리티 바(옛 글씨 크기 버튼 세트) 숨김 ---------- */
+/* 2026-12-27 보완: 새 헤더 알약(가/가+/가++) 1세트만 남기고, 예전 17/20/23px 버튼 바는 감춤.
+   (숨겨도 app.js의 .font-btn 참조는 빈 목록으로 안전하게 지나가 오류 없음) */
+.utility-bar {
+  display: none !important;
+}
+
 /* ---------- 1) 3단계 글씨 배율 (html 루트) ---------- */
 html[data-font-scale="normal"] {
   font-size: calc(var(--base-font-size, 17px) * 1);
@@ -159,12 +166,28 @@ html[data-font-scale="xlarge"] {
 /* ---------- 4) PC 헤더 한 줄 유지 안전 규칙 (≥1200px, 메뉴 10개 한 줄) ---------- */
 /* 헤더 안에 3단 알약이 들어와도 1280px에서 10개 메뉴 + 검색 + 알약이 한 줄에 서도록
    간격·여백만 살짝 조정 (글씨 크기는 배율 그대로) */
+
+/* 2026-12-27 보완: 메뉴 항목은 절대 줄바꿈·축소되지 않게 고정하고,
+   첫 항목 '홈' 알약이 세로로 좁게 눌려 보이지 않도록 사각형(48×48) 최소 너비를 준다 */
+.main-nav .nav-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 @media (min-width: 1200px) {
   html[data-font-scale] .header-inner {
     gap: 12px;
   }
+  html[data-font-scale] .main-nav {
+    gap: 1px;
+  }
   html[data-font-scale] .nav-link {
     padding: 0 8px;
+  }
+  html[data-font-scale] .main-nav .nav-link:first-child {
+    min-width: 48px;
+    padding-left: 6px;
+    padding-right: 6px;
   }
 
   /* 가+ (112%) */

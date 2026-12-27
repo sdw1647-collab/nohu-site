@@ -10,10 +10,33 @@
   'use strict';
 
   var KEY = 'nohu_font_scale';
+  var LEGACY_KEY = 'nohu_font_size'; // 예전 17/20/23px 글씨 크기 설정 키(app.js)
   var ORDER = ['normal', 'large', 'xlarge'];
   var GLYPH = { normal: '가', large: '가+', xlarge: '가++' };
   var NAME = { normal: '보통', large: '크게', xlarge: '아주 크게' };
   var root = document.documentElement;
+
+  // 2026-12-27 보완: 예전 글씨 크기 설정(20px/23px)이 남아 있으면
+  // 새 3단계 배율과 곱해져 이중으로 커지므로 항상 기본 17px 기준으로 되돌림
+  function resetLegacyFontSize() {
+    try {
+      var old = localStorage.getItem(LEGACY_KEY);
+      if (old !== null && old !== '17') {
+        localStorage.setItem(LEGACY_KEY, '17');
+      }
+    } catch (e) {}
+    var cur = root.getAttribute('data-font-size');
+    if (cur && cur !== '17') {
+      root.setAttribute('data-font-size', '17');
+    }
+    var oldBtns = document.querySelectorAll('.font-btn');
+    for (var i = 0; i < oldBtns.length; i++) {
+      var is17 = oldBtns[i].getAttribute('data-size') === '17';
+      oldBtns[i].classList.toggle('is-active', is17);
+      oldBtns[i].setAttribute('aria-pressed', is17 ? 'true' : 'false');
+    }
+  }
+  resetLegacyFontSize();
 
   function read() {
     try {
@@ -61,6 +84,7 @@
   }
 
   function build() {
+    resetLegacyFontSize();
     var actions = document.querySelector('.header-actions');
     if (!actions || actions.querySelector('.fs-control')) return;
 
