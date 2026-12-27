@@ -23,6 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261227-1" />
+  <!-- 🧭 한눈에 보는 노후 나침반 지도 전용 스타일 (2026-12-27 신설) -->
+  <link rel="stylesheet" href="assets/css/compass-map.css?v=20261227-1" />
   <!-- 🧭 홈 화면 아이콘·앱 이름 (2026-12-25) -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261225-icon" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261225-icon" />
@@ -418,6 +420,191 @@
       </div>
     </section>
 
+    <!-- 🧭 한눈에 보는 노후 나침반 지도 (2026-12-27 신설 · home-gift-strip 바로 아래 / essential-corners 바로 위) -->
+    <section class="compass-map-section" id="compass-map" aria-labelledby="compassMapTitle">
+      <div class="container">
+        <div class="section-header compass-map-header">
+          <div>
+            <span class="section-kicker">한눈에 펼쳐 보는 안내 지도</span>
+            <h2 class="section-title" id="compassMapTitle">🧭 한눈에 보는 노후 나침반 지도</h2>
+            <p class="section-sub">원하는 주제를 누르면 바로 이동해요</p>
+          </div>
+        </div>
+
+        <div class="cm-stage" data-compass-map>
+          <svg class="cm-svg" viewBox="0 0 980 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+            <!-- 나침반 눈금(장식) -->
+            <g class="cm-rose">
+              <circle cx="490" cy="280" r="152" fill="none" stroke="#c89a3c" stroke-width="1.3" opacity="0.42" />
+              <circle cx="490" cy="280" r="136" fill="none" stroke="#c89a3c" stroke-width="7" stroke-dasharray="1.8 21.94" opacity="0.34" />
+              <circle cx="490" cy="280" r="112" fill="none" stroke="#c89a3c" stroke-width="1.3" stroke-dasharray="3 6" opacity="0.38" />
+              <line x1="338" y1="280" x2="642" y2="280" stroke="#c89a3c" stroke-width="1" opacity="0.22" />
+              <line x1="490" y1="128" x2="490" y2="432" stroke="#c89a3c" stroke-width="1" opacity="0.22" />
+            </g>
+            <!-- 중앙 허브 → 8개 메뉴 연결선 (점선 바탕 · 그려지는 실선 · 금빛 흐름 점 · 끝 점) -->
+            <g class="cm-links">
+            <g class="cm-link" style="--i:0">
+              <line class="cm-line-base" x1="490" y1="188" x2="490" y2="105.5" />
+              <line class="cm-line-draw" pathLength="1" x1="490" y1="188" x2="490" y2="105.5" />
+              <line class="cm-line-flow" pathLength="1" x1="490" y1="188" x2="490" y2="105.5" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="490" cy="105.5" r="7" />
+                <circle class="cm-line-dot" cx="490" cy="105.5" r="4.2" />
+                <circle class="cm-line-dot-core" cx="490" cy="105.5" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:1">
+              <line class="cm-line-base" x1="569.1" y1="233" x2="675.1" y2="169.9" />
+              <line class="cm-line-draw" pathLength="1" x1="569.1" y1="233" x2="675.1" y2="169.9" />
+              <line class="cm-line-flow" pathLength="1" x1="569.1" y1="233" x2="675.1" y2="169.9" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="675.1" cy="169.9" r="7" />
+                <circle class="cm-line-dot" cx="675.1" cy="169.9" r="4.2" />
+                <circle class="cm-line-dot-core" cx="675.1" cy="169.9" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:2">
+              <line class="cm-line-base" x1="582" y1="280" x2="752" y2="280" />
+              <line class="cm-line-draw" pathLength="1" x1="582" y1="280" x2="752" y2="280" />
+              <line class="cm-line-flow" pathLength="1" x1="582" y1="280" x2="752" y2="280" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="752" cy="280" r="7" />
+                <circle class="cm-line-dot" cx="752" cy="280" r="4.2" />
+                <circle class="cm-line-dot-core" cx="752" cy="280" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:3">
+              <line class="cm-line-base" x1="569.1" y1="327" x2="675.1" y2="390.1" />
+              <line class="cm-line-draw" pathLength="1" x1="569.1" y1="327" x2="675.1" y2="390.1" />
+              <line class="cm-line-flow" pathLength="1" x1="569.1" y1="327" x2="675.1" y2="390.1" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="675.1" cy="390.1" r="7" />
+                <circle class="cm-line-dot" cx="675.1" cy="390.1" r="4.2" />
+                <circle class="cm-line-dot-core" cx="675.1" cy="390.1" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:4">
+              <line class="cm-line-base" x1="490" y1="372" x2="490" y2="454.5" />
+              <line class="cm-line-draw" pathLength="1" x1="490" y1="372" x2="490" y2="454.5" />
+              <line class="cm-line-flow" pathLength="1" x1="490" y1="372" x2="490" y2="454.5" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="490" cy="454.5" r="7" />
+                <circle class="cm-line-dot" cx="490" cy="454.5" r="4.2" />
+                <circle class="cm-line-dot-core" cx="490" cy="454.5" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:5">
+              <line class="cm-line-base" x1="410.9" y1="327" x2="304.9" y2="390.1" />
+              <line class="cm-line-draw" pathLength="1" x1="410.9" y1="327" x2="304.9" y2="390.1" />
+              <line class="cm-line-flow" pathLength="1" x1="410.9" y1="327" x2="304.9" y2="390.1" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="304.9" cy="390.1" r="7" />
+                <circle class="cm-line-dot" cx="304.9" cy="390.1" r="4.2" />
+                <circle class="cm-line-dot-core" cx="304.9" cy="390.1" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:6">
+              <line class="cm-line-base" x1="398" y1="280" x2="228" y2="280" />
+              <line class="cm-line-draw" pathLength="1" x1="398" y1="280" x2="228" y2="280" />
+              <line class="cm-line-flow" pathLength="1" x1="398" y1="280" x2="228" y2="280" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="228" cy="280" r="7" />
+                <circle class="cm-line-dot" cx="228" cy="280" r="4.2" />
+                <circle class="cm-line-dot-core" cx="228" cy="280" r="1.6" />
+              </g>
+            </g>
+            <g class="cm-link" style="--i:7">
+              <line class="cm-line-base" x1="410.9" y1="233" x2="304.9" y2="169.9" />
+              <line class="cm-line-draw" pathLength="1" x1="410.9" y1="233" x2="304.9" y2="169.9" />
+              <line class="cm-line-flow" pathLength="1" x1="410.9" y1="233" x2="304.9" y2="169.9" />
+              <g class="cm-line-dot-group">
+                <circle class="cm-dot-halo" cx="304.9" cy="169.9" r="7" />
+                <circle class="cm-line-dot" cx="304.9" cy="169.9" r="4.2" />
+                <circle class="cm-line-dot-core" cx="304.9" cy="169.9" r="1.6" />
+              </g>
+            </g>
+            </g>
+          </svg>
+
+          <!-- 중앙 허브 (노후 나침반) -->
+          <div class="cm-hub-slot">
+            <span class="cm-ring cm-ring-1" aria-hidden="true"></span>
+            <span class="cm-ring cm-ring-2" aria-hidden="true"></span>
+            <div class="cm-hub">
+              <img class="cm-hub-emblem" src="assets/img/compass-emblem.png?v=20261220-13" alt="" width="86" height="86" />
+              <strong class="cm-hub-title">노후 나침반</strong>
+              <span class="cm-hub-sub">출발점</span>
+            </div>
+          </div>
+
+          <!-- 모바일 전용 세로 연결 점선 -->
+          <span class="cm-mobile-stem" aria-hidden="true"></span>
+
+          <!-- 8개 메뉴 노드 -->
+          <nav class="cm-nodes" aria-label="노후 나침반 메뉴 8곳 바로가기">
+            <a class="cm-node" href="pension.html" style="--i:0; --nx:50.00%; --ny:10.71%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">💰</span>
+                <strong class="cm-node-title">연금·건보료</strong>
+              </span>
+              <span class="cm-node-sub">국민연금·건보료 계산</span>
+            </a>
+            <a class="cm-node" href="health.html" style="--i:1; --nx:76.70%; --ny:22.22%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">🌿</span>
+                <strong class="cm-node-title">건강 정보</strong>
+              </span>
+              <span class="cm-node-sub">시니어 건강·식단·예방</span>
+            </a>
+            <a class="cm-node" href="shorts.html" style="--i:2; --nx:87.76%; --ny:50.00%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">🎬</span>
+                <strong class="cm-node-title">쇼츠</strong>
+              </span>
+              <span class="cm-node-sub">1분 핵심 영상 모음</span>
+            </a>
+            <a class="cm-node" href="blog.html" style="--i:3; --nx:76.70%; --ny:77.78%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">📝</span>
+                <strong class="cm-node-title">블로그</strong>
+              </span>
+              <span class="cm-node-sub">큰 글씨 심층 가이드</span>
+            </a>
+            <a class="cm-node" href="oldpop.html" style="--i:4; --nx:50.00%; --ny:89.29%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">🎵</span>
+                <strong class="cm-node-title">올드팝</strong>
+              </span>
+              <span class="cm-node-sub">아침의 추억 음악</span>
+            </a>
+            <a class="cm-node" href="safety.html" style="--i:5; --nx:23.30%; --ny:77.78%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">🛡️</span>
+                <strong class="cm-node-title">생활금융·법률</strong>
+              </span>
+              <span class="cm-node-sub">사기 예방·생활법률</span>
+            </a>
+            <a class="cm-node" href="easy-ai.html" style="--i:6; --nx:12.24%; --ny:50.00%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">🤖</span>
+                <strong class="cm-node-title">시니어 쉬운 AI</strong>
+              </span>
+              <span class="cm-node-sub">말로 묻는 AI 첫걸음</span>
+            </a>
+            <a class="cm-node" href="contact.html" style="--i:7; --nx:23.30%; --ny:22.22%;">
+              <span class="cm-node-head">
+                <span class="cm-node-icon" aria-hidden="true">✉️</span>
+                <strong class="cm-node-title">질문·제안</strong>
+              </span>
+              <span class="cm-node-sub">궁금한 점 남기기</span>
+            </a>
+          </nav>
+        </div>
+
+        <p class="cm-foot"><a class="cm-foot-link" href="info.html">안내·소개 페이지 보기 →</a></p>
+      </div>
+    </section>
+
     <!-- 🧭 5070 생활 필수 코너 4종 (2026-12-23 신설 · 2026-12-24 🤖 시니어 쉬운 AI 추가) -->
     <section class="section corners-section" id="essential-corners" aria-labelledby="cornersTitle">
       <div class="container">
@@ -672,5 +859,7 @@
 
   <!-- 🗓️ 공휴일·기념일·계절 자동 애니메이션 엔진 (고정 양력·계절 매년 반복 + 연도별 음력·대체공휴일 · KST 판정 · 외부 요청 0건 · 단일 관리 파일: assets/js/seasonal-events.js) -->
   <script src="assets/js/seasonal-events.js?v=20261224-season1"></script>
+  <!-- 🧭 한눈에 보는 노후 나침반 지도 등장 애니메이션 (2026-12-27 신설 · 외부 라이브러리 0) -->
+  <script src="assets/js/compass-map.js?v=20261227-1"></script>
 </body>
 </html>
