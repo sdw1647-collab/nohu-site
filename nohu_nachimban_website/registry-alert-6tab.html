@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[생활법률 | 집·부동산·이웃] 등기부등본 변동 알림 6탭 요약</title>
+<style>
+  :root {
+    --navy: #1a365d;
+    --blue: #1d4ed8;
+    --yellow-bg: #fef9c3;
+    --yellow-bd: #eab308;
+    --red-bg: #fef2f2;
+    --red-bd: #dc2626;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  header {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 20px 16px 14px;
+    text-align: center;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    margin: 4px 0 6px;
+    font-size: 23px;
+    line-height: 1.35;
+  }
+  header p {
+    margin: 0;
+    font-size: 15px;
+    color: #dbeafe;
+  }
+  /* ← 홈으로 버튼: 홈 화면 앱(standalone)에서도 홈페이지로 돌아가기 */
+  .home-row {
+    max-width: 780px;
+    margin: 0 auto 8px;
+    text-align: left;
+  }
+  .home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(252,229,136,0.14);
+    border: 1px solid rgba(252,229,136,0.65);
+    color: #fef9c3;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .home-btn:hover { background: #fef9c3; color: var(--navy); }
+  .home-btn:focus-visible { outline: 3px solid #fef9c3; outline-offset: 2px; }
+  .fee-note {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #7c2d12;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 640px) {
+    .tabs { grid-template-columns: repeat(6, 1fr); }
+  }
+  .tab-btn {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 22px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .panel.active { display: block; }
+  h2 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--navy);
+    color: var(--navy);
+    font-size: 22px;
+  }
+  .hl { color: var(--blue); font-weight: 700; }
+  .box-yellow {
+    background: var(--yellow-bg);
+    border: 2px solid var(--yellow-bd);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .box-red {
+    background: var(--red-bg);
+    border: 2px solid var(--red-bd);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+    color: #7f1d1d;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    margin: 14px 0;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 11px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--navy);
+    color: #ffffff;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .step-card {
+    background: #f8fafc;
+    border-left: 5px solid var(--blue);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #cbd5e1;
+    cursor: pointer;
+  }
+  .check-item input {
+    width: 22px;
+    height: 22px;
+    margin-top: 4px;
+    accent-color: var(--navy);
+  }
+  .disclaimer {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #f1f5f9;
+    border-left: 4px solid #64748b;
+    font-size: 15px;
+    color: #334155;
+    border-radius: 6px;
+  }
+  ul.sources { padding-left: 20px; font-size: 15px; word-break: break-all; }
+  ul.sources li { margin-bottom: 8px; }
+  ul.sources a { color: var(--blue); }
+  footer {
+    text-align: center;
+    padding: 18px 12px 30px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="home-row"><a class="home-btn" href="./index.html" aria-label="노후 나침반 홈으로 돌아가기">← 홈으로</a></div>
+  <div class="tag">[생활법률 | 집·부동산·이웃]</div>
+  <h1>등기부등본 변동 알림 서비스 6탭 요약</h1>
+  <p>노후 나침반 · 큰 글씨 모바일 요약 · 확인일 2026-12-28</p>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" type="button" onclick="openTab(0)">① 한눈에</button>
+    <button class="tab-btn" type="button" onclick="openTab(1)">② 무료·유료<br>비교</button>
+    <button class="tab-btn" type="button" onclick="openTab(2)">③ 신청 순서</button>
+    <button class="tab-btn" type="button" onclick="openTab(3)">④ 당일 공백<br>주의</button>
+    <button class="tab-btn" type="button" onclick="openTab(4)">⑤ 문자 3단계</button>
+    <button class="tab-btn" type="button" onclick="openTab(5)">⑥ 체크·출처</button>
+  </div>
+
+  <!-- 탭 1 -->
+  <section class="panel active" id="tab-0">
+    <h2>① 한눈에 보기</h2>
+    <div class="box-yellow">
+      <p style="margin: 0 0 8px; font-weight: 700; color: #854d0e;">⏱ 30초 요약</p>
+      <p style="margin: 0 0 6px;">✅ 모든 알림이 무료는 아닙니다. 조건을 보고 고르세요.</p>
+      <p style="margin: 0 0 6px;">✅ <span class="hl">HUG 안심전세 앱</span>: 등기부등본 <span class="hl">1,000원</span> 열람 시 <span class="hl">2년 6개월</span> 무료 알림</p>
+      <p style="margin: 0 0 6px;">✅ <span class="hl">KB국민·하나·케이뱅크</span>: 주거래 아니어도 <span class="hl">최대 3곳 무료</span></p>
+      <p style="margin: 0 0 6px;">✅ <span class="hl">토스뱅크</span>: 전월세보증금대출 고객 대상 <span class="hl">주 1회</span> 알림</p>
+      <p style="margin: 0;">⚠ 알림은 보조 장치입니다. 당일 <span class="hl">전입신고·확정일자</span>가 먼저입니다.</p>
+    </div>
+    <p>집주인이 집을 팔거나 새 대출을 받아도 세입자가 곧바로 알기 어렵습니다. 그래서 알림을 미리 켜 두면 변동을 빠르게 눈치채는 데 도움이 됩니다.</p>
+    <p class="fee-note">※ 2026-11-23부터 대법원 등기 열람 수수료가 700원→1,100원(발급 1,000원→1,400원)으로 인상되었으니, HUG 등 앱 결제 전 화면의 최신 금액을 꼭 확인하세요.</p>
+  </section>
+
+  <!-- 탭 2 -->
+  <section class="panel" id="tab-1">
+    <h2>② 무료 · 유료 비교</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>서비스</th>
+          <th>비용 · 기간</th>
+          <th>대상 · 특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HUG 안심전세 앱</strong></td>
+          <td>등기부 <span class="hl">1,000원</span> 열람 시<br><span class="hl">2년 6개월</span> 무료</td>
+          <td>체납·사고 이력 조회, 건축물대장 무료 (해제 후 재설정 불가)</td>
+        </tr>
+        <tr>
+          <td><strong>KB국민·하나·케이뱅크</strong></td>
+          <td><span class="hl">무료</span><br>(변동 시 무료 열람 알림)</td>
+          <td>주거래 아니어도 <span class="hl">최대 3개 주소</span>, 자가·전월세 무관</td>
+        </tr>
+        <tr>
+          <td><strong>토스뱅크</strong></td>
+          <td>대출 고객 대상<br><span class="hl">주 1회</span> 알림</td>
+          <td>전월세보증금대출 실행 고객 전용</td>
+        </tr>
+        <tr>
+          <td><strong>대법원 인터넷등기소</strong></td>
+          <td>기간별 요금은<br>최신 결제 화면 확인</td>
+          <td>소유자 본인 문자 알리미 출발, 모바일 앱 관심 부동산 알림</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="fee-note">※ 2026-11-23부터 대법원 등기 열람 수수료가 700원→1,100원(발급 1,000원→1,400원)으로 인상되었으니, HUG 등 앱 결제 전 화면의 최신 금액을 꼭 확인하세요.</p>
+    <p style="font-size: 15px; color: #4b5563;">※ 은행 앱 화면과 무료 정책은 변동될 수 있으니 신청 직전 앱 안내를 확인하세요.</p>
+  </section>
+
+  <!-- 탭 3 -->
+  <section class="panel" id="tab-2">
+    <h2>③ 신청 순서</h2>
+    <div class="step-card">
+      <strong>방법 A · HUG 안심전세 앱 (전월세 추천)</strong><br>
+      1) 앱 설치 후 집 주소 검색<br>
+      2) <span class="hl">1,000원</span>으로 등기부등본 열람 → <span class="hl">2년 6개월</span> 무료 알림 자동 설정<br>
+      3) 집주인 체납·사고 이력, 무료 건축물대장, 셀프 체크리스트 함께 확인
+    </div>
+    <div class="step-card">
+      <strong>방법 B · KB국민·하나·케이뱅크 앱 (무료 다주택)</strong><br>
+      1) 앱에서 부동산·등기 변동 알림 메뉴 열기<br>
+      2) 자가·전월세 무관 <span class="hl">최대 3개 주소</span> 등록<br>
+      3) 변동 시 무료 열람 알림 수신 설정 확인
+    </div>
+    <p style="font-size: 15px; color: #4b5563;">⚠ HUG 안심전세 앱은 알림을 한 번 해제하면 다시 설정할 수 없습니다.</p>
+  </section>
+
+  <!-- 탭 4 -->
+  <section class="panel" id="tab-3">
+    <h2>④ 전입신고 당일 공백 주의</h2>
+    <div class="box-red">
+      <p style="margin: 0 0 8px; font-weight: 700; color: #b91c1c;">⚠ 주의: 하루의 시간차가 생깁니다</p>
+      <p style="margin: 0 0 8px;"><strong>대항력</strong>(집주인이 바뀌어도 계속 살 권리)은 전입신고 <span class="hl">다음 날 오전 0시</span>에 효력이 생깁니다.</p>
+      <p style="margin: 0 0 8px;"><strong>근저당권</strong>(집을 담보로 잡힌 빚)과 소유권 이전은 <span class="hl">등기 접수 당일</span> 효력이 생깁니다.</p>
+      <p style="margin: 0;">알림 문자만 믿지 마시고, 계약·이사 당일 <strong>전입신고 · 확정일자 · 전세보증금 반환보증</strong>을 꼭 함께 챙기세요.</p>
+    </div>
+  </section>
+
+  <!-- 탭 5 -->
+  <section class="panel" id="tab-4">
+    <h2>⑤ 알림 문자 왔을 때 3단계</h2>
+    <p>단순 주소 변경이나 개명일 수도 있습니다. 차분히 아래 3단계를 밟아 보세요.</p>
+    <div class="step-card">
+      <strong>1단계 · 등기부 직접 열람</strong><br>
+      <span class="hl">갑구</span>(소유권·가압류·가처분)와 <span class="hl">을구</span>(근저당권 등 빚)를 나눠 확인합니다.
+    </div>
+    <div class="step-card">
+      <strong>2단계 · 사실 확인</strong><br>
+      공인중개사와 임대인(집주인)에게 변동 사유를 물어보고 기록해 둡니다.
+    </div>
+    <div class="step-card">
+      <strong>3단계 · 전문가 상담</strong><br>
+      압류, 근저당 추가, 명의 변경 등 불리한 변동이면 계약서를 챙겨 상담합니다.<br>
+      <span class="hl">대한법률구조공단 국번 없이 132</span>
+    </div>
+  </section>
+
+  <!-- 탭 6 -->
+  <section class="panel" id="tab-5">
+    <h2>⑥ 체크리스트 · 공식 출처</h2>
+    <label class="check-item"><input type="checkbox"><span>HUG 알림 해제 시 재설정이 안 된다는 점을 확인했다.</span></label>
+    <label class="check-item"><input type="checkbox"><span>계약·이사 당일 전입신고·확정일자·반환보증을 챙겼다.</span></label>
+    <label class="check-item"><input type="checkbox"><span>갑구(소유권·압류)와 을구(근저당권) 차이를 안다.</span></label>
+    <label class="check-item"><input type="checkbox"><span>불리한 변동 시 132 상담이 가능하다는 점을 저장했다.</span></label>
+
+    <h3 style="margin: 22px 0 10px; color: var(--navy); font-size: 18px;">공식 출처 (확인일: 2026-12-28)</h3>
+    <ul class="sources">
+      <li>HUG 안심전세 앱: <a href="https://www.khug.or.kr/jeonse/web/s01/s010102.jsp" target="_blank" rel="noopener">khug.or.kr/jeonse/web/s01/s010102.jsp</a></li>
+      <li>MS투데이(은행 앱 무료 알림): <a href="https://www.mstoday.co.kr/news/articleView.html?idxno=84225" target="_blank" rel="noopener">mstoday.co.kr/news/articleView.html?idxno=84225</a></li>
+      <li>토스뱅크 안내: <a href="https://www.tossbank.com/articles/copy-of-register-check" target="_blank" rel="noopener">tossbank.com/articles/copy-of-register-check</a></li>
+      <li>대법원 인터넷등기소 1: <a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=230&amp;gubun=3&amp;searchOption=&amp;searchWord=" target="_blank" rel="noopener">scourt.go.kr (seqnum=230)</a></li>
+      <li>대법원 인터넷등기소 2: <a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?seqnum=2522&amp;gubun=6&amp;searchOption=&amp;searchWord=" target="_blank" rel="noopener">scourt.go.kr (seqnum=2522)</a></li>
+    </ul>
+
+    <div class="disclaimer">
+      ※ 일반 생활법률 정보 안내이며 개별 사안은 대한법률구조공단(국번 없이 132) 등 전문가 상담이 필요합니다.
+    </div>
+  </section>
+</div>
+
+<footer>
+  노후 나침반 · 오프라인 단독 실행 가능 6탭 요약
+</footer>
+
+<script>
+  function openTab(idx) {
+    const btns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+<script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>
