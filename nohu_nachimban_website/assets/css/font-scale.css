@@ -1,0 +1,302 @@
+/* ============================================================
+ * 🔤 글씨 크기 3단계 (가 / 가+ / 가++) — 2026-12-27 신설
+ * ------------------------------------------------------------
+ * - 전용 파일 분리: assets/css/font-scale.css · assets/js/font-scale.js
+ * - 저장 키: localStorage 'nohu_font_scale' (normal | large | xlarge)
+ * - normal(가) = 100% : 기존 화면과 똑같이 유지
+ * - large(가+)  = 112% / xlarge(가++) = 125% : html 루트 글씨 크기 확대
+ * - 기존 17/20/23px 글씨 크기(--base-font-size)에 곱해져 두 기능이 함께 동작
+ * - PC(≥900px): 헤더 안 [가 | 가+ | 가++] 3단 알약, 모바일(<900px): [가] 순환 알약
+ * - 외부 라이브러리 0 · 외부 요청 0 · 개인정보 0
+ * ============================================================ */
+
+/* ---------- 1) 3단계 글씨 배율 (html 루트) ---------- */
+html[data-font-scale="normal"] {
+  font-size: calc(var(--base-font-size, 17px) * 1);
+}
+html[data-font-scale="large"] {
+  font-size: calc(var(--base-font-size, 17px) * 1.12);
+}
+html[data-font-scale="xlarge"] {
+  font-size: calc(var(--base-font-size, 17px) * 1.25);
+}
+
+/* ---------- 2) 버튼 공통 ---------- */
+.fs-control,
+.fs-cycle {
+  flex: 0 0 auto;
+  font-family: var(--font-body, inherit);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fs-control {
+  display: inline-flex;
+  align-items: stretch;
+  height: 44px;
+  border: 2px solid var(--navy, #162a45);
+  border-radius: 12px;
+  background: var(--surface, #fffdf9);
+  overflow: hidden;
+}
+
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 100%;
+  margin: 0;
+  padding: 0 7px;
+  border: 0;
+  border-left: 1px solid rgba(22, 42, 69, 0.18);
+  background: transparent;
+  color: var(--navy, #162a45);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fs-btn:first-child {
+  border-left: 0;
+}
+
+.fs-btn:hover {
+  background: var(--gold-soft, #fbf1dd);
+}
+
+.fs-btn.is-active {
+  background: var(--gold, #c88a2b);
+  color: #142033;
+  font-weight: 800;
+}
+
+.fs-btn:focus-visible {
+  outline: 3px solid var(--gold, #c88a2b);
+  outline-offset: -3px;
+}
+
+/* 모바일 순환형 단일 알약 (가 → 가+ → 가++ → 가) */
+.fs-cycle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 2px solid var(--navy, #162a45);
+  border-radius: 12px;
+  background: var(--surface, #fffdf9);
+  color: var(--navy, #162a45);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.fs-cycle:hover {
+  background: var(--gold-soft, #fbf1dd);
+  border-color: var(--gold-dark, #a66e1b);
+}
+
+.fs-cycle:active {
+  transform: translateY(1px);
+}
+
+.fs-cycle:focus-visible {
+  outline: 3px solid var(--gold, #c88a2b);
+  outline-offset: 2px;
+}
+
+/* 현재 크기가 기본보다 클 때: 골드로 또렷하게 강조 */
+.fs-cycle.is-boosted {
+  background: var(--gold, #c88a2b);
+  border-color: var(--gold-dark, #a66e1b);
+  color: #142033;
+}
+
+/* 스크린리더 알림용(화면에는 보이지 않음) */
+.fs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 3) PC / 모바일 표시 전환 ---------- */
+@media (min-width: 900px) {
+  .fs-control {
+    display: inline-flex;
+  }
+  .fs-cycle {
+    display: none;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .fs-control {
+    display: none;
+  }
+  .fs-cycle {
+    display: inline-flex;
+  }
+}
+
+/* ---------- 4) PC 헤더 한 줄 유지 안전 규칙 (≥1200px, 메뉴 10개 한 줄) ---------- */
+/* 헤더 안에 3단 알약이 들어와도 1280px에서 10개 메뉴 + 검색 + 알약이 한 줄에 서도록
+   간격·여백만 살짝 조정 (글씨 크기는 배율 그대로) */
+@media (min-width: 1200px) {
+  html[data-font-scale] .header-inner {
+    gap: 12px;
+  }
+  html[data-font-scale] .nav-link {
+    padding: 0 8px;
+  }
+
+  /* 가+ (112%) */
+  html[data-font-scale="large"] .brand-text {
+    font-size: 1.4rem;
+  }
+  html[data-font-scale="large"] .brand-text small {
+    font-size: 0.64rem;
+  }
+  html[data-font-scale="large"] .nav-link {
+    padding: 0 6px;
+    font-size: 0.88rem;
+  }
+  html[data-font-scale="large"] .header-search-btn {
+    padding: 0 9px;
+    font-size: 0.8rem;
+  }
+  html[data-font-scale="large"] .fs-btn {
+    font-size: 0.82rem;
+  }
+
+  /* 가++ (125%) */
+  html[data-font-scale="xlarge"] .brand-text {
+    font-size: 1.22rem;
+  }
+  html[data-font-scale="xlarge"] .brand-text small {
+    font-size: 0.58rem;
+  }
+  html[data-font-scale="xlarge"] .nav-link {
+    padding: 0 5px;
+    font-size: 0.82rem;
+  }
+  html[data-font-scale="xlarge"] .header-search-btn {
+    padding: 0 8px;
+    font-size: 0.78rem;
+  }
+  html[data-font-scale="xlarge"] .fs-btn {
+    padding: 0 5px;
+    font-size: 0.78rem;
+  }
+}
+
+/* ---------- 5) 모바일(≤680px) 헤더 한 줄 유지 ---------- */
+/* 390px에서도 로고 + 글씨 버튼 + 검색 + 메뉴가 한 줄에 서도록 여백을 살짝 다듬음 */
+@media (max-width: 680px) {
+  html[data-font-scale] .header-inner {
+    gap: 4px;
+  }
+  html[data-font-scale] .header-actions {
+    gap: 4px;
+  }
+  html[data-font-scale] .brand {
+    gap: 8px;
+  }
+  html[data-font-scale] .brand-emblem {
+    width: 40px;
+    height: 40px;
+  }
+  html[data-font-scale] .brand-text small {
+    font-size: 0.56rem;
+  }
+  html[data-font-scale] .menu-toggle {
+    padding: 0 8px;
+  }
+
+  /* 가+ (112%) */
+  html[data-font-scale="large"] .brand-text {
+    font-size: 1.1rem;
+  }
+  html[data-font-scale="large"] .brand-text small {
+    display: none;
+  }
+  html[data-font-scale="large"] .header-search-btn {
+    gap: 2px;
+    padding: 0 8px;
+    font-size: 0.74rem;
+  }
+  html[data-font-scale="large"] .menu-toggle {
+    padding: 0 8px;
+    font-size: 0.86rem;
+  }
+  html[data-font-scale="large"] .fs-cycle {
+    font-size: 0.88rem;
+    padding: 0 7px;
+  }
+  html[data-font-scale="large"] .font-label {
+    display: none;
+  }
+  html[data-font-scale="large"] .font-btn {
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  /* 가++ (125%) */
+  html[data-font-scale="xlarge"] .brand-text {
+    font-size: 1rem;
+  }
+  html[data-font-scale="xlarge"] .brand-text small {
+    display: none;
+  }
+  html[data-font-scale="xlarge"] .header-search-btn {
+    gap: 2px;
+    padding: 0 7px;
+    font-size: 0.7rem;
+  }
+  html[data-font-scale="xlarge"] .menu-toggle {
+    padding: 0 7px;
+    font-size: 0.8rem;
+  }
+  html[data-font-scale="xlarge"] .fs-cycle {
+    font-size: 0.82rem;
+    padding: 0 6px;
+  }
+  html[data-font-scale="xlarge"] .font-label {
+    display: none;
+  }
+  html[data-font-scale="xlarge"] .font-btn {
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  html[data-font-scale="xlarge"] .utility-inner {
+    gap: 6px;
+  }
+}
+
+/* ---------- 6) 움직임 최소화 설정 존중 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fs-btn,
+  .fs-cycle {
+    transition: none !important;
+  }
+  .fs-cycle:active {
+    transform: none;
+  }
+}

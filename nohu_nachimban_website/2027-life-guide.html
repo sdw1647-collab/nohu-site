@@ -13,11 +13,22 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    /* 🔤 글씨 크기 3단계(가/가+/가++) — 첫 화면 그리기 전에 선택값 적용(깜빡임 최소화, 2026-12-27) */
+    (function () {
+      try {
+        var fs = localStorage.getItem('nohu_font_scale');
+        if (fs === 'normal' || fs === 'large' || fs === 'xlarge') document.documentElement.setAttribute('data-font-scale', fs);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261227-1" />
+  <!-- 🔤 글씨 크기 3단계(가/가+/가++) 전용 스타일 (2026-12-27 신설 · 외부 라이브러리 0) -->
+  <link rel="stylesheet" href="assets/css/font-scale.css?v=20261227-1" />
   <!-- 🧭 홈 화면 아이콘·앱 이름 (2026-12-25) -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261225-icon" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=20261225-icon" />
@@ -1166,6 +1177,8 @@
   <script src="assets/js/data.js?v=20261227-1"></script>
   <script src="assets/js/app.js?v=20261227-2"></script>
   <script src="assets/js/site-search.js?v=20261227-1"></script>
+  <!-- 🔤 글씨 크기 3단계(가/가+/가++) 버튼 (2026-12-27 신설 · 외부 라이브러리 0) -->
+  <script src="assets/js/font-scale.js?v=20261227-1"></script>
   <script src="assets/js/qr-share.js?v=20261225-logo"></script>
   <script>
     /* 2027 생활·정책 변화 14선 — 분류·상태 필터 (이 페이지 전용) */
