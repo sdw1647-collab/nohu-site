@@ -73,6 +73,23 @@
     .lg-vp.is-plan { background: #c88a2b; color: #142033; }
     .lg-vp.is-urgent { background: #b8433a; color: #ffffff; }
 
+    /* 2026-12-28: 첫 가로형 롱폼(6분) 영상 버튼 — 진한 배너 위에서 또렷하게 보이는 흰 바탕 버튼 */
+    .lg-video-btn {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .lg-video-btn:hover {
+      background-color: #f6ecd8;
+      border-color: #f6ecd8;
+      color: #0d1b2e;
+    }
+    .lg-video-btn .lg-video-play { color: #d93025; }
+    @media (max-width: 680px) {
+      .lg-video-btn { width: 100%; }
+    }
+
     /* 시행일 타임라인 */
     .lg-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .lg-tl-item a {
@@ -369,6 +386,7 @@
           <span>구분 배지로 어디까지 정해졌는지 먼저 확인하세요</span>
         </div>
         <div class="hero-actions" style="margin-top: 18px;">
+          <a class="btn lg-video-btn" href="https://youtu.be/VAG2f7om_kc" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 6분 영상으로 보기 (새 창)"><span class="lg-video-play" aria-hidden="true">▶</span> 6분 영상으로 보기 (YouTube)</a>
           <a class="btn btn-gold" href="#timeline">🗓️ 시행일 타임라인 보기 ↓</a>
           <a class="btn btn-outline-light" href="#items">📋 14선 전체 보기 ↓</a>
           <a class="btn btn-outline-light" href="#contacts">📞 긴급·문의 번호 ↓</a>
