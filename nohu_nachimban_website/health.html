@@ -530,6 +530,592 @@
       }
     }
   </style>
+  <!-- ============================================================
+       🩺 건강 2종 코너 + 약·음식 쇼츠 묶음 (health.html 전용 · 2026-12-28 신설)
+       - 🚨 중증 응급 전조증상(119) · 🍽️ 5070 식탁 바꾸기 · 💊 기존 쇼츠 3편 바로가기
+       - 기존 네이비·크림·골드 팔레트와 큰 글씨·큰 터치 영역 유지
+       - 외부 라이브러리 0 · 개인정보 0
+       ============================================================ -->
+  <style>
+    .hu-section {
+      scroll-margin-top: 110px;
+    }
+
+    /* 공통: 면책 안내·출처 */
+    .hu-disclaimer {
+      margin: 16px 0 0;
+      padding: 14px 18px;
+      background: var(--navy-soft);
+      border-left: 6px solid var(--navy);
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-source {
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* ---------- 1) 🚨 중증 응급 전조증상 ---------- */
+    .hu-emergency {
+      background:
+        radial-gradient(560px 260px at 100% 0%, rgba(155, 44, 44, 0.1), transparent 65%),
+        var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .hu-emergency .section-sub strong {
+      color: var(--danger);
+      font-weight: 800;
+    }
+    .hu-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 56px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(155, 44, 44, 0.28);
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+    .hu-call-btn:hover {
+      background: #7f2222;
+    }
+    .hu-call-btn:active {
+      transform: translateY(1px);
+    }
+    .hu-call-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .hu-er-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hu-er-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 22px 20px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--danger);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .hu-er-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      border: 1px solid #e3b8b8;
+      color: #7a1f1f;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .hu-er-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+      word-break: keep-all;
+    }
+    .hu-er-card h3 small {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .hu-er-label {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+    }
+    .hu-er-list,
+    .hu-check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .hu-check-list {
+      gap: 6px;
+    }
+    .hu-er-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-er-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+    .hu-er-list li strong {
+      color: #7a1f1f;
+      font-weight: 800;
+    }
+    .hu-check-block {
+      padding: 14px 14px 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-radius: 14px;
+    }
+    .hu-check-title {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      line-height: 1.5;
+      color: #5a4312;
+      word-break: keep-all;
+    }
+    .hu-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #2a2416;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-check-key {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #142033;
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .hu-note-block {
+      padding: 13px 14px 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-radius: 14px;
+    }
+    .hu-note-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #2a2416;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-er-alert {
+      margin: auto 0 0;
+      padding: 12px 14px;
+      background: var(--danger-soft);
+      border-left: 5px solid var(--danger);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      line-height: 1.55;
+      color: #7a1f1f;
+      word-break: keep-all;
+    }
+
+    .hu-er-actions {
+      margin-top: 18px;
+      padding: 22px 22px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .hu-er-actions h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+      word-break: keep-all;
+    }
+    .hu-er-do {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .hu-er-do li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-er-do-num {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hu-er-dont {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #7a1f1f;
+      word-break: keep-all;
+    }
+    .hu-er-dont strong {
+      font-weight: 900;
+    }
+    .hu-er-dont-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      background: var(--danger-soft);
+      border: 1px solid #e3b8b8;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* ---------- 2) 🍽️ 5070 식탁 바꾸기 ---------- */
+    .hu-diet .section-sub strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .hu-ref-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      margin: 0 0 18px;
+      padding: 12px 16px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-left: 6px solid var(--gold);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #3f2f0d;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-ref-note a {
+      color: var(--navy);
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hu-ref-note a:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    .hu-swap-list {
+      display: grid;
+      gap: 14px;
+    }
+    .hu-swap-card {
+      padding: 20px 22px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .hu-swap-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hu-swap-num {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #142033;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hu-swap-head h3 {
+      margin: 0;
+      min-width: 0;
+      font-size: 1.16rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-swap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .hu-swap-side {
+      min-width: 0;
+      padding: 14px 16px 15px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-swap-side p {
+      margin: 0;
+    }
+    .hu-swap-side strong {
+      font-weight: 800;
+    }
+    .hu-swap-avoid {
+      background: var(--danger-soft);
+      border: 1px solid #e9c6c6;
+      color: #4a2020;
+    }
+    .hu-swap-avoid strong {
+      color: #7a1f1f;
+    }
+    .hu-swap-good {
+      background: var(--green-soft);
+      border: 1px solid #bcdccd;
+      color: #173f31;
+    }
+    .hu-swap-good strong {
+      color: var(--green-dark);
+    }
+    .hu-swap-tag {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .hu-swap-avoid .hu-swap-tag {
+      border: 1px solid #d9a9a9;
+      color: #7a1f1f;
+    }
+    .hu-swap-good .hu-swap-tag {
+      border: 1px solid #9cc9b4;
+      color: var(--green-dark);
+    }
+    .hu-swap-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold-dark);
+    }
+
+    /* ---------- 3) 💊 기존 ‘약·음식’ 쇼츠 3편 바로 보기 ---------- */
+    .hu-shorts-strip {
+      padding: 38px 0 40px;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .hu-short-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hu-short-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .hu-short-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold);
+    }
+    .hu-short-card:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .hu-short-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hu-short-id {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .hu-short-cat {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .hu-short-title {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 900;
+      line-height: 1.5;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .hu-short-cta {
+      margin-top: auto;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+    }
+
+    /* ---------- 반응형 ---------- */
+    @media (max-width: 960px) {
+      .hu-er-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 860px) {
+      .hu-short-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 760px) {
+      .hu-swap-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .hu-swap-arrow {
+        transform: rotate(90deg);
+        padding: 2px 0;
+      }
+    }
+    @media (max-width: 680px) {
+      .hu-emergency .section-header .hu-call-btn {
+        width: 100%;
+      }
+      .hu-er-card {
+        padding: 18px 15px 16px;
+      }
+      .hu-er-actions {
+        padding: 18px 15px 16px;
+      }
+      .hu-er-do {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+      .hu-swap-card {
+        padding: 16px 14px 16px;
+      }
+      .hu-swap-side {
+        padding: 13px 13px 14px;
+      }
+      .hu-swap-head h3 {
+        font-size: 1.08rem;
+      }
+      .hu-short-card {
+        padding: 16px 16px;
+      }
+      .hu-disclaimer {
+        padding: 13px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hu-call-btn,
+      .hu-short-card {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -758,6 +1344,253 @@
           </div>
           <a class="btn btn-gold" href="long-term-care-guide-2026.html" target="_blank" rel="noopener">🧾 2026~2027 노인장기요양보험 5분 총정리 슬라이드 (13장) →</a>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         🚨 중증 응급 전조증상 — 119 즉시 호출 (2026-12-28 신설)
+         출처: 질병관리청 국가건강정보포털·보도참고자료, 대한뇌졸중학회,
+               대한심근경색학회, 보건복지부 심뇌혈관질환 대처요령
+         ============================================================ -->
+    <section class="section hu-section hu-emergency" id="emergency-signs" aria-labelledby="emergencyTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">골든타임 응급 신호</span>
+            <h2 class="section-title" id="emergencyTitle">🚨 중증 응급 전조증상 — 119 즉시 호출</h2>
+            <p class="section-sub">뇌졸중·심근경색·패혈증은 <strong>갑자기</strong> 시작됩니다. 아래 증상이 하나라도 나타나면 <strong>직접 운전하거나 가족을 기다리지 말고</strong> 바로 119에 전화하세요.</p>
+          </div>
+          <a class="hu-call-btn" href="tel:119">📞 119에 전화 걸기</a>
+        </div>
+
+        <div class="hu-er-grid">
+          <article class="hu-er-card">
+            <span class="hu-er-badge">⏱ 뇌경색 골든타임 4시간 30분</span>
+            <h3>뇌졸중<small>뇌혈관이 갑자기 막히거나 터진 경우</small></h3>
+            <p class="hu-er-label">이런 증상이 갑자기 나타나면</p>
+            <ul class="hu-er-list">
+              <li>한쪽 <strong>얼굴·팔·다리</strong>에 힘이 빠진다 (마비)</li>
+              <li>말이 어눌해지거나 다른 사람 말을 이해하지 못한다</li>
+              <li>한쪽 눈이 안 보이거나, 시야의 절반이 안 보이거나, 물체가 두 개로 보인다</li>
+              <li>갑자기 어지럽거나 몸의 중심을 잡기 힘들다</li>
+              <li>이제까지 경험하지 못한 심한 두통이 있다</li>
+            </ul>
+            <div class="hu-check-block">
+              <p class="hu-check-title">👀 10초 자가 확인 ‘이웃손발시선’ (대한뇌졸중학회)</p>
+              <ul class="hu-check-list">
+                <li class="hu-check-item"><span class="hu-check-key">이·웃</span><span><strong>‘이~’ 하고 웃어 보기</strong> — 한쪽 입꼬리가 안 올라가면</span></li>
+                <li class="hu-check-item"><span class="hu-check-key">손</span><span><strong>두 손을 앞으로 뻗어 보기</strong> — 한쪽 손이 처지거나 힘이 없으면</span></li>
+                <li class="hu-check-item"><span class="hu-check-key">발</span><span><strong>짧은 말을 따라 해 보기</strong> — 발음이 어눌하거나 말이 안 나오면</span></li>
+                <li class="hu-check-item"><span class="hu-check-key">시선</span><span><strong>눈동자 보기</strong> — 시선이 한쪽으로 쏠리면</span></li>
+              </ul>
+            </div>
+            <p class="hu-er-alert">⛔ 직접 운전·기다림 금지 → 지금 바로 119</p>
+          </article>
+
+          <article class="hu-er-card">
+            <span class="hu-er-badge">⏱ 30분 이상 가슴 통증 + 식은땀</span>
+            <h3>심근경색<small>심장에 피를 보내는 혈관이 갑자기 막힌 경우</small></h3>
+            <p class="hu-er-label">이런 증상이 갑자기 나타나면</p>
+            <ul class="hu-er-list">
+              <li>가슴 가운데를 <strong>쥐어짜거나 짓누르는 통증·압박감</strong>이 30분 이상 이어지거나 반복된다</li>
+              <li>통증이 <strong>턱·목·등·어깨·왼쪽 팔</strong>로 퍼진다</li>
+              <li>갑자기 숨이 많이 차고 어지럽다</li>
+              <li>식은땀, 창백한 얼굴, 메스꺼움·구토·체한 느낌</li>
+              <li>노인·당뇨병이 있으면 <strong>가슴 통증 없이</strong> 기운 없음·숨참으로만 올 수 있다</li>
+            </ul>
+            <div class="hu-note-block">
+              <p class="hu-check-title">⏱ 골든타임 — 흉통이 생긴 뒤 6시간 안에 병원 도착</p>
+              <p class="hu-note-text">심장 손상을 줄이려면 6시간 안에, 늦어도 12시간 안에는 병원에 도착해야 합니다.</p>
+            </div>
+            <p class="hu-er-alert">⛔ ‘좋아지겠지’ 기다리지 말고, 움직이지 말고 119</p>
+          </article>
+
+          <article class="hu-er-card">
+            <span class="hu-er-badge">⏱ 빠르게 악화되는 응급질환</span>
+            <h3>패혈증<small>감염에 대한 몸의 반응이 과해져 장기가 손상되는 경우</small></h3>
+            <p class="hu-er-label">이런 신호가 함께 나타나면</p>
+            <ul class="hu-er-list">
+              <li><strong>고열(38℃ 이상) 또는 저체온(36℃ 미만)</strong>, 오한</li>
+              <li>갑자기 의식이 흐려지거나 말이 어눌해진다 (노인은 갑자기 멍해지거나 행동이 달라짐)</li>
+              <li>숨이 가쁘고 호흡이 힘들다</li>
+              <li>소변량이 눈에 띄게 줄거나 거의 나오지 않는다</li>
+              <li>피부가 얼룩덜룩하거나 창백하고, 입술·손발이 차가워진다</li>
+            </ul>
+            <div class="hu-note-block">
+              <p class="hu-check-title">🦠 특히 이런 분은 더 위험</p>
+              <p class="hu-note-text">노인·면역 기능이 약한 분은 발열이 없거나, 갑자기 멍해지고 행동이 달라지는 변화만 먼저 나타날 수 있습니다.</p>
+            </div>
+            <p class="hu-er-alert">⛔ 지체하지 말고 응급실로 — 시간과의 싸움입니다</p>
+          </article>
+        </div>
+
+        <div class="hu-er-actions">
+          <h3>📋 증상이 생기면 이렇게 하세요</h3>
+          <ol class="hu-er-do">
+            <li><span class="hu-er-do-num">1</span><span>지체 없이 <strong>119</strong>에 도움을 요청합니다.</span></li>
+            <li><span class="hu-er-do-num">2</span><span>급성기 치료가 가능한 병원 <strong>응급실</strong>로 갑니다.</span></li>
+            <li><span class="hu-er-do-num">3</span><span>환자가 <strong>직접 운전하는 것은 위험</strong>합니다.</span></li>
+            <li><span class="hu-er-do-num">4</span><span><strong>가족이 올 때까지 기다리지 않습니다.</strong></span></li>
+            <li><span class="hu-er-do-num">5</span><span>‘그냥 지나가겠지’ 생각하지 않습니다.</span></li>
+            <li><span class="hu-er-do-num">6</span><span>야간·주말이라고 <strong>외래 진료 시간까지 기다리지 않습니다.</strong></span></li>
+          </ol>
+          <p class="hu-er-dont"><strong>이건 하지 마세요:</strong> <span class="hu-er-dont-item">의식이 흐린 환자에게 물·약 먹이기</span> <span class="hu-er-dont-item">찬물 끼얹기·뺨 때리기</span> <span class="hu-er-dont-item">다리 주무르기·바늘로 손끝 따기</span></p>
+        </div>
+
+        <p class="hu-disclaimer">안내: 일반 건강 정보 안내이며 의사·약사의 진단·치료를 대신하지 않습니다. 응급 상황이 의심되면 이 안내를 읽거나 기다리지 말고 즉시 119에 연락하세요.</p>
+        <p class="hu-source">출처: 질병관리청 국가건강정보포털 「뇌졸중」·「급성 심근경색증」·「패혈증」, 질병관리청 보도참고자료(2026-02-10 뇌졸중·심근경색 조기증상), 대한뇌졸중학회 ‘이웃손발시선’(2025-10-29), 대한심근경색학회, 보건복지부 심뇌혈관질환 대처요령 · 확인일 2026-12-28</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         🍽️ 5070 식탁 — 주의할 음식 vs 바꾸면 좋은 선택 (2026-12-28 신설)
+         국물·나트륨은 기존 쇼츠 s24로 안내하고, 중복 없이 새 항목만 다룸
+         ============================================================ -->
+    <section class="section hu-section hu-diet" id="diet-swap-guide" aria-labelledby="dietSwapTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">5070 식탁 바꾸기</span>
+            <h2 class="section-title" id="dietSwapTitle">🍽️ 5070 식탁 — 주의할 음식 vs 바꾸면 좋은 선택</h2>
+            <p class="section-sub">‘덜 먹어라’보다 <strong>바꿔 먹기·조리 요령</strong>이 오래갑니다. 5070 식탁에서 자주 마주치는 다섯 가지를 한눈에 비교해 드립니다.</p>
+          </div>
+        </div>
+
+        <p class="hu-ref-note">🍲 <strong>국물·나트륨</strong>은 이미 쇼츠 「국물까지 싹 비우면 영양도 다 먹을까요?」에서 다뤘어요. 여기서는 다른 다섯 가지를 다룹니다. <a href="https://www.youtube.com/shorts/syDQUk2rZ_U" target="_blank" rel="noopener noreferrer">국물 쇼츠 보고 가기 ↗</a></p>
+
+        <div class="hu-swap-list">
+          <article class="hu-swap-card">
+            <div class="hu-swap-head">
+              <span class="hu-swap-num" aria-hidden="true">1</span>
+              <h3>가공육 — 햄·소시지·베이컨</h3>
+            </div>
+            <div class="hu-swap-grid">
+              <div class="hu-swap-side hu-swap-avoid">
+                <span class="hu-swap-tag">⚠️ 주의할 점</span>
+                <p>소금(나트륨)과 아질산나트륨 같은 첨가물이 많습니다. 세계보건기구(WHO) 산하 국제암연구소는 가공육을 <strong>1군 발암물질(대장암)</strong>로 분류했고, 매일 50g씩 먹으면 대장암 위험이 약 18% 높아진다고 평가했습니다. 식약처는 가공육을 하루 평균 50g 미만으로 먹기를 권합니다.</p>
+              </div>
+              <div class="hu-swap-arrow" aria-hidden="true">→</div>
+              <div class="hu-swap-side hu-swap-good">
+                <span class="hu-swap-tag">✅ 이렇게 바꿔 보세요</span>
+                <p>평소 단백질 반찬은 <strong>삶은 달걀·두부·살코기·생선</strong>으로 채우고, 햄·소시지는 주 1~2번 반찬으로만 드세요. 먹을 때는 <strong>끓는 물에 2~3분 데치면</strong> 첨가물이 약 80% 줄어요. 불판에 태우기보다 삶거나 쪄서 드세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hu-swap-card">
+            <div class="hu-swap-head">
+              <span class="hu-swap-num" aria-hidden="true">2</span>
+              <h3>액상과당 음료 — 믹스커피·탄산음료·가당 과일주스</h3>
+            </div>
+            <div class="hu-swap-grid">
+              <div class="hu-swap-side hu-swap-avoid">
+                <span class="hu-swap-tag">⚠️ 주의할 점</span>
+                <p>액상과당(고과당 옥수수시럽)은 흡수가 빨라 혈당을 올리고 지방으로 쌓이기 쉽습니다. 조사에 따르면 편의점에서 파는 탄산음료 한 캔에는 당류가 평균 32g(각설탕 11개 정도)이나 들어 있었어요. 2025 한국인 영양소 섭취기준은 첨가당을 하루 총 에너지의 10% 이내로 제한하고, 가당음료는 가능한 줄이라고 권합니다.</p>
+              </div>
+              <div class="hu-swap-arrow" aria-hidden="true">→</div>
+              <div class="hu-swap-side hu-swap-good">
+                <span class="hu-swap-tag">✅ 이렇게 바꿔 보세요</span>
+                <p>갈증이 날 때는 <strong>물이나 무가당 차</strong>. 커피는 설탕·프림 없이 블랙으로, 믹스커피는 하루 1잔 이하로 줄이세요. 탄산음료는 무가당·제로로, 주스는 갈아 마시지 말고 생과일을 씹어 드세요. 음료는 ‘덜 달게’ 주문하고 영양정보의 ‘당류’를 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hu-swap-card">
+            <div class="hu-swap-head">
+              <span class="hu-swap-num" aria-hidden="true">3</span>
+              <h3>정제 탄수화물·야식 — 흰 빵·라면·튀김 늦게</h3>
+            </div>
+            <div class="hu-swap-grid">
+              <div class="hu-swap-side hu-swap-avoid">
+                <span class="hu-swap-tag">⚠️ 주의할 점</span>
+                <p>흰빵·흰쌀밥·라면은 혈당을 빠르게 올리는 정제 탄수화물입니다. 밤늦게 라면·튀김 같은 야식을 먹으면 속이 불편해 잠을 깨우기 쉽고, 다음 날 아침을 거르거나 과식하는 식습관으로 이어지기 쉬워요.</p>
+              </div>
+              <div class="hu-swap-arrow" aria-hidden="true">→</div>
+              <div class="hu-swap-side hu-swap-good">
+                <span class="hu-swap-tag">✅ 이렇게 바꿔 보세요</span>
+                <p>흰쌀·흰빵은 <strong>잡곡밥·통곡물·고구마</strong>로 바꾸고, 라면은 면과 스프를 절반쯤 덜고 달걀·두부·채소를 넣어 드세요. 야식은 양을 적게, 잠들기 2~3시간 전에는 먹지 않기. 아침은 꼭 챙기고 하루 세 끼 규칙적으로 드세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hu-swap-card">
+            <div class="hu-swap-head">
+              <span class="hu-swap-num" aria-hidden="true">4</span>
+              <h3>고포화지방·트랜스지방 — 기름살·버터·마가린·튀김</h3>
+            </div>
+            <div class="hu-swap-grid">
+              <div class="hu-swap-side hu-swap-avoid">
+                <span class="hu-swap-tag">⚠️ 주의할 점</span>
+                <p>2025 한국인 영양소 섭취기준은 포화지방을 하루 에너지의 7% 미만, 트랜스지방을 1% 미만으로 제한하도록 권합니다(19세 이상). 트랜스지방은 마가린·쇼트닝·초콜릿 가공품과 여러 번 재사용한 튀김기름에서 늘어나요.</p>
+              </div>
+              <div class="hu-swap-arrow" aria-hidden="true">→</div>
+              <div class="hu-swap-side hu-swap-good">
+                <span class="hu-swap-tag">✅ 이렇게 바꿔 보세요</span>
+                <p>삼겹살은 기름살을 떼고 살코기 위주로, 고기는 삶거나 구워 기름을 빼세요. 버터·마가린 대신 <strong>올리브유·콩기름·참기름 같은 식물성 기름</strong>을 적당량만 쓰고, 튀김 기름은 여러 번 쓰지 말고 바꾸세요. 과자·빵·가공식품을 살 때는 영양정보의 ‘포화지방·트랜스지방’을 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="hu-swap-card">
+            <div class="hu-swap-head">
+              <span class="hu-swap-num" aria-hidden="true">5</span>
+              <h3>과도한 음주·짠 밑반찬 — 술자리와 김치·장아찌·젓갈</h3>
+            </div>
+            <div class="hu-swap-grid">
+              <div class="hu-swap-side hu-swap-avoid">
+                <span class="hu-swap-tag">⚠️ 주의할 점</span>
+                <p>술은 혈압을 올리고 혈압약 효과를 떨어뜨릴 수 있습니다. 대한고혈압학회는 하루 2잔 이하의 절주를 권합니다(남성 소주 2~3잔 이하, 여성 1~2잔 이하). 김치·장아찌·젓갈·어묵 같은 짠 밑반찬은 나트륨이 많아요. 소금 1g은 간장 1작은술, 된장·고추장 1/2큰술과 맞먹습니다.</p>
+              </div>
+              <div class="hu-swap-arrow" aria-hidden="true">→</div>
+              <div class="hu-swap-side hu-swap-good">
+                <span class="hu-swap-tag">✅ 이렇게 바꿔 보세요</span>
+                <p>김치·장아찌·젓갈은 <strong>작은 접시에 조금만 덜어</strong> 드시고, 간장·소금은 뿌리지 말고 찍어서 드세요. 김치 양념은 살짝 털어내고, 짠 반찬 자리는 나물·생채소·쌈으로 채우세요. 식초·레몬·마늘·양파·파로 맛을 내면 덜 짜도 충분히 맛있습니다. 술은 ‘한 잔’에서 멈추세요.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="hu-disclaimer">안내: 일반 건강 정보 안내이며 의사·약사의 진단·치료를 대신하지 않습니다. 질환이 있거나 약을 드시는 분은 식단 변경 전에 담당 의사·약사와 상의하세요.</p>
+        <p class="hu-source">출처: 보건복지부 「2025 한국인 영양소 섭취기준」, 보건복지부·농림축산식품부·식품의약품안전처 「한국인을 위한 식생활지침」(2021), 식품의약품안전처(당류 줄이기 실천요령·식품안전나라 적색육·가공육 안내), 질병관리청 국가건강정보포털 「식이영양」·「건강하게 탄수화물 먹는 방법」, 국제암연구소(IARC) 가공육 평가 · 확인일 2026-12-28</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         💊 기존 ‘약·음식’ 핵심 쇼츠 3편 바로 보기 (2026-12-28 신설)
+         중복 설명 없이 data.js / collab/PUBLISHED_INDEX.md의 실제 링크만 연결
+         ============================================================ -->
+    <section class="section hu-section hu-shorts-strip" id="med-food-shorts" aria-labelledby="medShortsTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">쇼츠로 1분 확인</span>
+            <h2 class="section-title" id="medShortsTitle">💊 기존 ‘약·음식’ 핵심 쇼츠 3편 바로 보기</h2>
+            <p class="section-sub">약과 음식에 대한 자세한 내용은 이미 올라간 쇼츠 3편에 담겨 있어요. 궁금한 영상만 눌러 바로 확인하세요.</p>
+          </div>
+          <div class="section-actions">
+            <a class="btn btn-outline-navy" href="shorts.html">쇼츠 전체 보기 →</a>
+          </div>
+        </div>
+
+        <div class="hu-short-grid">
+          <a class="hu-short-card" href="https://www.youtube.com/shorts/NrEJTb-ML_E" target="_blank" rel="noopener noreferrer">
+            <span class="hu-short-meta"><span class="hu-short-id">s8</span><span class="hu-short-cat">식단·약</span></span>
+            <span class="hu-short-title">매일 먹는 혈압약, 이것과 같이 드시나요? 꼭 확인할 3가지</span>
+            <span class="hu-short-cta">▶ 유튜브에서 보기 ↗</span>
+          </a>
+          <a class="hu-short-card" href="https://www.youtube.com/shorts/7F_TYHeRlPY" target="_blank" rel="noopener noreferrer">
+            <span class="hu-short-meta"><span class="hu-short-id">s11</span><span class="hu-short-cat">식단·약</span></span>
+            <span class="hu-short-title">그 한 모금이 약효를 떨어뜨립니다 (5070 약 복용법)</span>
+            <span class="hu-short-cta">▶ 유튜브에서 보기 ↗</span>
+          </a>
+          <a class="hu-short-card" href="https://www.youtube.com/shorts/syDQUk2rZ_U" target="_blank" rel="noopener noreferrer">
+            <span class="hu-short-meta"><span class="hu-short-id">s24</span><span class="hu-short-cat">식단·약</span></span>
+            <span class="hu-short-title">국물까지 싹 비우면 영양도 다 먹을까요?</span>
+            <span class="hu-short-cta">▶ 유튜브에서 보기 ↗</span>
+          </a>
+        </div>
+
+        <p class="hu-disclaimer">안내: 일반 건강 정보 안내이며 의사·약사의 진단·치료를 대신하지 않습니다. 복용 중인 약과 음식의 궁합은 약사·담당 의사에게 확인하세요.</p>
       </div>
     </section>
 
