@@ -30,16 +30,22 @@ window.NOHU_DATA = {
     privacyEmail: 'sdw1647@gmail.com', // 운영자 이메일 (개인정보 수정·삭제 요청 접수)
     inquiryFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScQR1cT6LGiyH6G5VtnqvT0pw98l8IkuSAWqEcbONqrCgzpCg/viewform', // 질문·주제 제안 구글 설문지
     sixTabHubUrl: 'https://sdw1647-collab.github.io/', // 한눈에 보는 6탭 모바일 요약집 (GitHub Pages)
-    lastUpdated: '2026-12-30', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
+    lastUpdated: '2026-12-31', // 첫 화면 상단 배지·하단 기준일에 자동 반영됩니다.
   },
 
   // ------------------------------------------------------------
   // 1. 네이버 블로그 전체 글 (blog.html 보관함 · 홈 index.html 주제별 최신 6편 · pension.html/health.html 관련 글 자동 연동)
-  //    ★ 네이버 블로그 RSS(rss.blog.naver.com/nohu_nachimban.xml)에서 확인된 실제 제목·날짜·주소만 최신순으로 모았습니다 (2026-12-29 기준 59편).
+  //    ★ 네이버 블로그 RSS(rss.blog.naver.com/nohu_nachimban.xml)에서 확인된 실제 제목·날짜·주소만 최신순으로 모았습니다 (2026-12-31 기준 60편).
   //    category 는 '연금·기초연금' / '건보료·세금·혜택' / '자산·투자' / '시니어 건강' / '생활·AI·기타' 중 하나로 적어 주세요.
   // 복붙 예시: { category: '시니어 건강', title: '글 제목', date: '2026.12.19', url: 'https://blog.naver.com/nohu_nachimban/글번호' },
   // ------------------------------------------------------------
   BLOG_POSTS: [
+    {
+      category: '연금·기초연금',
+      title: '국민연금 추납 2026년 총정리 | 최대 119개월·60회 분할, 자격 잃으면 신청 불가',
+      date: '2026.12.30',
+      url: 'https://blog.naver.com/nohu_nachimban/224536753478',
+    },
     {
       category: '생활·AI·기타',
       title: '옛날 가족사진 AI 복원·컬러 변환 전 확인할 3가지 | 원본 보관·동의·학습 거부',
