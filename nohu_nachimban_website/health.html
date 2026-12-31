@@ -1139,6 +1139,670 @@
       }
     }
   </style>
+  <!-- ============================================================
+       📅 2027 나이별 국가건강검진 달력 (health.html 전용 · 2026-12-31 신설)
+       - 홀수년생/짝수년생 · 나이대(50/60/70대+) · 성별 3버튼으로 실시간 강조
+       - 브라우저 안에서만 계산 · 입력값 저장·전송 없음 · 외부 라이브러리 0
+       ============================================================ -->
+  <style>
+    .cc-section {
+      scroll-margin-top: 110px;
+    }
+    .cc-section [hidden] {
+      display: none !important;
+    }
+    .cc-section .section-sub strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .cc-privacy-pill {
+      align-self: flex-end;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+    }
+    .cc-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .cc-card {
+      background:
+        radial-gradient(520px 220px at 100% 0%, rgba(200, 138, 43, 0.12), transparent 65%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- 1) 입력 버튼 3종 ---------- */
+    .cc-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr) minmax(0, 0.95fr);
+      gap: 16px 20px;
+      align-items: start;
+    }
+    .cc-field {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+    .cc-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 9px;
+      padding: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--navy);
+      word-break: keep-all;
+    }
+    .cc-legend-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cc-step {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(30, 107, 82, 0.22);
+    }
+    .cc-chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cc-chips--age {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cc-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      min-height: 62px;
+      padding: 9px 6px;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+    }
+    .cc-chip:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-dark);
+    }
+    .cc-chip:active {
+      transform: translateY(1px);
+    }
+    .cc-chip:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .cc-chip-main {
+      font-size: 1.04rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    .cc-chip-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+      opacity: 0.86;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      max-width: 100%;
+    }
+    .cc-chip.is-selected,
+    .cc-chip.is-selected:hover {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(30, 107, 82, 0.26);
+    }
+    .cc-chip.is-selected .cc-chip-sub {
+      opacity: 0.95;
+    }
+
+    /* ---------- 2) 한 줄 요약 배지 ---------- */
+    .cc-summary {
+      margin-top: 22px;
+      padding: 18px 20px 17px;
+      border: 2px solid var(--green);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #edf6f1 0%, #ffffff 78%);
+      box-shadow: 0 8px 20px rgba(30, 107, 82, 0.10);
+    }
+    .cc-summary.is-wait {
+      border-color: var(--gold-dark);
+      background: linear-gradient(180deg, #fdf6e9 0%, #ffffff 78%);
+      box-shadow: 0 8px 20px rgba(166, 110, 27, 0.10);
+    }
+    .cc-summary-main {
+      margin: 8px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-summary.is-wait .cc-summary-main {
+      color: #6b4a12;
+    }
+    .cc-summary-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-summary-sub + .cc-summary-sub {
+      margin-top: 2px;
+    }
+
+    /* ---------- 3) 공통 블록 제목 ---------- */
+    .cc-block {
+      margin-top: 28px;
+    }
+    .cc-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 10px;
+    }
+    .cc-h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-count {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--green-dark);
+      word-break: keep-all;
+    }
+    .cc-count.is-wait {
+      color: var(--gold-dark);
+    }
+
+    /* ---------- 4) 6대 국가암검진 표 ---------- */
+    .cc-table-wrap {
+      width: 100%;
+    }
+    .cc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .cc-table th {
+      padding: 10px 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-align: left;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .cc-table th:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+    .cc-table th:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+    .cc-table td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-name-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .cc-cancer {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .cc-dot {
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .cc-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .cc-cell-note {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--gold-dark);
+      word-break: keep-all;
+    }
+    .cc-row {
+      transition: background-color 0.18s ease, opacity 0.18s ease;
+    }
+    .cc-row.is-on {
+      background: var(--green-soft);
+    }
+    .cc-row.is-part {
+      background: var(--gold-soft);
+    }
+    .cc-row.is-wait {
+      background: #fffaf0;
+    }
+    .cc-row.is-off {
+      opacity: 0.5;
+      filter: grayscale(0.35);
+    }
+    .cc-row.is-on td:first-child {
+      box-shadow: inset 6px 0 0 var(--green);
+    }
+    .cc-row.is-part td:first-child {
+      box-shadow: inset 6px 0 0 var(--gold);
+    }
+    .cc-row.is-wait td:first-child {
+      box-shadow: inset 6px 0 0 var(--gold-light);
+    }
+    .cc-row.is-on .cc-dot {
+      background: var(--green);
+    }
+    .cc-row.is-part .cc-dot,
+    .cc-row.is-wait .cc-dot {
+      background: var(--gold);
+    }
+    .cc-row.is-on .cc-badge {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #ffffff;
+    }
+    .cc-row.is-part .cc-badge {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      color: #142033;
+    }
+    .cc-row.is-wait .cc-badge {
+      background: var(--gold-soft);
+      border-color: var(--gold-light);
+      color: #5a4312;
+    }
+    .cc-cell-note {
+      color: var(--gold-dark);
+    }
+    .cc-row.is-on .cc-cell-note {
+      color: var(--green-dark);
+    }
+
+    /* ---------- 5) 추가검사 카드 ---------- */
+    .cc-extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cc-extra {
+      min-width: 0;
+      padding: 16px 18px 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    .cc-extra-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+    .cc-extra-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-extra-meta {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--green-dark);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-extra-desc {
+      margin: 5px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-extra.is-on {
+      background: linear-gradient(180deg, #eef7f2 0%, #ffffff 85%);
+      border-color: #bcdccd;
+      border-left-color: var(--green);
+    }
+    .cc-extra.is-part {
+      background: linear-gradient(180deg, #fdf6e9 0%, #ffffff 85%);
+      border-color: var(--gold-light);
+      border-left-color: var(--gold);
+    }
+    .cc-extra.is-wait {
+      background: #fffaf0;
+      border-left-color: var(--gold-light);
+    }
+    .cc-extra.is-off {
+      opacity: 0.55;
+    }
+    .cc-extra.is-on .cc-badge {
+      background: var(--green);
+      border-color: var(--green-dark);
+      color: #ffffff;
+    }
+    .cc-extra.is-part .cc-badge {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      color: #142033;
+    }
+    .cc-extra.is-wait .cc-badge {
+      background: var(--gold-soft);
+      border-color: var(--gold-light);
+      color: #5a4312;
+    }
+    .cc-extra.is-on .cc-extra-meta {
+      color: var(--green-dark);
+    }
+    .cc-extra.is-off .cc-extra-meta {
+      color: var(--text-muted);
+    }
+
+    /* ---------- 6) 놓치지 않는 검진 팁 3줄 ---------- */
+    .cc-tips {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .cc-tips li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-light);
+      border-radius: 14px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #2a2416;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-tips-num {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #142033;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cc-tips strong {
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    /* ---------- 7) 필수 안내 · 공식 출처 ---------- */
+    .cc-disclaimer {
+      margin: 18px 0 0;
+      padding: 15px 18px;
+      background: var(--navy-soft);
+      border-left: 6px solid var(--navy);
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--navy);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-sources {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .cc-sources li {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .cc-sources strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .cc-sources a {
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+    .cc-sources a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .cc-checked {
+      margin: 8px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- 반응형 ---------- */
+    @media (max-width: 900px) {
+      .cc-controls {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
+    @media (max-width: 760px) {
+      .cc-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+      .cc-table,
+      .cc-table tbody,
+      .cc-table tr,
+      .cc-table td {
+        display: block;
+        width: 100%;
+      }
+      .cc-table tr {
+        margin-bottom: 12px;
+        padding: 12px 14px 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 6px solid var(--border-strong);
+        border-radius: 16px;
+      }
+      .cc-table td {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 5px 0;
+        border-bottom: 1px dashed rgba(211, 199, 176, 0.6);
+      }
+      .cc-table td:last-child {
+        border-bottom: 0;
+      }
+      .cc-table td::before {
+        content: attr(data-label);
+        flex: 0 0 66px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+      .cc-table td.cc-td-name {
+        display: block;
+        padding: 0 0 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid var(--border);
+      }
+      .cc-table td.cc-td-name::before {
+        content: none;
+      }
+      .cc-val {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .cc-table tr.cc-row.is-on {
+        border-left-color: var(--green);
+      }
+      .cc-table tr.cc-row.is-part {
+        border-left-color: var(--gold);
+      }
+      .cc-table tr.cc-row.is-wait {
+        border-left-color: var(--gold-light);
+      }
+      .cc-table tr.cc-row.is-off {
+        border-left-color: var(--border-strong);
+      }
+      .cc-row.is-on td:first-child,
+      .cc-row.is-part td:first-child,
+      .cc-row.is-wait td:first-child {
+        box-shadow: none;
+      }
+      .cc-extra-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      .cc-privacy-pill {
+        align-self: flex-start;
+      }
+      .cc-card {
+        padding: 18px 15px;
+        border-radius: 18px;
+      }
+      .cc-summary {
+        padding: 15px 14px 14px;
+      }
+      .cc-summary-main {
+        font-size: 1.1rem;
+      }
+      .cc-chip {
+        padding: 8px 4px;
+      }
+      .cc-chip-main {
+        font-size: 1rem;
+      }
+      .cc-extra {
+        padding: 14px 14px 13px;
+      }
+      .cc-disclaimer {
+        padding: 13px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cc-chip,
+      .cc-row,
+      .cc-extra {
+        transition: none;
+      }
+      .cc-chip:active {
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">본문 바로가기</a>
@@ -1341,6 +2005,304 @@
         </div>
 
         <p class="sc-disclaimer"><strong>꼭 읽어 주세요:</strong> 이 자가체크는 건강 생활습관 참고용이며, 정확한 진단과 약 조절은 반드시 담당 의사와 상의하세요.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         📅 2027 나이별 국가건강검진 달력 (2026-12-31 신설)
+         - 출생연도(홀수/짝수년생) · 나이대(50/60/70대+) · 성별 3버튼으로 실시간 강조
+         - 브라우저 안에서만 계산 · 입력값 저장·전송 없음 · 외부 라이브러리 0
+         출처: 국민건강보험공단 암검진·일반건강검진 안내,
+               질병관리청 국가건강정보포털(건강검진 실시기준 고시 제2026-6호 반영)
+         ============================================================ -->
+    <section class="section cc-section" id="checkup-calendar" aria-labelledby="ccTitle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">2027 국가건강검진</span>
+            <h2 class="section-title" id="ccTitle">📅 2027 나이별 국가건강검진 달력</h2>
+            <p class="section-sub">출생연도 <strong>홀·짝</strong>, <strong>나이대</strong>, <strong>성별</strong>만 눌러 보세요. 2027년에 내가 받을 일반검진·6대 암검진·추가검사를 바로 골라 강조해 드립니다.</p>
+          </div>
+          <span class="pill pill-green cc-privacy-pill">입력 내용은 저장·전송하지 않아요</span>
+        </div>
+
+        <div class="cc-card">
+          <div class="cc-controls">
+            <fieldset class="cc-field">
+              <legend class="cc-legend"><span class="cc-step" aria-hidden="true">1</span>출생연도</legend>
+              <div class="cc-chips" role="group" aria-label="출생연도 홀짝 선택">
+                <button type="button" class="cc-chip is-selected" data-parity="odd" aria-pressed="true">
+                  <span class="cc-chip-main">홀수년생</span>
+                  <span class="cc-chip-sub">예: 1965년생</span>
+                </button>
+                <button type="button" class="cc-chip" data-parity="even" aria-pressed="false">
+                  <span class="cc-chip-main">짝수년생</span>
+                  <span class="cc-chip-sub">예: 1966년생</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="cc-field">
+              <legend class="cc-legend"><span class="cc-step" aria-hidden="true">2</span>나이대 <span class="cc-legend-hint">(2027년 기준)</span></legend>
+              <div class="cc-chips cc-chips--age" role="group" aria-label="나이대 선택">
+                <button type="button" class="cc-chip" data-band="50" aria-pressed="false">
+                  <span class="cc-chip-main">50대</span>
+                  <span class="cc-chip-sub">50~59세</span>
+                </button>
+                <button type="button" class="cc-chip is-selected" data-band="60" aria-pressed="true">
+                  <span class="cc-chip-main">60대</span>
+                  <span class="cc-chip-sub">60~69세</span>
+                </button>
+                <button type="button" class="cc-chip" data-band="70" aria-pressed="false">
+                  <span class="cc-chip-main">70대+</span>
+                  <span class="cc-chip-sub">70세 이상</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="cc-field">
+              <legend class="cc-legend"><span class="cc-step" aria-hidden="true">3</span>성별</legend>
+              <div class="cc-chips" role="group" aria-label="성별 선택">
+                <button type="button" class="cc-chip" data-sex="female" aria-pressed="false">
+                  <span class="cc-chip-main">여성</span>
+                  <span class="cc-chip-sub">유방·자궁경부암</span>
+                </button>
+                <button type="button" class="cc-chip is-selected" data-sex="male" aria-pressed="true">
+                  <span class="cc-chip-main">남성</span>
+                  <span class="cc-chip-sub">위·대장·간·폐암</span>
+                </button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="cc-summary" id="ccSummary" role="status" aria-live="polite">
+            <span class="pill pill-gold" id="ccSummaryPill">2027년 한 줄 요약</span>
+            <p class="cc-summary-main" id="ccSummaryMain">2027년(홀수해) 기준: 일반건강검진 대상! (비사무직은 매년)</p>
+            <p class="cc-summary-sub" id="ccSummarySub1">2027년 바로 받을 수 있는 암검진: 위암 · 대장암 · 간암 · 폐암 (유방암·자궁경부암은 여성만 해당)</p>
+            <p class="cc-summary-sub" id="ccSummarySub2">출생연도 예: 1967·1965·1963·1961·1959년생 (60대 · 홀수년생)</p>
+          </div>
+
+          <!-- 6대 국가암검진 표 -->
+          <div class="cc-block" id="ccCancer">
+            <div class="cc-block-head">
+              <h3 class="cc-h3">🎯 6대 국가암검진 — 2027년 내 조건</h3>
+              <span class="cc-count" id="ccCancerCount">2027년 내 대상 4개</span>
+            </div>
+            <div class="cc-table-wrap">
+              <table class="cc-table">
+                <caption class="cc-sr">2027년 기준 6대 국가암검진의 대상·주기·본인부담·검사 방법</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">암종</th>
+                    <th scope="col">검진 대상</th>
+                    <th scope="col">주기</th>
+                    <th scope="col">본인부담</th>
+                    <th scope="col">검사 방법</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="cc-row is-on" data-name="위암" data-min="40" data-sex="any" data-parity="odd">
+                    <td class="cc-td-name" data-label="암종">
+                      <span class="cc-name-wrap">
+                        <span class="cc-cancer"><span class="cc-dot" aria-hidden="true"></span>위암</span>
+                        <span class="cc-badge" data-badge>2027년 대상</span>
+                        <span class="cc-cell-note" data-note hidden></span>
+                      </span>
+                    </td>
+                    <td data-label="검진 대상"><span class="cc-val">40세 이상 남녀</span></td>
+                    <td data-label="주기"><span class="cc-val">2년</span></td>
+                    <td data-label="본인부담"><span class="cc-val">10%</span></td>
+                    <td data-label="검사 방법"><span class="cc-val">위내시경 우선, 어려우면 위장조영검사</span></td>
+                  </tr>
+                  <tr class="cc-row is-on" data-name="대장암" data-min="50" data-sex="any" data-parity="any">
+                    <td class="cc-td-name" data-label="암종">
+                      <span class="cc-name-wrap">
+                        <span class="cc-cancer"><span class="cc-dot" aria-hidden="true"></span>대장암</span>
+                        <span class="cc-badge" data-badge>2027년 대상</span>
+                        <span class="cc-cell-note" data-note hidden></span>
+                      </span>
+                    </td>
+                    <td data-label="검진 대상"><span class="cc-val">50세 이상 남녀</span></td>
+                    <td data-label="주기"><span class="cc-val">1년 (매년)</span></td>
+                    <td data-label="본인부담"><span class="cc-val">0원 (1단계 분변잠혈검사)</span></td>
+                    <td data-label="검사 방법"><span class="cc-val">1단계 분변잠혈검사 → 양성 시 2단계 대장내시경 (수면·용종제거 별도 비용 가능)</span></td>
+                  </tr>
+                  <tr class="cc-row is-on" data-name="간암" data-min="40" data-sex="any" data-parity="any">
+                    <td class="cc-td-name" data-label="암종">
+                      <span class="cc-name-wrap">
+                        <span class="cc-cancer"><span class="cc-dot" aria-hidden="true"></span>간암</span>
+                        <span class="cc-badge" data-badge>2027년 대상</span>
+                        <span class="cc-cell-note" data-note hidden></span>
+                      </span>
+                    </td>
+                    <td data-label="검진 대상"><span class="cc-val">40세 이상 고위험군 (간경변증·B/C형간염 등)</span></td>
+                    <td data-label="주기"><span class="cc-val">6개월 (상·하반기 각 1회)</span></td>
+                    <td data-label="본인부담"><span class="cc-val">10%</span></td>
+                    <td data-label="검사 방법"><span class="cc-val">간 초음파·혈액검사 등 (고위험군만 해당)</span></td>
+                  </tr>
+                  <tr class="cc-row is-off" data-name="유방암" data-min="40" data-sex="female" data-parity="odd">
+                    <td class="cc-td-name" data-label="암종">
+                      <span class="cc-name-wrap">
+                        <span class="cc-cancer"><span class="cc-dot" aria-hidden="true"></span>유방암</span>
+                        <span class="cc-badge" data-badge>해당 없음</span>
+                        <span class="cc-cell-note" data-note hidden></span>
+                      </span>
+                    </td>
+                    <td data-label="검진 대상"><span class="cc-val">40세 이상 여성</span></td>
+                    <td data-label="주기"><span class="cc-val">2년</span></td>
+                    <td data-label="본인부담"><span class="cc-val">10%</span></td>
+                    <td data-label="검사 방법"><span class="cc-val">유방 촬영(맘모그래피)</span></td>
+                  </tr>
+                  <tr class="cc-row is-off" data-name="자궁경부암" data-min="20" data-sex="female" data-parity="odd">
+                    <td class="cc-td-name" data-label="암종">
+                      <span class="cc-name-wrap">
+                        <span class="cc-cancer"><span class="cc-dot" aria-hidden="true"></span>자궁경부암</span>
+                        <span class="cc-badge" data-badge>해당 없음</span>
+                        <span class="cc-cell-note" data-note hidden></span>
+                      </span>
+                    </td>
+                    <td data-label="검진 대상"><span class="cc-val">20세 이상 여성</span></td>
+                    <td data-label="주기"><span class="cc-val">2년</span></td>
+                    <td data-label="본인부담"><span class="cc-val">0원</span></td>
+                    <td data-label="검사 방법"><span class="cc-val">자궁경부세포검사</span></td>
+                  </tr>
+                  <tr class="cc-row is-on" data-name="폐암" data-min="54" data-max="74" data-sex="any" data-parity="odd">
+                    <td class="cc-td-name" data-label="암종">
+                      <span class="cc-name-wrap">
+                        <span class="cc-cancer"><span class="cc-dot" aria-hidden="true"></span>폐암</span>
+                        <span class="cc-badge" data-badge>2027년 대상</span>
+                        <span class="cc-cell-note" data-note hidden></span>
+                      </span>
+                    </td>
+                    <td data-label="검진 대상"><span class="cc-val">54~74세 고위험군 (30갑년 이상 흡연력 등)</span></td>
+                    <td data-label="주기"><span class="cc-val">2년</span></td>
+                    <td data-label="본인부담"><span class="cc-val">10%</span></td>
+                    <td data-label="검사 방법"><span class="cc-val">저선량 흉부 CT</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-hint">※ 2년 주기 암검진(위암·유방암·자궁경부암·폐암)은 <strong>홀수년생은 홀수해, 짝수년생은 짝수해</strong>에 검진받습니다. 대장암(1년)·간암(6개월)은 출생연도와 관계없이 매년·매 반기 대상입니다.</p>
+            <p class="hu-disclaimer">공통 각주: <strong>전년도 11월 보험료 기준 하위 50% · 의료급여수급권자는 암검진 본인부담 없음</strong></p>
+          </div>
+
+          <!-- 50·60·70대 성·연령별 추가검사 -->
+          <div class="cc-block" id="ccExtra">
+            <div class="cc-block-head">
+              <h3 class="cc-h3">🧾 50·60·70대 성·연령별 추가검사</h3>
+              <span class="cc-count" id="ccExtraCount">내 나이·성별 해당 7개</span>
+            </div>
+            <div class="cc-extra-grid">
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="yes" data-s60="yes" data-s70="yes" data-badge-yes="2027년 대상">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🩺 공통 (일반검진)</span>
+                  <span class="cc-badge" data-badge>2027년 대상</span>
+                </div>
+                <p class="cc-extra-meta">본인부담 0원 · 격년 (비사무직은 매년)</p>
+                <p class="cc-extra-desc">진찰 · 신체계측 · 시력/청각 · 혈압 · 흉부방사선 · 혈액(빈혈·공복혈당·간·신장) · 요검사 · 구강검진</p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="yes" data-s60="yes" data-s70="yes" data-badge-yes="대상 (4년 주기)">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🩸 이상지질혈증 (콜레스테롤 4종)</span>
+                  <span class="cc-badge" data-badge>대상 (4년 주기)</span>
+                </div>
+                <p class="cc-extra-meta">남성 24세+ · 여성 40세+ · 4년마다</p>
+                <p class="cc-extra-desc">총콜레스테롤 · HDL · LDL · 중성지방 — 50~70대는 모두 대상 연령, 4년 주기로 돌아옵니다.</p>
+              </article>
+
+              <article class="cc-extra is-off" data-sex="female" data-parity="odd" data-s50="part" data-s60="part" data-s70="no" data-n50="54세" data-n60="60·66세" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🦴 골밀도 검사</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">54 · 60 · 66세 여성</p>
+                <p class="cc-extra-desc">골다공증 위험을 미리 확인하는 검사입니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="part" data-s60="no" data-s70="no" data-n50="56세" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🧪 C형간염 항체 검사</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">56세 (1회)</p>
+                <p class="cc-extra-desc">C형간염 항체 양성 여부를 확인합니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="part" data-s60="part" data-s70="no" data-n50="56세" data-n60="66세" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🫁 폐기능 검사</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">56 · 66세</p>
+                <p class="cc-extra-desc">만성폐쇄성폐질환(COPD) 등을 조기에 찾는 검사입니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="no" data-s60="part" data-s70="yes" data-n60="66세 이상" data-badge-yes="대상 (2년마다)" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🧠 인지기능장애 검사 (KDSQ-C)</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">66세 이상 · 2년마다</p>
+                <p class="cc-extra-desc">기억력·판단력 저하를 간단히 선별하는 설문 검사입니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="no" data-s60="part" data-s70="part" data-n60="66세" data-n70="70·80세" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🚶 노인신체기능 검사</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">66 · 70 · 80세</p>
+                <p class="cc-extra-desc">낙상 위험과 하지 기능(걷기·균형·악력 등)을 평가합니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="part" data-s60="part" data-s70="part" data-n50="50세" data-n60="60세" data-n70="70세" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">🍽️ 생활습관평가</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">40 · 50 · 60 · 70세</p>
+                <p class="cc-extra-desc">흡연 · 음주 · 신체활동 · 식습관을 함께 점검하고 상담합니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+
+              <article class="cc-extra is-on" data-sex="any" data-parity="odd" data-s50="yes" data-s60="yes" data-s70="part" data-n70="70~79세" data-badge-part="나이 해당">
+                <div class="cc-extra-head">
+                  <span class="cc-extra-name">💬 정신건강검사 (우울증, PHQ-9)</span>
+                  <span class="cc-badge" data-badge>해당 없음</span>
+                </div>
+                <p class="cc-extra-meta">50~59세 · 60~69세 · 70~79세 각 1회</p>
+                <p class="cc-extra-desc">우울감을 간단한 설문(PHQ-9)으로 선별합니다.</p>
+                <p class="cc-cell-note" data-note hidden></p>
+              </article>
+            </div>
+          </div>
+
+          <!-- 놓치지 않는 검진 팁 3줄 -->
+          <div class="cc-block" id="ccTips">
+            <div class="cc-block-head">
+              <h3 class="cc-h3">✅ 놓치지 않는 검진 팁 3줄</h3>
+            </div>
+            <ul class="cc-tips">
+              <li><span class="cc-tips-num" aria-hidden="true">1</span><span><strong>검진 기간</strong> — 매년 1.1. ~ 12.31. (전년도 미수검자는 공단 추가신청 가능, 비용부담 상이 가능)</span></li>
+              <li><span class="cc-tips-num" aria-hidden="true">2</span><span><strong>1단계 유소견·확진검사</strong> — 위·대장암 2단계 다음 해 1.31. / 일반검진 확진검사 다음 해 3.31.</span></li>
+              <li><span class="cc-tips-num" aria-hidden="true">3</span><span><strong>준비물</strong> — 신분증(주민등록증·운전면허증·여권) · 금식 안내 확인</span></li>
+            </ul>
+          </div>
+
+          <p class="cc-disclaimer">참고용이며 정확한 대상 여부는 국민건강보험공단(1577-1000) 또는 가까운 지사에서 확인하세요. (개인정보는 어디에도 저장·전송되지 않습니다.)</p>
+          <ul class="cc-sources">
+            <li><strong>국민건강보험공단 암검진 안내</strong> — <a href="https://www.nhis.or.kr/nhis/healthin/wbhaca04600m01.do" target="_blank" rel="noopener noreferrer">nhis.or.kr 암검진 안내 ↗</a></li>
+            <li><strong>국민건강보험공단 일반건강검진 안내</strong> — <a href="https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do" target="_blank" rel="noopener noreferrer">nhis.or.kr 일반건강검진 안내 ↗</a></li>
+            <li><strong>질병관리청 국가건강정보포털 (고시 제2026-6호 반영)</strong> — <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6671" target="_blank" rel="noopener noreferrer">health.kdca.go.kr 국가건강검진 안내 ↗</a></li>
+          </ul>
+          <p class="cc-checked">확인일: 2026-12-31 확인 (2027년 홀수년생 일반검진 차례)</p>
+        </div>
       </div>
     </section>
 
@@ -1733,7 +2695,7 @@
 
   <script src="assets/js/data.js?v=20261231-2"></script>
   <script src="assets/js/app.js?v=20261227-2"></script>
-  <script src="assets/js/site-search.js?v=20261229-1"></script>
+  <script src="assets/js/site-search.js?v=20261231-1"></script>
   <!-- 🔤 글씨 크기 3단계(가/가+/가++) 버튼 (2026-12-27 신설 · 외부 라이브러리 0) -->
   <script src="assets/js/font-scale.js?v=20261227-2"></script>
   <script src="assets/js/qr-share.js?v=20261225-logo"></script>
@@ -2047,6 +3009,222 @@
 
       syncChoices();
       updateProgress();
+    })();
+  </script>
+  <script>
+    /* 📅 2027 나이별 국가건강검진 달력 (health.html 전용 · 2026-12-31 신설)
+       - 서버 통신·저장 없이 이 화면 안에서만 계산합니다.
+       - 2027년은 홀수해 → 홀수년생이 일반건강검진 차례(비사무직은 매년) */
+    (function () {
+      'use strict';
+      var root = document.getElementById('checkup-calendar');
+      if (!root) return;
+
+      var state = { parity: 'odd', band: '60', sex: 'male' };
+      var BAND_RANGE = { '50': [50, 59], '60': [60, 69], '70': [70, 130] };
+      var BAND_LABEL = { '50': '50대', '60': '60대', '70': '70대+' };
+
+      function toArray(list) {
+        return Array.prototype.slice.call(list);
+      }
+
+      var parityBtns = toArray(root.querySelectorAll('.cc-chip[data-parity]'));
+      var bandBtns = toArray(root.querySelectorAll('.cc-chip[data-band]'));
+      var sexBtns = toArray(root.querySelectorAll('.cc-chip[data-sex]'));
+      var cancerRows = toArray(root.querySelectorAll('.cc-row'));
+      var extraCards = toArray(root.querySelectorAll('.cc-extra'));
+
+      var summaryEl = document.getElementById('ccSummary');
+      var mainEl = document.getElementById('ccSummaryMain');
+      var sub1El = document.getElementById('ccSummarySub1');
+      var sub2El = document.getElementById('ccSummarySub2');
+      var cancerCountEl = document.getElementById('ccCancerCount');
+      var extraCountEl = document.getElementById('ccExtraCount');
+
+      function bandRange() {
+        return BAND_RANGE[state.band] || BAND_RANGE['60'];
+      }
+
+      // 6대 암검진 한 줄 판정: yes(2027 대상) / part(일부 연령) / wait(2028 차례) / no(해당 없음)
+      function evalCancer(row) {
+        var min = parseInt(row.getAttribute('data-min'), 10) || 0;
+        var max = parseInt(row.getAttribute('data-max'), 10) || 130;
+        var range = bandRange();
+        var sex = row.getAttribute('data-sex') || 'any';
+        var parity = row.getAttribute('data-parity') || 'any';
+
+        if (sex !== 'any' && sex !== state.sex) {
+          return { state: 'no', note: sex === 'female' ? '여성만 해당' : '' };
+        }
+        if (range[1] < min || range[0] > max) {
+          return { state: 'no', note: '' };
+        }
+        var lo = Math.max(min, range[0]);
+        var hi = Math.min(max, range[1]);
+        var partial = range[0] < min || range[1] > max;
+        var note = partial ? (lo === hi ? lo + '세 해당' : lo + '~' + hi + '세 해당') : '';
+
+        if (parity === 'odd' && state.parity === 'even') {
+          return { state: 'wait', note: note };
+        }
+        return { state: partial ? 'part' : 'yes', note: note };
+      }
+
+      // 추가검사 카드 판정 (data-s50 / data-s60 / data-s70 = yes | part | no)
+      function evalExtra(card) {
+        var sex = card.getAttribute('data-sex') || 'any';
+        if (sex !== 'any' && sex !== state.sex) {
+          return { state: 'no', note: '여성만 해당' };
+        }
+        var s = card.getAttribute('data-s' + state.band) || 'no';
+        if (s === 'no') return { state: 'no', note: '' };
+        var n = card.getAttribute('data-n' + state.band) || '';
+        if ((card.getAttribute('data-parity') || 'odd') === 'odd' && state.parity === 'even') {
+          return { state: 'wait', note: '짝수년생은 2028년 차례 (비사무직은 2027년 대상)' };
+        }
+        return { state: s === 'yes' ? 'yes' : 'part', note: n };
+      }
+
+      function badgeText(el, res, isExtra) {
+        var over = el.getAttribute('data-badge-' + res.state);
+        if (over) return over;
+        if (res.state === 'yes') return isExtra ? '대상' : '2027년 대상';
+        if (res.state === 'part') return isExtra ? '나이 해당' : '일부 해당';
+        if (res.state === 'wait') return '2028년 차례';
+        return '해당 없음';
+      }
+
+      function classFor(st) {
+        return st === 'yes' ? 'is-on' : st === 'part' ? 'is-part' : st === 'wait' ? 'is-wait' : 'is-off';
+      }
+
+      function paint(el, res, isExtra) {
+        el.classList.remove('is-on', 'is-part', 'is-wait', 'is-off');
+        el.classList.add(classFor(res.state));
+        var badge = el.querySelector('[data-badge]');
+        if (badge) badge.textContent = badgeText(el, res, isExtra);
+        var note = el.querySelector('[data-note]');
+        if (note) {
+          note.textContent = res.note || '';
+          note.hidden = !res.note;
+        }
+      }
+
+      function birthText() {
+        if (state.band === '70') {
+          return '출생연도: ' + (state.parity === 'odd' ? '1957년 이하 홀수년생' : '1956년 이하 짝수년생') + ' (70대 이상)';
+        }
+        var range = bandRange();
+        var loYear = 2027 - range[1];
+        var hiYear = 2027 - range[0];
+        var years = [];
+        for (var y = hiYear; y >= loYear; y -= 1) {
+          if ((y % 2 === 1) === (state.parity === 'odd')) years.push(y);
+        }
+        return '출생연도 예: ' + years.join('·') + '년생 (' + BAND_LABEL[state.band] + ' · ' + (state.parity === 'odd' ? '홀수년생' : '짝수년생') + ')';
+      }
+
+      function apply() {
+        var onList = [];
+        var waitList = [];
+        var offList = [];
+        var onCount = 0;
+        var waitCount = 0;
+
+        cancerRows.forEach(function (row) {
+          var res = evalCancer(row);
+          paint(row, res, false);
+          var name = row.getAttribute('data-name') || '';
+          if (res.state === 'yes') {
+            onCount += 1;
+            onList.push(name);
+          } else if (res.state === 'part') {
+            onCount += 1;
+            onList.push(name + (res.note ? '(' + res.note + ')' : ''));
+          } else if (res.state === 'wait') {
+            waitCount += 1;
+            waitList.push(name);
+          } else {
+            offList.push(name);
+          }
+        });
+
+        var extraCount = 0;
+        extraCards.forEach(function (card) {
+          var res = evalExtra(card);
+          paint(card, res, true);
+          if (res.state === 'yes' || res.state === 'part') extraCount += 1;
+        });
+
+        // 한 줄 요약
+        if (state.parity === 'odd') {
+          summaryEl.classList.remove('is-wait');
+          mainEl.textContent = '2027년(홀수해) 기준: 일반건강검진 대상! (비사무직은 매년)';
+          sub1El.textContent = '2027년 바로 받을 수 있는 암검진: ' + onList.join(' · ') +
+            (offList.length ? ' (' + offList.join('·') + ' 제외)' : '');
+        } else {
+          summaryEl.classList.add('is-wait');
+          mainEl.textContent = '짝수년생은 2028년 일반건강검진 차례 (단, 대장암 50세+ 매년 · 비사무직 매년)';
+          sub1El.textContent = '2027년 받을 수 있는 암검진: ' + onList.join(' · ') +
+            (waitList.length ? ' / 2028년 차례: ' + waitList.join(' · ') : '');
+        }
+        sub2El.textContent = birthText();
+
+        if (state.parity === 'even') {
+          cancerCountEl.textContent = '2027년 대상 ' + onCount + '개 · 2028년 차례 ' + waitCount + '개';
+          cancerCountEl.classList.add('is-wait');
+          extraCountEl.textContent = '짝수년생은 2028년 차례 (비사무직은 2027년 대상)';
+          extraCountEl.classList.add('is-wait');
+        } else {
+          cancerCountEl.textContent = '2027년 내 대상 ' + onCount + '개';
+          cancerCountEl.classList.remove('is-wait');
+          extraCountEl.textContent = '내 나이·성별 해당 ' + extraCount + '개';
+          extraCountEl.classList.remove('is-wait');
+        }
+      }
+
+      function syncButtons() {
+        parityBtns.forEach(function (btn) {
+          var on = btn.getAttribute('data-parity') === state.parity;
+          btn.classList.toggle('is-selected', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        bandBtns.forEach(function (btn) {
+          var on = btn.getAttribute('data-band') === state.band;
+          btn.classList.toggle('is-selected', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        sexBtns.forEach(function (btn) {
+          var on = btn.getAttribute('data-sex') === state.sex;
+          btn.classList.toggle('is-selected', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      parityBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.parity = btn.getAttribute('data-parity');
+          syncButtons();
+          apply();
+        });
+      });
+      bandBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.band = btn.getAttribute('data-band');
+          syncButtons();
+          apply();
+        });
+      });
+      sexBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.sex = btn.getAttribute('data-sex');
+          syncButtons();
+          apply();
+        });
+      });
+
+      syncButtons();
+      apply();
     })();
   </script>
   <script data-goatcounter="https://none-nachimban.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
