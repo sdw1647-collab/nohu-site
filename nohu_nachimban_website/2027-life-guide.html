@@ -262,6 +262,13 @@
     .lg-sources li a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 3px; }
     .lg-checked { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px; background: var(--navy-soft); color: var(--navy); font-weight: 800; font-size: 0.84rem; }
 
+    /* 2027-01-01 RULE-004: #item-15 시니어 친화 카툰 (그림 + HTML 큰 한글 캡션) */
+    .lg-cartoons { display: grid; gap: 14px; margin: 4px 0 2px; }
+    .lg-cartoon { margin: 0; border: 2px solid var(--border-strong); border-radius: 16px; overflow: hidden; background: #fffdf7; box-shadow: var(--shadow-sm); }
+    .lg-cartoon img { width: 100%; height: auto; display: block; }
+    .lg-cartoon-cap { padding: 12px 14px 13px; background: #eef6f1; border-top: 2px solid var(--border-strong); font-size: 1rem; font-weight: 700; line-height: 1.55; color: var(--navy); word-break: keep-all; }
+    .lg-cartoon-cap strong { font-weight: 900; color: var(--green-dark); }
+
     @media (max-width: 900px) {
       .lg-grid { grid-template-columns: minmax(0, 1fr); }
       .lg-related-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1059,6 +1066,16 @@
             </div>
             <h3>종이팩은 말리지 말고 납작하게 — 대형 폐가전 11종도 무상회수</h3>
             <p class="lg-lead">2027년 1월 1일부터 전국 의무관리대상 공동주택에서는 우유팩·두유팩 같은 <strong>종이팩을 일반 종이류와 따로</strong> 배출합니다. <strong>비우고 → 물로 헹구고 → 말리지 않고 바로 펼치거나 납작하게</strong> 누르면 됩니다. 2026년 12월 10일부터는 냉장고·세탁기·안마의자 등 <strong>대형 폐가전 11종</strong>을 새 제품 설치 때 무상으로 회수받을 수 있습니다.</p>
+            <div class="lg-cartoons">
+              <figure class="lg-cartoon">
+                <img src="assets/images/recycle-carton-cartoon.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="종이팩 분리배출 3단계 카툰: 부엌 싱크대에서 우유팩을 비우고(①), 물로 헹구고(②), 말리지 않고 펼쳐서 납작하게 누른 뒤 재활용함에 버리는 노부부의 모습(③)">
+                <figcaption class="lg-cartoon-cap"><strong>종이팩 3단계:</strong> ① 비우고 → ② 헹구고 → ③ 말리지 말고 바로 납작하게!</figcaption>
+              </figure>
+              <figure class="lg-cartoon">
+                <img src="assets/images/recycle-appliance-cartoon.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="대형 폐가전 무료 방문수거 카툰: 아파트 현관 앞에서 부부가 손을 흔들며 배웅하면 수거 기사 두 명이 냉장고와 안마의자를 손수레에 실어 트럭으로 옮기는 모습">
+                <figcaption class="lg-cartoon-cap"><strong>대형 폐가전 11종:</strong> 설치 시 무료 회수 / 버릴 땐 1599-0903 무료 방문수거</figcaption>
+              </figure>
+            </div>
             <div class="lg-figs">
               <div class="lg-fig"><span>종이팩 분리배출</span><strong>2027.1.1 시행</strong></div>
               <div class="lg-fig"><span>대상</span><strong>300세대 이상 의무관리 공동주택</strong></div>
