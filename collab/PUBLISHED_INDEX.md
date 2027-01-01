@@ -1,21 +1,22 @@
 # 📚 발행 완료 목록 (PUBLISHED_INDEX)
 
-- **기준일**: 2027-01-01 (KST)
+- **기준일**: 2027-01-02 (KST)
 - **출처**: 공식 홈페이지 최신 데이터 `nohu_nachimban_website/assets/js/data.js`를 직접 파싱해 생성 (별도 표기가 없으면 이 파일의 값 그대로)
-- **셀프 체크**: 데이터 `lastUpdated`: 2027-01-01
-- **한 줄 요약**: 쇼츠 **39편** · 유튜브 롱폼(가로형) **1편** · 네이버 블로그 **61편** · 아침 올드팝 **21곡** · 주요 가이드 페이지 **17개**
+- **셀프 체크**: 데이터 `lastUpdated`: 2027-01-02
+- **한 줄 요약**: 쇼츠 **40편** · 유튜브 롱폼(가로형) **1편** · 네이버 블로그 **61편** · 아침 올드팝 **21곡** · 주요 가이드 페이지 **17개**
 - **용도**: 새 콘텐츠를 기획하기 전에 이미 다룬 주제인지 확인하는 중복 방지 목록입니다.
 
 ---
 
-## 1. 유튜브 쇼츠 전체 (39편)
+## 1. 유튜브 쇼츠 전체 (40편)
 
 - 순서: `data.js`의 `SHORTS_LIST` 최신 배치 순서 그대로
-- 게시일: 유튜브 공개 시각을 한국 시간(Asia/Seoul) 날짜로 환산 (`s39`·`s38`은 2026-12-29, `s37`은 2026-12-28, `s36`은 2026-12-27, `s34`·`s35`·`s33`·`s32`는 2026-12-26, `s31`은 2026-12-25, `s30`은 2026-12-24, `s27`·`s28`·`s29`는 2026-12-23, `s25`·`s26`·`s23`·`s24`는 2026-12-22 공개 확인분)
+- 게시일: 유튜브 공개 시각을 한국 시간(Asia/Seoul) 날짜로 환산 (`s40`은 2027-01-01, `s39`·`s38`은 2026-12-29, `s37`은 2026-12-28, `s36`은 2026-12-27, `s34`·`s35`·`s33`·`s32`는 2026-12-26, `s31`은 2026-12-25, `s30`은 2026-12-24, `s27`·`s28`·`s29`는 2026-12-23, `s25`·`s26`·`s23`·`s24`는 2026-12-22 공개 확인분)
 - 링크: `https://www.youtube.com/shorts/{영상ID}`
 
 | ID | 제목 | 카테고리 | 게시일 | YouTube 링크 |
 | --- | --- | --- | --- | --- |
+| s40 | 2027년 건강검진, 홀수년생 차례입니다 | 기타 건강 | 2027-01-01 | https://www.youtube.com/shorts/K3D1a71ZyZs |
 | s39 | 밤마다 몰래 노트북 닫던 남편… 화면을 본 아내가 눈물 흘린 이유 \| 무뚝뚝한 남편의 비밀 노트북 | 연금·세금·혜택 | 2026-12-29 | https://www.youtube.com/shorts/eURaBTBNhmI |
 | s38 | 학교 앞 잠깐 주차, 4만 원이 아니라 12만 원입니다 | 생활금융·사기예방 | 2026-12-29 | https://www.youtube.com/shorts/vg9Yzy4M4PE |
 | s37 | TV 소리 자꾸 키우면, 귀만이 아닙니다 | 기타 건강 | 2026-12-28 | https://www.youtube.com/shorts/dV5tIx1uPbY |
@@ -56,7 +57,7 @@
 | s21 | 2026년 건강보험료 또 올랐다? 10가구 중 3가구, 평균 9만 5,860원 | 연금·세금·혜택 | 2026-12-13 | https://www.youtube.com/shorts/nTRgN_JXOYc |
 | s22 | 국민연금 10년 내면 기초연금보다 적다? 2026년 숫자로 확인 | 연금·세금·혜택 | 2026-12-13 | https://www.youtube.com/shorts/ryQ83hIMAI4 |
 
-**쇼츠 카테고리별 편수**: 연금·세금·혜택 13편 · 기타 건강 8편 · 생활금융·사기예방 8편 · 식단·약 3편 · 혈압·혈관 2편 · 관절·근력 2편 · 뇌·기억력 1편 · 치아·검진 1편 · 혈당·식습관 1편
+**쇼츠 카테고리별 편수**: 연금·세금·혜택 13편 · 기타 건강 9편 · 생활금융·사기예방 8편 · 식단·약 3편 · 혈압·혈관 2편 · 관절·근력 2편 · 뇌·기억력 1편 · 치아·검진 1편 · 혈당·식습관 1편
 
 ---
 
@@ -181,10 +182,10 @@
 | `telemedicine-slides.html` (외부 저장소 `sdw1647-collab.github.io`) | 🏥 비대면진료, 12월 24일부터 정식 시행 (HTML 슬라이드) | 2026-12-24 시행 비대면진료 핵심 9장 슬라이드 — 6개월·7일·월 2회 숫자 3개, 다니던 의원(재진) 제한 없음, 처음 가는 의원(초진)은 같은 시·도·7일 이내 원칙과 예외(연 1회 30일, 희귀질환·제1형 당뇨병·장애인 등), 건강보험은 같은 의원 월 2회까지, 처방 제한 약(마약·향정신성·오남용 우려 의약품, 비만치료제, 사후피임약), 약국 수령 원칙, 진료 전 확인 체크리스트 (보건복지부 보도자료 2026-12-20·카드뉴스 2026-12-23 기준, 별도 저장소 게시 원본 무수정·링크만 연결, `health.html` 배너에서 연결) | https://sdw1647-collab.github.io/telemedicine-slides.html |
 | `long-term-care-guide-2026.html` | 🧾 2026~2027 노인장기요양보험 5분 총정리 (HTML 슬라이드 13장) | 등급 신청부터 재가급여 월 한도액·보험료율·본인부담률·복지용구·가족요양비·핵심 요약까지 13장 슬라이드 — 2026년 확정 숫자와 2027년 의결·예고 수치를 나눠 비교(확인일 2026-12-24), `health.html` 배너에서 새 창으로 연결 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/long-term-care-guide-2026.html |
 | `post-death-checklist-2026.html` | 📋 사후 1·3·6개월 행정·상속·세무 5분 총정리 (HTML 슬라이드 13장) | 사망진단서·사망신고(1개월)부터 안심상속 원스톱 서비스, 상속포기·한정승인·단순승인 비교, 자동차·휴대폰 정리, 상속세·상속 취득세·피상속인 종합소득세(6개월), 장례비 공제, 유족연금·반환일시금·건강보험 환급금, 가족 실행 체크리스트 12항목·O/X 퀴즈까지 13장 슬라이드(기준일 2026-12-25, 원본 무수정 게시), `safety.html` 배너에서 새 창으로 연결, 통합 검색 1건·sitemap 등록 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/post-death-checklist-2026.html |
-| `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 13편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
+| `health.html` | 건강 정보 | 시니어 건강 쇼츠 모아보기(`HEALTH_SHORTS` 14편), 30초 건강 자가체크(5문항), 키워드 검색·필터, 건강 체크리스트 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/health.html |
 | `safety.html` | 생활금융 · 사기 예방 | 생활금융·실질경제 + 사기·피싱 예방 코너 (`SAFETY_CASES` 19건, 생활법률 6개 카테고리 동적 서브 탭, 검색·분류 필터, 긴급 연락처 112·1394·1332·118·1577-5500) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/safety.html |
 | `jukebox.html` | 동산중 12회 올드팝 주크박스 | 지금까지의 올드팝 21곡을 골라 듣는 주크박스 (유튜브 바로 듣기, 검색, 신청곡 설문 연결) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/jukebox.html |
-| `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 39편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
+| `shorts.html` | 쇼츠 모아보기 | 공개 쇼츠 40편 전체 보관함 (키워드 검색·카테고리 필터) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/shorts.html |
 | `blog.html` | 블로그 전체 글 | 네이버 블로그 글 61편 보관함 (주제별 분류·검색) | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/blog.html |
 | `monthly-check.html` | 🗓️ 이달의 꼭 챙길 일 (월간 체크리스트) | 2026년 12월 기본 선택, 1~12월 월별 핵심 할 일 5가지(체크박스·확인 시기·관련 링크), 2026년 12월·2027년 1월은 🧰 준비물 / 바로 확인 팁과 공식·관련 안내 다중 링크 보강(스마트폰 가이드·용어 사전·2027 가이드·생활금융 연계), 진행률(`N / 5 완료`), 단톡방 공유용 요약 복사(준비물 포함), 체크는 localStorage(이 기기에서만) 저장 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/monthly-check.html |
 | `smartphone-guide.html` | 📱 스마트폰 1분 따라하기 | 갤럭시·아이폰 기기별 12편(글씨 키우기·스미싱 차단·키오스크·병원 예약·카톡 사진 정리·위급 도움 요청 + 정부24 주민등록등본·모바일 신분증·카카오페이 모바일 송금·유튜브 자막·소리·가족 단톡방 사진·동영상·스팸 전화·문자 자동 차단), 분야 필터(화면/설정 2·안전/사기 4·생활/예약 4·카톡/사진 2, 개수 표시), 큰 번호 단계·화이트보드풍 SVG 도해, 접기/펼치기·설명 복사 | https://sdw1647-collab.github.io/nohu-site/nohu_nachimban_website/smartphone-guide.html |
@@ -195,7 +196,7 @@
 
 **그 밖의 페이지(참고)**: `index.html`(홈 · 웰컴 인트로), `pension.html`(연금·건보료), `oldpop.html`(올드팝), `contact.html`·`info.html`(질문·제안·안내)
 
-**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 13편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 19건 · `OLDPOP_LIST` 21곡 · `SHORTS_LIST` 39편 · `BLOG_POSTS` 61편
+**연관 데이터 묶음(참고)**: `PENSION_TABS` 6개 · `HEALTH_SHORTS` 14편 · `HEALTH_CHECKLIST` 8개 · `SAFETY_CASES` 19건 · `OLDPOP_LIST` 21곡 · `SHORTS_LIST` 40편 · `BLOG_POSTS` 61편
 
 ---
 
