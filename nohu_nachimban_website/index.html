@@ -229,112 +229,239 @@
         display: none;
       }
     }
-    /* 🌊 특집 · 954만 은퇴 파도 모션 대시보드 배너 (2027-01-02 신설 · 첫 화면 선물 띠 바로 아래) */
+    /* 🚨 호외 · 새해 특별판 1면 — 954만 은퇴 파도 특집 (2027-01-02 신설 · 첫 화면 선물 띠보다 위 · 기존 특집 배너를 신문 호외 1면 스타일로 부각) */
     .home-boom-strip {
       position: relative;
       z-index: 5;
-      margin: -22px 0 46px;
+      margin: 6px 0 16px;
     }
     .home-boom-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      max-width: 860px;
+      position: relative;
+      display: block;
+      overflow: hidden;
       margin: 0 auto;
-      padding: 12px 16px;
-      border: 2px solid #c8963e;
-      border-radius: 18px;
+      padding: 20px 24px 24px;
+      border: 3px solid #f5c451;
+      border-radius: 20px;
       background:
-        radial-gradient(360px 160px at 100% 0%, rgba(245, 196, 81, 0.18), transparent 65%),
-        linear-gradient(135deg, #0b1d36 0%, #14325a 100%);
+        radial-gradient(560px 240px at 0% 0%, rgba(255, 90, 67, 0.26), transparent 62%),
+        radial-gradient(480px 240px at 100% 0%, rgba(245, 196, 81, 0.16), transparent 66%),
+        linear-gradient(135deg, #081525 0%, #0b1d36 52%, #132c4c 100%);
       color: #ffffff;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(8, 21, 37, 0.2);
+      box-shadow: 0 18px 40px rgba(8, 21, 37, 0.32), 0 0 0 1px rgba(255, 90, 67, 0.25);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
+    .home-boom-card::before { /* 신문 호외 이중 테두리 */
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(245, 196, 81, 0.5);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+    .home-boom-card::after { /* 지나가는 은은한 빛 */
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 32%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: skewX(-18deg);
+      animation: hxSweep 6.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes hxSweep {
+      0%, 58% { left: -45%; }
+      100% { left: 118%; }
+    }
     .home-boom-card:hover {
-      border-color: #f5c451;
-      box-shadow: 0 12px 26px rgba(8, 21, 37, 0.28);
-      transform: translateY(-1px);
+      border-color: #ffe08c;
+      box-shadow: 0 22px 46px rgba(8, 21, 37, 0.4), 0 0 0 1px rgba(255, 90, 67, 0.4);
+      transform: translateY(-2px);
     }
     .home-boom-card:focus-visible {
       outline: 3px solid var(--gold);
-      outline-offset: 2px;
-      border-color: #f5c451;
+      outline-offset: 3px;
+      border-color: #ffe08c;
     }
-    .home-boom-thumb {
-      flex: 0 0 auto;
-      width: 168px;
-      height: auto;
-      aspect-ratio: 1200 / 630;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      display: block;
+    .home-boom-mast,
+    .home-boom-main {
+      position: relative;
+      z-index: 1;
+    }
+    .home-boom-mast {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(245, 196, 81, 0.5);
+    }
+    .home-boom-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #d93829 0%, #b32519 100%);
+      border: 1.5px solid rgba(255, 236, 214, 0.75);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      text-shadow: 0 1px 2px rgba(70, 10, 0, 0.55);
+      box-shadow: 0 4px 14px rgba(217, 56, 41, 0.5);
+      transform: rotate(-2.5deg);
+      animation: hxBadgePulse 2.6s ease-in-out infinite;
+    }
+    @keyframes hxBadgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 67, 0.55), 0 4px 14px rgba(217, 56, 41, 0.5); }
+      50% { box-shadow: 0 0 0 7px rgba(255, 90, 67, 0), 0 6px 22px rgba(255, 90, 67, 0.82); }
+    }
+    .home-boom-dateline {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #f0d9a8;
+      line-height: 1.5;
+    }
+    .home-boom-main {
+      display: flex;
+      align-items: center;
+      gap: 22px;
     }
     .home-boom-copy {
       flex: 1 1 auto;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-    }
-    .home-boom-badge {
-      align-self: flex-start;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: #f5c451;
-      color: #0b1b31;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      line-height: 1.5;
+      gap: 10px;
     }
     .home-boom-title {
-      font-size: 1.14rem;
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 1.25rem + 1.15vw, 2.15rem);
       font-weight: 900;
-      line-height: 1.35;
+      line-height: 1.36;
+      letter-spacing: -0.015em;
       color: #ffffff;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .home-boom-title em {
+      font-style: normal;
+      color: #ffd76a;
     }
     .home-boom-desc {
-      font-size: 0.9rem;
-      line-height: 1.55;
+      display: block;
+      font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+      font-weight: 600;
+      line-height: 1.6;
       color: #dbe6f5;
+      word-break: keep-all;
+    }
+    .home-boom-desc b {
+      color: #ffe08c;
+      font-weight: 800;
+    }
+    .home-boom-side {
+      flex: 0 0 15.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .home-boom-thumb {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1200 / 630;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid rgba(245, 196, 81, 0.65);
+      box-shadow: 0 10px 24px rgba(2, 10, 22, 0.45);
+      display: block;
     }
     .home-boom-go {
-      flex: 0 0 auto;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0 16px;
-      border-radius: 12px;
-      background: #f5c451;
+      gap: 6px;
+      min-height: 56px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffe08c 0%, #f5c451 55%, #e4a828 100%);
       color: #0b1b31;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: clamp(1.02rem, 1.3vw, 1.14rem);
       line-height: 1.3;
+      letter-spacing: -0.01em;
       white-space: nowrap;
+      box-shadow: 0 5px 0 #a8761a, 0 12px 22px rgba(2, 10, 22, 0.4);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    @media (max-width: 680px) {
+    .home-boom-card:hover .home-boom-go {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .home-boom-card:active .home-boom-go {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #a8761a, 0 6px 12px rgba(2, 10, 22, 0.4);
+    }
+    @media (max-width: 820px) {
       .home-boom-strip {
-        margin: -18px 0 40px;
+        margin: 4px 0 14px;
       }
       .home-boom-card {
-        flex-wrap: wrap;
-        gap: 10px 12px;
-        padding: 12px;
+        padding: 16px 14px 18px;
+        border-radius: 18px;
       }
-      .home-boom-thumb {
-        width: 100%;
+      .home-boom-card::before {
+        inset: 5px;
+        border-radius: 12px;
+      }
+      .home-boom-mast {
+        justify-content: flex-start;
+        gap: 6px 10px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .home-boom-badge {
+        padding: 5px 13px;
+        font-size: 0.92rem;
+      }
+      .home-boom-dateline {
+        font-size: 0.76rem;
+      }
+      .home-boom-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
       }
       .home-boom-title {
-        font-size: 1.05rem;
+        font-size: clamp(1.24rem, 5.4vw, 1.6rem);
+      }
+      .home-boom-side {
+        flex: 0 0 auto;
+        gap: 12px;
+      }
+      .home-boom-thumb {
+        max-width: 480px;
+        margin: 0 auto;
       }
       .home-boom-go {
         width: 100%;
-        min-height: 52px;
+        min-height: 56px;
       }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-boom-card::after { animation: none; display: none; }
+      .home-boom-badge { animation: none; }
+      .home-boom-card, .home-boom-go { transition: none; }
     }
   </style>
 </head>
@@ -526,7 +653,29 @@
       </div>
     </section>
 
-    <!-- 🎁 첫 화면 슬림 선물 띠 배너 (2026-12-24 신설 · 슬림 검색창 바로 아래, 스크롤 없이 보이는 위치) -->
+    <!-- 🚨 호외 · 새해 특별판 1면 — 954만 은퇴 파도 특집 (2027-01-02 · 첫 화면 선물 띠보다 위, 신문 호외 1면 스타일) -->
+    <section class="home-boom-strip" aria-label="호외 · 새해 특별판 1면 — 954만 은퇴 파도 특집">
+      <div class="container">
+        <a class="home-boom-card" href="boom-954.html">
+          <span class="home-boom-mast">
+            <span class="home-boom-badge">🚨 호외 · 특별판</span>
+            <span class="home-boom-dateline">새해 특별판 1면 · 2027. 1. 2. · 노후 나침반</span>
+          </span>
+          <span class="home-boom-main">
+            <span class="home-boom-copy">
+              <strong class="home-boom-title">954만 명이 한꺼번에 일터를 떠난다 — <em>내 통장 100만&nbsp;원은 10년 뒤 74만&nbsp;원?</em></strong>
+              <span class="home-boom-desc"><b>60대 초 당장 해야 할 5가지 대처법</b>까지 한눈에 · 움직이는 그래프·물컵 시뮬레이터</span>
+            </span>
+            <span class="home-boom-side">
+              <img class="home-boom-thumb" src="assets/images/boom-954-og.jpg" width="1200" height="630" alt="954만 은퇴 파도 모션 대시보드 첫 화면 미리보기" loading="lazy" decoding="async" />
+              <span class="home-boom-go">특별판 바로 열기 →</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 🎁 첫 화면 슬림 선물 띠 배너 (2026-12-24 신설 · 호외 특별판 배너 바로 아래, 스크롤 없이 보이는 위치) -->
     <section class="home-gift-strip" aria-label="2027 무료 선물 다이어리 안내">
       <div class="container">
         <a class="home-gift-link" href="2027-compass-diary.html?v=20261226-home">
@@ -534,21 +683,6 @@
           <span class="home-gift-sep" aria-hidden="true">·</span>
           <span class="home-gift-text">광고 없는 나의 나침반 다이어리 받기</span>
           <span class="home-gift-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 🌊 특집 · 954만 은퇴 파도 모션 대시보드 배너 (2027-01-02 신설 · 첫 화면 선물 띠 바로 아래) -->
-    <section class="home-boom-strip" aria-label="특집 954만 은퇴 파도 모션 대시보드">
-      <div class="container">
-        <a class="home-boom-card" href="boom-954.html">
-          <img class="home-boom-thumb" src="assets/images/boom-954-og.jpg" width="1200" height="630" alt="954만 은퇴 파도 모션 대시보드 첫 화면 미리보기" loading="lazy" decoding="async" />
-          <span class="home-boom-copy">
-            <span class="home-boom-badge">🌊 새 특집 · 움직이는 대시보드</span>
-            <strong class="home-boom-title">🌊 954만 은퇴 파도 모션 대시보드</strong>
-            <span class="home-boom-desc">내 통장 100만 원은 10년 뒤 74만 원? 움직이는 그래프와 물컵 시뮬레이터로 1분 만에 이해하는 5070 필수 경제 해설</span>
-          </span>
-          <span class="home-boom-go">대시보드 열기 →</span>
         </a>
       </div>
     </section>
